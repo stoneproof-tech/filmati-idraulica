@@ -60,10 +60,10 @@ def nuda_o2(H,manica=(.17,.10,.13)):
     t=n_('ShaderNodeTexNoise',{'Vector':g,'Scale':5.,'Detail':6.,'Roughness':.6}).outputs[0]; f=n_('ShaderNodeTexVoronoi',{'Vector':g,'Scale':52.}).outputs[0]; w=n_('ShaderNodeTexNoise',{'Vector':g,'Scale':30.,'Detail':4.}).outputs[0]; c=mx(t,(.50,.265,.175),(.66,.395,.285)); c=mx(n_('ShaderNodeMath',{0:at('palmo'),1:.55},operation='MULTIPLY').outputs[0],c,(.68,.345,.265)); c=mx(at('unghia'),c,(.74,.50,.42)); lana=mx(w,tuple(x*.62 for x in manica),tuple(min(1,x*1.45) for x in manica)); q=n_('ShaderNodeMapRange',{'Value':at('manica'),'From Min':.50,'From Max':.505}).outputs[0]; n_.su('Base Color',mx(q,c,lana))
     ro=n_('ShaderNodeMix',{0:at('unghia'),3:.24},data_type='FLOAT'); n_.t.links.new(n_('ShaderNodeMix',{0:q,2:.50,3:.95},data_type='FLOAT').outputs[0],ro.inputs[2]); n_.su('Roughness',ro.outputs[0]); h=n_('ShaderNodeMix',{0:q},data_type='FLOAT'); n_.t.links.new(f,h.inputs[2]); n_.t.links.new(w,h.inputs[3]); b=n_('ShaderNodeBump',{'Height':h.outputs[0],'Strength':.22,'Distance':.006}); n_.su('Normal',b.outputs[0]); n_.su('Subsurface Weight',n_('ShaderNodeMix',{0:q,2:.10,3:0.},data_type='FLOAT').outputs[0]); me.materials.clear(); me.materials.append(m); return H
 """,'guanto27','exec'),_N27)
-_N27['MANO_COMUNE']=_N27['Mano']
+_N27['MANO_COMUNE']=_N27['Mano']; _N27['ManoV']=_ve27(_N27['Mano'],_N27) if _ve27 else None
 def mano27(lato='right',nuda=False,manica=46.):
     if nuda: H=_N27['Nuda12'](lato,k=K); H.mo.data.attributes['manica'].data.foreach_set('value',np.zeros(len(H.mo.data.vertices),np.float32)); H=_N27['nuda_o2'](H,(.05,.075,.12))
-    else: H=_N27['Mano12'](lato,k=K)
+    else: H=(_N27['ManoV'] or _N27['Mano12'])(lato,k=K)
     H.piega_braccio=None; H.gia=None; H.lato=lato; H.manica=manica; via27(H); return H
 def via27(H): [setattr(o,'hide_render',True) for o in H.O]
 W0N27=np.array(W0); W0I27=np.linalg.inv(W0N27)

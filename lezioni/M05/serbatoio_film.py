@@ -115,7 +115,7 @@ class OndeSB:
 class ManoPallaSB:
     def __init__(s,V,lato,sopra=False):
         s.V=V; H=s.H=mano_sb(lato); s.c,s.q=palla_sb(H,RP,.4 if sopra else 1.0,pol=H.P*.42-H.A*.72+np.array([0,.42,0]) if sopra else H.P*.5-H.A*.8+np.array([0,.1,0])); s.O=H.O
-        if sopra: s.q.update({'index-finger':(5,4,9,6),'middle-finger':(1,2,9,6),'ring-finger':(-4,3,9,6),'pinky-finger':(-10,6,11,7)})
+        if sopra: s.q.update({'index-finger':(5,14,24,12),'middle-finger':(1,17,27,14),'ring-finger':(-4,17,27,14),'pinky-finger':(-10,14,24,12)})
         s.a=mescola_sb(s.q,APERTA_SB,.85)
     def posa(s,a,N,D,b,sposta=(0,0,0),apre=0.):
         px,py,pz=s.V.p; w=Vector(sposta); s.H.mo.hide_render=bool(w.length>95.); c=Vector((px+LB*math.cos(a),py+LB*math.sin(a),pz))+w; metti_sb(s.H,mescola_sb(s.q,s.a,apre),s.c,tuple(c),D,-Vector(N),b)
@@ -129,7 +129,7 @@ def m05_giu():
 # ---------- 3. La prova con la mano: si alza la palla
 CAL_SB=eval(_evm('CAM5AL','((60,134,236),(-11,84,38),50.5,11,(-20,86,44))'))
 def _alza_sb(S,H,a0,u,v,ap):
-    a=a0+(.06-a0)*u; S.v.braccio(a); h=math.radians(-8+22*u); H.posa(a,(math.cos(h),math.sin(h),.10),tuple(Matrix.Rotation(math.radians(22*u),3,'Z')@Vector((-.15,-1,-.12))),tuple(Matrix.Rotation(math.radians(22*u),3,'Z')@Vector((.26,1,.10))),Vector((.10,1.,.06))*(112*v)+Vector((3.6*ap,-.6*ap,0)),ap)
+    a=a0+(.06-a0)*u; S.v.braccio(a); h=math.radians(-8+22*u); H.posa(a,(math.cos(h),math.sin(h),.10),tuple(Matrix.Rotation(math.radians(22*u),3,'Z')@Vector((-.15,-1,-.12))),tuple(Matrix.Rotation(math.radians(10*u),3,'Z')@Vector((.34,.66,.67))),Vector((.30,.86,.42))*(112*v)+Vector((3.6*ap,-.6*ap,0)),ap)
 @ripresa
 def m05_alza():
     S=Serb5(CAL_SB); becco_sb(S); C0=[o.matrix_world.copy() for o in S.CO]; y=74.; S.livello(y); a0=S.v.su_acqua(y); H=ManoPallaSB(S.v,'left'); W_=OndeSB(S)

@@ -207,7 +207,7 @@ class Mano12(_N12['Mano']):
         p_=c.copy(); u0=0.; C_,R_=[],[]; th=np.linspace(0,2*math.pi,len(d),endpoint=False)
         for q,g in zip(s.LUN,s.GON): h=0. if b_ is None else min(1.,max(0.,(q-1.)/9.)); v_=ax*(1-h)+(q_*h if b_ is not None else 0); v_=v_/np.linalg.norm(v_); p_=p_+v_*(q-u0); u0=q; on=s._forma(q) if q>5 else 1+.012*np.sin(5*th+q*3); dd=d*(g*on)[:,None]; dd=dd-np.outer(dd@v_,v_); L.append(p_+dd); C_.append(p_.copy()); R_.append(dd)
         W=np.concatenate(L); W=(np.c_[W,np.ones(len(W))]@np.array(T).T)[:,:3]; s.mo.data.vertices.foreach_set('co',W.astype(np.float32).ravel()); s.mo.data.update(); s._pettina(np.array(C_),np.array(R_),np.array(T,float)); s.M=M; return M
-_N12['Mano']=Mano12
+if not getattr(__import__('builtins'),'VESTI_MANO',None): _N12['Mano']=Mano12
 def guanto12(lato):
     m=_N12['Man10'](lato,30.); m.via=lambda: [setattr(o,'hide_render',True) for o in m.O]; return m
 # ---------------------------------------------------------------- la pinza a pappagallo: ganasce piatte e parallele, che stringono due facce del dado; manici rossi

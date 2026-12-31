@@ -9220,51 +9220,266 @@
 "v": "2",
 "peso": 701
 }
+],
+"1071": [
+{
+"nome": "m05_dado2",
+"lez": "M05",
+"comando": "NMAX=146 VERO=1 python3 giri.py M05 gira m05_dado2",
+"cartelle": [
+"m05_dado2"
+],
+"n": 146,
+"v": "2",
+"peso": 2924
+}
+],
+"1072": [
+{
+"nome": "m05_palla2",
+"lez": "M05",
+"comando": "NMAX=93 VERO=1 python3 giri.py M05 gira m05_palla2",
+"cartelle": [
+"m05_palla2"
+],
+"n": 93,
+"v": "2",
+"peso": 1917
+},
+{
+"nome": "m06_coperchio",
+"lez": "M05",
+"comando": "NMAX=37 VERO=2 python3 giri.py M06 gira m06_coperchio",
+"cartelle": [
+"m06_coperchio"
+],
+"n": 37,
+"v": "2",
+"peso": 853
+}
+],
+"1073": [
+{
+"nome": "m05_svuota",
+"lez": "M05",
+"comando": "NMAX=73 VERO=1 python3 giri.py M05 gira m05_svuota",
+"cartelle": [
+"m05_svuota"
+],
+"n": 73,
+"v": "2",
+"peso": 1537
+},
+{
+"nome": "m05_coperchio",
+"lez": "M05",
+"comando": "NMAX=37 VERO=1 python3 giri.py M05 gira m05_coperchio",
+"cartelle": [
+"m05_coperchio"
+],
+"n": 37,
+"v": "2",
+"peso": 853
+}
+],
+"1074": [
+{
+"nome": "m05_muovi",
+"lez": "M05",
+"comando": "NMAX=62 VERO=1 python3 giri.py M05 gira m05_muovi",
+"cartelle": [
+"m05_muovi"
+],
+"n": 62,
+"v": "2",
+"peso": 1328
+},
+{
+"nome": "m05_asciuga",
+"lez": "M05",
+"comando": "NMAX=42 VERO=1 python3 giri.py M05 gira m05_asciuga",
+"cartelle": [
+"m05_asciuga"
+],
+"n": 42,
+"v": "2",
+"peso": 948
+}
+],
+"1075": [
+{
+"nome": "m05_retina",
+"lez": "M05",
+"comando": "NMAX=62 VERO=1 python3 giri.py M05 gira m05_retina",
+"cartelle": [
+"m05_retina"
+],
+"n": 62,
+"v": "2",
+"peso": 1328
+},
+{
+"nome": "m05_giu",
+"lez": "M05",
+"comando": "NMAX=39 VERO=1 python3 giri.py M05 gira m05_giu",
+"cartelle": [
+"m05_giu"
+],
+"n": 39,
+"v": "2",
+"peso": 891
+},
+{
+"nome": "m05_alza2",
+"lez": "M05",
+"comando": "NMAX=30 VERO=1 python3 giri.py M05 gira m05_alza2",
+"cartelle": [
+"m05_alza2"
+],
+"n": 30,
+"v": "2",
+"peso": 720
+}
+],
+"1076": [
+{
+"nome": "m05_dentro",
+"lez": "M05",
+"comando": "NMAX=58 VERO=1 python3 giri.py M05 gira m05_dentro",
+"cartelle": [
+"m05_dentro"
+],
+"n": 58,
+"v": "3",
+"peso": 1252
+},
+{
+"nome": "m05_regola",
+"lez": "M05",
+"comando": "NMAX=45 VERO=1 python3 giri.py M05 gira m05_regola",
+"cartelle": [
+"m05_regola"
+],
+"n": 45,
+"v": "2",
+"peso": 1005
+},
+{
+"nome": "m05_secchio",
+"lez": "M05",
+"comando": "NMAX=26 VERO=1 python3 giri.py M05 gira m05_secchio",
+"cartelle": [
+"m05_secchio"
+],
+"n": 26,
+"v": "2",
+"peso": 644
+}
+],
+"1077": [
+{
+"nome": "m05_ripesca",
+"lez": "M05",
+"comando": "NMAX=56 VERO=1 python3 giri.py M05 gira m05_ripesca",
+"cartelle": [
+"m05_ripesca"
+],
+"n": 56,
+"v": "2",
+"peso": 1214
+},
+{
+"nome": "m05_alza",
+"lez": "M05",
+"comando": "NMAX=52 VERO=1 python3 giri.py M05 gira m05_alza",
+"cartelle": [
+"m05_alza"
+],
+"n": 52,
+"v": "2",
+"peso": 1138
+}
+],
+"1078": [
+{
+"nome": "f04_sciacquo",
+"lez": "F04",
+"comando": "NMAX=91 VERO=1 python3 giri.py F04 gira f04_sciacquo",
+"cartelle": [
+"f04_sciacquo"
+],
+"n": 91,
+"v": "2",
+"peso": 1879
+},
+{
+"nome": "e01_svuota",
+"lez": "E01",
+"comando": "NMAX=61 VERO=1 python3 giri.py E01 gira e01_svuota",
+"cartelle": [
+"e01_svuota"
+],
+"n": 61,
+"v": "2",
+"peso": 1309
+},
+{
+"nome": "m06_bottiglie",
+"lez": "F04",
+"comando": "NMAX=48 VERO=1 python3 giri.py M06 gira m06_bottiglie",
+"cartelle": [
+"m06_bottiglie"
+],
+"n": 48,
+"v": "3",
+"peso": 1062
+}
+],
+"1079": [
+{
+"nome": "f04_libero",
+"lez": "F04",
+"comando": "NMAX=85 VERO=1 python3 giri.py F04 gira f04_libero",
+"cartelle": [
+"f04_libero"
+],
+"n": 85,
+"v": "3",
+"peso": 1765
+},
+{
+"nome": "f04_scende",
+"lez": "F04",
+"comando": "NMAX=81 VERO=1 python3 giri.py F04 gira f04_scende",
+"cartelle": [
+"f04_scende"
+],
+"n": 81,
+"v": "2",
+"peso": 1689
+},
+{
+"nome": "a08_soda",
+"lez": "F04",
+"comando": "NMAX=2 VERO=1 python3 giri.py A08 gira a08_soda",
+"cartelle": [
+"a08_soda"
+],
+"n": 2,
+"v": "3",
+"peso": 188
+}
 ]
 },
 "avvia": [
-"1070",
-"108",
-"109",
-"110",
-"111",
-"112",
-"113",
-"114",
-"115",
-"116",
-"117",
-"118",
-"119",
-"120",
-"121",
-"122",
-"123",
-"124",
-"125",
-"126",
-"127",
-"128",
-"129",
-"130",
-"131",
-"132",
-"133",
-"134",
-"135",
-"136",
-"137",
-"138",
-"139",
-"140",
-"141",
-"142",
-"143",
-"144",
-"145",
-"146",
-"147",
-"148",
-"149"
+"1071",
+"1072",
+"1073",
+"1074",
+"1075",
+"1076",
+"1077",
+"1078",
+"1079"
 ]
 }
