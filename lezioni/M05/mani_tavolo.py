@@ -225,4 +225,4 @@ def m05_gomme():
         if not q: [setattr(o,'hide_render',True) for o in OC+T.O]
         X=parteB(i) if q else parteA(i); L.posa(*(XLB if q else XLA)); [setattr(o,'hide_render',False) for o in L.O]; [setattr(o,'hide_render',X is None) for o in R.O]; X is None or R.posa(*X)
     tutti=[o for o in S.objects if o.type=='MESH']
-    return dict(n=151,anim=anim,camp=10,lastra=60,mobili=lambda f: [Lv,Ln]+R.O if f/1.25<61. else tutti,fuori_no=('guarnizione_parete','guarnizione_parete_n','guarn_flex5','guarn_flex5n','guarn_flex5v','flessibile5','dado_flex5','valvola_gall9','mano','cacciavite_taglio'),mar=.03)
+    return dict(n=151,anim=anim,camp=10,lastra=60,mobili=lambda f: [Lv,Ln]+R.O if f/1.25<61. else tutti if f/1.25<63.8 else [Sv,Sv2,Sn,Sn2]+OC+R.O+T.O,ricalco=False,fuori_no=('guarnizione_parete','guarnizione_parete_n','guarn_flex5','guarn_flex5n','guarn_flex5v','flessibile5','dado_flex5','valvola_gall9','mano','cacciavite_taglio'),mar=.03)

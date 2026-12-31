@@ -69,6 +69,7 @@ exec(compile(open('/home/claude/corso/blender_prova/ricalco.py').read(),'ricalco
 if os.environ.get('VERO'): exec(compile(open('/home/claude/corso/blender_prova/ombra.py').read(),'ombra.py','exec'),globals()); aggancia_ombra(); exec(compile(open('/home/claude/corso/blender_prova/tagli.py').read(),'tagli.py','exec'),globals())
 exec(compile(open('/home/claude/corso/blender_prova/inmezzo.py').read(),'inmezzo.py','exec'),globals())
 exec(compile(open('/home/claude/corso/blender_prova/fuori.py').read(),'fuori.py','exec'),globals())
+exec(compile(open('/home/claude/corso/blender_prova/controprova.py').read(),'controprova.py','exec'),globals())
 exec(compile(open('/home/claude/corso/blender_prova/schermo.py').read(),'schermo.py','exec'),globals())
 def gira(nome,dove=None,ricalco=True):
     if 'Tagli_' in globals() and not dove:
@@ -78,6 +79,9 @@ def gira(nome,dove=None,ricalco=True):
     if not dove and not os.environ.get('SENZA_MEZZI'):
         try: a,b=usati_di(nome); os.path.exists(OUT+nome+'/mezzi') or (in_mezzo(nome,a,b,130,subito=True),open(OUT+nome+'/mezzi','w').write('1'))
         except Exception as e: import traceback; print(nome,'in mezzo non riuscito:',traceback.format_exc()[-400:],flush=True)
+    if not dove and os.environ.get('VERO') and not os.environ.get('SENZA_CONTROPROVA') and not os.path.exists(OUT+nome+'/controprova.json'):
+        try: controprova(nome)
+        except Exception as e: import traceback; print(nome,'controprova non riuscita:',traceback.format_exc()[-600:],flush=True)
     if not dove and globals().get('ODORI_') and not os.environ.get('PALLINE') and not os.path.exists(OUT+nome+'/vapore'):
         try: esporta_odore(nome)
         except Exception as e: import traceback; print(nome,'velo non riuscito:',traceback.format_exc()[-500:],flush=True)

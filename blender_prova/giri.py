@@ -18,7 +18,7 @@ def _posto():
     except Exception: pass
     try: open('/proc/self/autogroup','w').write('-12' if CHE=='gira' else '-3')
     except Exception: pass
-    if CHE in('gira','nomi') or os.environ.get('CONSEGNATA'): return None
+    if CHE in('gira','nomi','controprova') or os.environ.get('CONSEGNATA'): return None
     D='/tmp/fila_prove/'; os.makedirs(D,exist_ok=True); io=os.getpid(); t0=time.time(); detto=0
     try: PR=open('/tmp/fila_prove_prima').read().split()
     except Exception: PR=[]
@@ -47,13 +47,13 @@ exec(compile(open('/home/claude/corso/blender_prova/gira.py').read().split("if _
 for q in ('dopo.py',): exec(compile(open(QUI+q).read(),q,'exec'),g)
 import flusso as FX, importa as IM; R_ACQUA={}
 [exec(compile(open('/home/claude/corso/lezioni/comuni/'+q).read(),q,'exec'),g) for q in ('base.py','taglio.py','sporco.py')]
-if os.environ.get('VERO'): exec(compile(open('/home/claude/corso/lezioni/comuni/vero.py').read(),'vero.py','exec'),g); prepara_vero(LEZ)
+if os.environ.get('VERO'): exec(compile(open('/home/claude/corso/lezioni/comuni/'+('vero_vecchio.py' if os.environ.get('VERO_VECCHIO') else 'vero.py')).read(),'vero.py','exec'),g); prepara_vero(LEZ)
 for q in (f'/home/claude/corso/lezioni/{LEZ}/riprese.py',):
     if os.path.exists(q): exec(compile(open(q).read(),q,'exec'),g)
 avvolgi_chiavi(R)
 if os.environ.get('VERO'): avvolgi_vero(R,LEZ)
 if os.environ.get('SOLIDO'): exec(compile(open(QUI+'solido.py').read(),'solido.py','exec'),g)
-if CHE not in('gira','nomi') and not os.environ.get('PIENO'):
+if CHE not in('gira','nomi','controprova') and not os.environ.get('PIENO'):
     def motore_clip(w,h,c,_mc=getattr(motore_clip,'vero_',motore_clip)):
         _mc(w,h,c)
         if w<=960: r=bpy.context.scene.render; r.use_simplify=True; bpy.context.scene.cycles.texture_limit_render='512'; r.use_persistent_data=False
@@ -82,6 +82,7 @@ def provini(nomi,fs,w,camp,usc):
 if CHE=='acqua': [(pulisci(),R_ACQUA[x]()) for x in A]
 elif CHE=='prova': provini(A[0].split('+'),[int(x) for x in A[1].split(',')],int(A[2]) if len(A)>2 else 480,int(A[3]) if len(A)>3 else 6,A[4] if len(A)>4 else 'pv')
 elif CHE=='gira': [gira(x) for x in A]
+elif CHE=='controprova': [controprova(x) for x in A]
 elif CHE=='esegui': exec(compile(open(A[0]).read(),A[0],'exec'),g)
 elif CHE=='nomi': print(' '.join(k for k in R if k.startswith('ic_' if LEZ=='ATTREZZI' else LEZ.lower()+'_')))
 elif CHE=='icone':

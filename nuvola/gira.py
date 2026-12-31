@@ -19,6 +19,12 @@ def lavora():
         if c_e(arch): print('già fatta',arch,flush=True); continue
         t=time.time(); log=f'/tmp/man/{n}.log'; e=dict(os.environ,OMP_NUM_THREADS='2',PYTHONFAULTHANDLER='1',**l.get('amb',{})); CA=l.get('cartelle') or [n]
         conta=lambda: sum(len([x for x in os.listdir(B+'fot/'+c) if x.endswith('.jpg')]) for c in CA if os.path.isdir(B+'fot/'+c)); prima=-1; ok=False
+        if l.get('da'):                                      # 31/12: una ripresa già fatta: si prendono i suoi fotogrammi, si confrontano con il vero, si rifanno solo quelli sbagliati
+            try:
+                z=f'/tmp/man/{n}.da.tar'; urllib.request.urlretrieve(f"https://github.com/{R}/releases/download/{TAG}/{l['da']}",z)
+                with tarfile.open(z) as q: q.extractall(B+'fot/',filter='data')
+                os.remove(z); [os.remove(B+f'fot/{c}/controprova.json') for c in CA if os.path.exists(B+f'fot/{c}/controprova.json')]
+            except Exception as e: print(n,'non si scarica:',repr(e)[:200],flush=True); continue
         for tenta in range(14):                              # se cade per un errore di memoria riparte da dov'era; si ferma solo se non va più avanti
             r=subprocess.run(['bash','-c',l['comando']],cwd=B,env=e,stdout=open(log,'a'),stderr=subprocess.STDOUT); ok=r.returncode==0 and os.path.exists(B+f'fot/{n}/0000.jpg')
             if ok: break

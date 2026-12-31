@@ -1,6 +1,7 @@
 #!/bin/bash
 # un computer di GitHub: prepara Blender, gira le riprese del suo gruppo, manda i fotogrammi nella pagina «filmati»
 exec 2>&1
+python3 nuvola/serve.py "$LAVORO"; [ $? -eq 3 ] && { echo 'tutto già fatto'; exit 0; }
 sudo mkdir -p /home/claude && sudo ln -sfn "$PWD" /home/claude/corso && sudo chown -h "$(id -u)" /home/claude/corso
 sudo apt-get update -qq >/dev/null; sudo apt-get install -y -qq libxrender1 libxxf86vm1 libxfixes3 libxi6 libxkbcommon0 libsm6 libice6 libgl1 libegl1 libgomp1 libcairo2 fonts-inter >/dev/null || true
 sudo cp -rn nuvola/caratteri/* /usr/share/fonts/ || true

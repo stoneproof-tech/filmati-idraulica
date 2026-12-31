@@ -4547,419 +4547,239 @@
 ],
 "059": [
 {
-"nome": "e10_pulisce",
-"lez": "E10",
-"comando": "NMAX=75 VERO=1 python3 giri.py E10 gira e10_pulisce",
+"nome": "m05_rimonta",
+"lez": "M05",
+"comando": "NMAX=176 VERO=1 python3 giri.py M05 gira m05_rimonta",
 "cartelle": [
-"e10_pulisce"
+"m05_rimonta"
 ],
-"n": 75,
+"n": 176,
 "v": "2",
-"peso": 1575
-},
-{
-"nome": "e10_lega",
-"lez": "E10",
-"comando": "NMAX=66 VERO=1 python3 giri.py E10 gira e10_lega",
-"cartelle": [
-"e10_lega"
-],
-"n": 66,
-"v": "2",
-"peso": 1404
-},
-{
-"nome": "e10_grasso",
-"lez": "E10",
-"comando": "NMAX=42 VERO=1 python3 giri.py E10 gira e10_grasso",
-"cartelle": [
-"e10_grasso"
-],
-"n": 42,
-"v": "2",
-"peso": 948
+"peso": 3494
 }
 ],
 "060": [
 {
-"nome": "e10_antimuffa",
-"lez": "E10",
-"comando": "NMAX=82 VERO=1 python3 giri.py E10 gira e10_antimuffa",
+"nome": "m05_trabocca",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_trabocca",
 "cartelle": [
-"e10_antimuffa"
+"m05_trabocca"
 ],
-"n": 82,
+"n": 53,
 "v": "2",
-"peso": 1708
+"peso": 557,
+"da": "m05_trabocca.v1.tar"
 },
 {
-"nome": "g02_liscia",
-"lez": "E10",
-"comando": "NMAX=58 VERO=1 python3 giri.py G02 gira g02_liscia",
+"nome": "m05_giu",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_giu",
 "cartelle": [
-"g02_liscia"
+"m05_giu"
 ],
-"n": 58,
-"v": "2",
-"peso": 1252
+"n": 39,
+"v": "3",
+"peso": 431,
+"da": "m05_giu.v2.tar"
 },
 {
-"nome": "e10_telo",
-"lez": "E10",
-"comando": "NMAX=45 VERO=1 python3 giri.py E10 gira e10_telo",
+"nome": "m05_infila",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_infila",
 "cartelle": [
-"e10_telo"
+"m05_infila"
 ],
-"n": 45,
+"n": 19,
 "v": "2",
-"peso": 1005
+"peso": 251,
+"da": "m05_infila.v1.tar"
+},
+{
+"nome": "m05_svuota",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_svuota",
+"cartelle": [
+"m05_svuota"
+],
+"n": 73,
+"v": "3",
+"peso": 737,
+"da": "m05_svuota.v2.tar"
+},
+{
+"nome": "m05_asciuga",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_asciuga",
+"cartelle": [
+"m05_asciuga"
+],
+"n": 42,
+"v": "3",
+"peso": 458,
+"da": "m05_asciuga.v2.tar"
 }
 ],
 "061": [
 {
-"nome": "o04_danno",
-"lez": "O04",
-"comando": "NMAX=62 VERO=1 python3 giri.py O04 gira o04_danno",
+"nome": "m05_dentro",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_dentro",
 "cartelle": [
-"o04_danno"
+"m05_dentro"
+],
+"n": 58,
+"v": "4",
+"peso": 602,
+"da": "m05_dentro.v3.tar"
+},
+{
+"nome": "m05_chiave",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_chiave",
+"cartelle": [
+"m05_chiave"
+],
+"n": 58,
+"v": "2",
+"peso": 602,
+"da": "m05_chiave.v1.tar"
+},
+{
+"nome": "mano_carta_raccordo",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py O01 controprova mano_carta_raccordo",
+"cartelle": [
+"mano_carta_raccordo"
+],
+"n": 65,
+"v": "2",
+"peso": 665,
+"da": "mano_carta_raccordo.v1.tar"
+},
+{
+"nome": "m05_retina",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_retina",
+"cartelle": [
+"m05_retina"
 ],
 "n": 62,
-"v": "1",
-"peso": 1328
-},
-{
-"nome": "o04_chiama",
-"lez": "O04",
-"comando": "NMAX=28 VERO=1 python3 giri.py O04 gira o04_chiama",
-"cartelle": [
-"o04_chiama"
-],
-"n": 28,
-"v": "1",
-"peso": 682
-},
-{
-"nome": "o04_carta",
-"lez": "O04",
-"comando": "NMAX=34 VERO=1 python3 giri.py O04 gira o04_carta",
-"cartelle": [
-"o04_carta"
-],
-"n": 34,
-"v": "1",
-"peso": 796
-},
-{
-"nome": "o04_carte",
-"lez": "O04",
-"comando": "NMAX=2 VERO=1 python3 giri.py O04 gira o04_carte",
-"cartelle": [
-"o04_carte"
-],
-"n": 2,
-"v": "1",
-"peso": 188
-},
-{
-"nome": "o06_ghiera",
-"lez": "O04",
-"comando": "NMAX=30 VERO=1 python3 giri.py O06 gira o06_ghiera",
-"cartelle": [
-"o06_ghiera"
-],
-"n": 30,
-"v": "1",
-"peso": 720
-},
-{
-"nome": "o04_sacco",
-"lez": "O04",
-"comando": "NMAX=26 VERO=1 python3 giri.py O04 gira o04_sacco",
-"cartelle": [
-"o04_sacco"
-],
-"n": 26,
-"v": "1",
-"peso": 644
-},
-{
-"nome": "o04_strizza",
-"lez": "O04",
-"comando": "NMAX=30 VERO=1 python3 giri.py O04 gira o04_strizza",
-"cartelle": [
-"o04_strizza"
-],
-"n": 30,
-"v": "1",
-"peso": 720
-},
-{
-"nome": "o04_vecchia",
-"lez": "O04",
-"comando": "NMAX=2 VERO=1 python3 giri.py O04 gira o04_vecchia",
-"cartelle": [
-"o04_vecchia"
-],
-"n": 2,
-"v": "1",
-"peso": 188
-},
-{
-"nome": "o04_asciutta",
-"lez": "O04",
-"comando": "NMAX=2 VERO=1 python3 giri.py O04 gira o04_asciutta",
-"cartelle": [
-"o04_asciutta"
-],
-"n": 2,
-"v": "1",
-"peso": 188
-},
-{
-"nome": "o04_conto",
-"lez": "O04",
-"comando": "NMAX=68 VERO=1 python3 giri.py O04 gira o04_conto",
-"cartelle": [
-"o04_conto"
-],
-"n": 68,
-"v": "1",
-"peso": 1442
-},
-{
-"nome": "o04_fine",
-"lez": "O04",
-"comando": "NMAX=50 VERO=1 python3 giri.py O04 gira o04_fine",
-"cartelle": [
-"o04_fine"
-],
-"n": 50,
-"v": "1",
-"peso": 1100
-},
-{
-"nome": "o04_messaggio",
-"lez": "O04",
-"comando": "NMAX=66 VERO=1 python3 giri.py O04 gira o04_messaggio",
-"cartelle": [
-"o04_messaggio"
-],
-"n": 66,
-"v": "1",
-"peso": 1404
+"v": "3",
+"peso": 638,
+"da": "m05_retina.v2.tar"
 }
 ],
 "062": [
 {
-"nome": "o04_goccia",
-"lez": "O04",
-"comando": "NMAX=55 VERO=1 python3 giri.py O04 gira o04_goccia",
+"nome": "mano_lavabo_finisce",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py O01 controprova mano_lavabo_finisce",
 "cartelle": [
-"o04_goccia"
+"mano_lavabo_finisce"
 ],
-"n": 55,
-"v": "1",
-"peso": 1195
+"n": 49,
+"v": "2",
+"peso": 521,
+"da": "mano_lavabo_finisce.v1.tar"
 },
 {
-"nome": "o05_gira",
-"lez": "O05",
-"comando": "NMAX=26 VERO=1 python3 giri.py O05 gira o05_gira",
+"nome": "m05_pezzi",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_pezzi",
 "cartelle": [
-"o05_gira"
+"m05_pezzi"
 ],
-"n": 26,
-"v": "1",
-"peso": 644
+"n": 62,
+"v": "2",
+"peso": 638,
+"da": "m05_pezzi.v1.tar"
 },
 {
-"nome": "d02_giu",
-"lez": "O05",
-"comando": "NMAX=46 VERO=1 python3 giri.py D02 gira d02_giu",
+"nome": "m05_muovi",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_muovi",
 "cartelle": [
-"d02_giu"
+"m05_muovi"
 ],
-"n": 46,
-"v": "1",
-"peso": 1024
+"n": 62,
+"v": "3",
+"peso": 638,
+"da": "m05_muovi.v2.tar"
 },
 {
-"nome": "o05_attrezzi",
-"lez": "O05",
-"comando": "NMAX=74 VERO=1 python3 giri.py O05 gira o05_attrezzi",
+"nome": "m06_coperchio",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M06 controprova m06_coperchio",
 "cartelle": [
-"o05_attrezzi"
+"m06_coperchio"
 ],
-"n": 74,
-"v": "1",
-"peso": 1556
-},
-{
-"nome": "d02_placchetta",
-"lez": "O05",
-"comando": "NMAX=48 VERO=1 python3 giri.py D02 gira d02_placchetta",
-"cartelle": [
-"d02_placchetta"
-],
-"n": 48,
-"v": "1",
-"peso": 1062
-},
-{
-"nome": "d02_leva",
-"lez": "O05",
-"comando": "NMAX=43 VERO=1 python3 giri.py D02 gira d02_leva",
-"cartelle": [
-"d02_leva"
-],
-"n": 43,
-"v": "1",
-"peso": 967
-},
-{
-"nome": "d02_ghiera",
-"lez": "O05",
-"comando": "NMAX=88 VERO=1 python3 giri.py D02 gira d02_ghiera",
-"cartelle": [
-"d02_ghiera"
-],
-"n": 88,
-"v": "1",
-"peso": 1822
-},
-{
-"nome": "d02_cartuccia",
-"lez": "O05",
-"comando": "NMAX=40 VERO=1 python3 giri.py D02 gira d02_cartuccia",
-"cartelle": [
-"d02_cartuccia"
-],
-"n": 40,
-"v": "1",
-"peso": 910
+"n": 37,
+"v": "3",
+"peso": 413,
+"da": "m06_coperchio.v2.tar"
 }
 ],
 "063": [
 {
-"nome": "o05_cartucce",
-"lez": "O05",
-"comando": "NMAX=38 VERO=1 python3 giri.py O05 gira o05_cartucce",
+"nome": "m05_alza",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_alza",
 "cartelle": [
-"o05_cartucce"
-],
-"n": 38,
-"v": "1",
-"peso": 872
-},
-{
-"nome": "o05_calibro",
-"lez": "O05",
-"comando": "NMAX=52 VERO=1 python3 giri.py O05 gira o05_calibro",
-"cartelle": [
-"o05_calibro"
+"m05_alza"
 ],
 "n": 52,
-"v": "1",
-"peso": 1138
+"v": "3",
+"peso": 548,
+"da": "m05_alza.v2.tar"
 },
 {
-"nome": "o05_calibro2",
-"lez": "O05",
-"comando": "NMAX=26 VERO=1 python3 giri.py O05 gira o05_calibro2",
+"nome": "m05_rubinetti",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_rubinetti",
 "cartelle": [
-"o05_calibro2"
-],
-"n": 26,
-"v": "1",
-"peso": 644
-},
-{
-"nome": "a06_maschio",
-"lez": "O05",
-"comando": "NMAX=2 VERO=1 python3 giri.py A06 gira a06_maschio",
-"cartelle": [
-"a06_maschio"
+"m05_rubinetti"
 ],
 "n": 2,
-"v": "1",
-"peso": 188
+"v": "2",
+"peso": 98,
+"da": "m05_rubinetti.v1.tar"
 },
 {
-"nome": "o05_filetto",
-"lez": "O05",
-"comando": "NMAX=25 VERO=1 python3 giri.py O05 gira o05_filetto",
+"nome": "m05_dado2",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_dado2",
 "cartelle": [
-"o05_filetto"
+"m05_dado2"
 ],
-"n": 25,
-"v": "1",
-"peso": 625
+"n": 146,
+"v": "3",
+"peso": 1394,
+"da": "m05_dado2.v2.tar"
 },
 {
-"nome": "a06_quattro",
-"lez": "O05",
-"comando": "NMAX=2 VERO=1 python3 giri.py A06 gira a06_quattro",
+"nome": "m05_vero",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_vero",
 "cartelle": [
-"a06_quattro"
+"m05_vero"
 ],
 "n": 2,
-"v": "1",
-"peso": 188
+"v": "2",
+"peso": 98,
+"da": "m05_vero.v1.tar"
 },
 {
-"nome": "o05_flex",
-"lez": "O05",
-"comando": "NMAX=28 VERO=1 python3 giri.py O05 gira o05_flex",
+"nome": "m05_scuola",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_scuola",
 "cartelle": [
-"o05_flex"
+"m05_scuola"
 ],
-"n": 28,
-"v": "1",
-"peso": 682
-},
-{
-"nome": "o05_flessibili",
-"lez": "O05",
-"comando": "NMAX=48 VERO=1 python3 giri.py O05 gira o05_flessibili",
-"cartelle": [
-"o05_flessibili"
-],
-"n": 48,
-"v": "1",
-"peso": 1062
-},
-{
-"nome": "o05_foto",
-"lez": "O05",
-"comando": "NMAX=58 VERO=1 python3 giri.py O05 gira o05_foto",
-"cartelle": [
-"o05_foto"
-],
-"n": 58,
-"v": "1",
-"peso": 1252
-},
-{
-"nome": "o05_messaggio",
-"lez": "O05",
-"comando": "NMAX=54 VERO=1 python3 giri.py O05 gira o05_messaggio",
-"cartelle": [
-"o05_messaggio"
-],
-"n": 54,
-"v": "1",
-"peso": 1176
-},
-{
-"nome": "o05_dove",
-"lez": "O05",
-"comando": "NMAX=38 VERO=1 python3 giri.py O05 gira o05_dove",
-"cartelle": [
-"o05_dove"
-],
-"n": 38,
-"v": "1",
-"peso": 872
+"n": 1,
+"v": "2",
+"peso": 89,
+"da": "m05_scuola.v1.tar"
 }
 ],
 "064": [
@@ -7781,48 +7601,15 @@
 ],
 "134": [
 {
-"nome": "e04_anello",
-"lez": "E04",
-"comando": "NMAX=81 VERO=1 python3 giri.py E04 gira e04_anello",
+"nome": "m05_gomme",
+"lez": "M05",
+"comando": "NMAX=122 VERO=1 python3 giri.py M05 gira m05_gomme",
 "cartelle": [
-"e04_anello"
+"m05_gomme"
 ],
-"n": 81,
+"n": 122,
 "v": "2",
-"peso": 1689
-},
-{
-"nome": "a02_112",
-"lez": "A02",
-"comando": "NMAX=65 VERO=1 python3 giri.py A02 gira a02_112",
-"cartelle": [
-"a02_112"
-],
-"n": 65,
-"v": "2",
-"peso": 1385
-},
-{
-"nome": "e04_corrente",
-"lez": "E04",
-"comando": "NMAX=49 VERO=1 python3 giri.py E04 gira e04_corrente",
-"cartelle": [
-"e04_corrente"
-],
-"n": 49,
-"v": "2",
-"peso": 1081
-},
-{
-"nome": "a02_gas",
-"lez": "A02",
-"comando": "NMAX=37 VERO=1 python3 giri.py A02 gira a02_gas",
-"cartelle": [
-"a02_gas"
-],
-"n": 37,
-"v": "2",
-"peso": 853
+"peso": 2468
 }
 ],
 "135": [
@@ -7930,162 +7717,164 @@
 ],
 "137": [
 {
-"nome": "e04_scarico",
-"lez": "E04",
-"comando": "NMAX=79 VERO=1 python3 giri.py E04 gira e04_scarico",
+"nome": "m05_giusto",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_giusto",
 "cartelle": [
-"e04_scarico"
+"m05_giusto"
 ],
-"n": 79,
+"n": 62,
 "v": "2",
-"peso": 1651
+"peso": 638,
+"da": "m05_giusto.v1.tar"
 },
 {
-"nome": "e01_goccia",
-"lez": "E01",
-"comando": "NMAX=65 VERO=1 python3 giri.py E01 gira e01_goccia",
+"nome": "m05_secchio",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_secchio",
 "cartelle": [
-"e01_goccia"
+"m05_secchio"
 ],
-"n": 65,
-"v": "1",
-"peso": 1385
+"n": 26,
+"v": "3",
+"peso": 314,
+"da": "m05_secchio.v2.tar"
 },
 {
-"nome": "e04_cestello",
-"lez": "E04",
-"comando": "NMAX=55 VERO=1 python3 giri.py E04 gira e04_cestello",
+"nome": "m05_ripesca",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_ripesca",
 "cartelle": [
-"e04_cestello"
+"m05_ripesca"
 ],
-"n": 55,
-"v": "2",
-"peso": 1195
+"n": 56,
+"v": "3",
+"peso": 584,
+"da": "m05_ripesca.v2.tar"
 },
 {
-"nome": "a02_riaccende",
-"lez": "A02",
-"comando": "NMAX=24 VERO=1 python3 giri.py A02 gira a02_riaccende",
+"nome": "m05_dita",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_dita",
 "cartelle": [
-"a02_riaccende"
+"m05_dita"
 ],
-"n": 24,
+"n": 2,
 "v": "2",
-"peso": 606
+"peso": 98,
+"da": "m05_dita.v1.tar"
 },
 {
-"nome": "n16_muro",
-"lez": "N16",
-"comando": "NMAX=16 VERO=1 python3 giri.py N16 gira n16_muro",
+"nome": "m05_regola",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_regola",
 "cartelle": [
-"n16_muro"
+"m05_regola"
 ],
-"n": 16,
+"n": 45,
+"v": "3",
+"peso": 485,
+"da": "m05_regola.v2.tar"
+},
+{
+"nome": "m05_chiude",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_chiude",
+"cartelle": [
+"m05_chiude"
+],
+"n": 41,
 "v": "2",
-"peso": 454
+"peso": 449,
+"da": "m05_chiude.v1.tar"
 }
 ],
 "138": [
 {
-"nome": "f04_rimetti",
-"lez": "F04",
-"comando": "NMAX=78 VERO=1 python3 giri.py F04 gira f04_rimetti",
+"nome": "m05_pompa",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_pompa",
 "cartelle": [
-"f04_rimetti"
+"m05_pompa"
 ],
-"n": 78,
+"n": 54,
 "v": "2",
-"peso": 1632
+"peso": 566,
+"da": "m05_pompa.v1.tar"
 },
 {
-"nome": "e08_scrive",
-"lez": "E08",
-"comando": "NMAX=68 VERO=1 python3 giri.py E08 gira e08_scrive",
+"nome": "d06_generale",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py D06 controprova d06_generale",
 "cartelle": [
-"e08_scrive"
+"d06_generale"
 ],
-"n": 68,
+"n": 35,
 "v": "2",
-"peso": 1442
+"peso": 395,
+"da": "d06_generale.v1.tar"
 },
 {
-"nome": "e04_guanti",
-"lez": "F01",
-"comando": "NMAX=48 VERO=1 python3 giri.py E04 gira e04_guanti",
+"nome": "m05_palla2",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_palla2",
 "cartelle": [
-"e04_guanti"
+"m05_palla2"
 ],
-"n": 48,
-"v": "2",
-"peso": 1062
+"n": 93,
+"v": "3",
+"peso": 917,
+"da": "m05_palla2.v2.tar"
 },
 {
-"nome": "a02_scale",
-"lez": "A02",
-"comando": "NMAX=38 VERO=1 python3 giri.py A02 gira a02_scale",
+"nome": "m05_retina2",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_retina2",
 "cartelle": [
-"a02_scale"
+"m05_retina2"
 ],
-"n": 38,
+"n": 44,
 "v": "2",
-"peso": 872
+"peso": 476,
+"da": "m05_retina2.v1.tar"
 }
 ],
 "139": [
 {
-"nome": "f04_secchio",
-"lez": "F01",
-"comando": "NMAX=78 VERO=1 python3 giri.py F04 gira f04_secchio",
+"nome": "m05_coperchio",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_coperchio",
 "cartelle": [
-"f04_secchio"
+"m05_coperchio"
 ],
-"n": 78,
-"v": "2",
-"peso": 1632
+"n": 37,
+"v": "3",
+"peso": 413,
+"da": "m05_coperchio.v2.tar"
 },
 {
-"nome": "f04_asciuga",
-"lez": "F04",
-"comando": "NMAX=66 VERO=1 python3 giri.py F04 gira f04_asciuga",
+"nome": "m05_attrezzi",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_attrezzi",
 "cartelle": [
-"f04_asciuga"
+"m05_attrezzi"
 ],
-"n": 66,
+"n": 134,
 "v": "2",
-"peso": 1404
+"peso": 1286,
+"da": "m05_attrezzi.v1.tar"
 },
 {
-"nome": "f01_pulsante",
-"lez": "F01",
-"comando": "NMAX=54 VERO=1 python3 giri.py F01 gira f01_pulsante",
+"nome": "mano_lavabo_leva",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py O01 controprova mano_lavabo_leva",
 "cartelle": [
-"f01_pulsante"
+"mano_lavabo_leva"
 ],
-"n": 54,
+"n": 59,
 "v": "2",
-"peso": 1176
-},
-{
-"nome": "n16_misura",
-"lez": "N16",
-"comando": "NMAX=26 VERO=1 python3 giri.py N16 gira n16_misura",
-"cartelle": [
-"n16_misura"
-],
-"n": 26,
-"v": "2",
-"peso": 644
-},
-{
-"nome": "n16_ricambi",
-"lez": "N16",
-"comando": "NMAX=2 VERO=1 python3 giri.py N16 gira n16_ricambi",
-"cartelle": [
-"n16_ricambi"
-],
-"n": 2,
-"v": "2",
-"peso": 188
+"peso": 611,
+"da": "mano_lavabo_leva.v1.tar"
 }
 ],
 "140": [
@@ -8147,59 +7936,52 @@
 ],
 "141": [
 {
-"nome": "n16_curva",
-"lez": "N16",
-"comando": "NMAX=76 VERO=1 python3 giri.py N16 gira n16_curva",
+"nome": "m05_alza2",
+"lez": "M05",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_alza2",
 "cartelle": [
-"n16_curva"
+"m05_alza2"
 ],
-"n": 76,
-"v": "2",
-"peso": 1594
+"n": 30,
+"v": "3",
+"peso": 350,
+"da": "m05_alza2.v2.tar"
 },
 {
-"nome": "m06_tondo",
-"lez": "M06",
-"comando": "NMAX=69 VERO=1 python3 giri.py M06 gira m06_tondo",
+"nome": "m05_palla",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_palla",
 "cartelle": [
-"m06_tondo"
-],
-"n": 69,
-"v": "2",
-"peso": 1461
-},
-{
-"nome": "f02_livello",
-"lez": "F01",
-"comando": "NMAX=51 VERO=1 python3 giri.py F02 gira f02_livello",
-"cartelle": [
-"f02_livello"
+"m05_palla"
 ],
 "n": 51,
 "v": "2",
-"peso": 1119
+"peso": 539,
+"da": "m05_palla.v1.tar"
 },
 {
-"nome": "o01_chiude",
-"lez": "N16",
-"comando": "NMAX=32 VERO=1 python3 giri.py O01 gira o01_chiude",
+"nome": "m05_crepa",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_crepa",
 "cartelle": [
-"o01_chiude"
-],
-"n": 32,
-"v": "2",
-"peso": 758
-},
-{
-"nome": "m06_metro2",
-"lez": "M06",
-"comando": "NMAX=2 VERO=1 python3 giri.py M06 gira m06_metro2",
-"cartelle": [
-"m06_metro2"
+"m05_crepa"
 ],
 "n": 2,
 "v": "2",
-"peso": 188
+"peso": 98,
+"da": "m05_crepa.v1.tar"
+},
+{
+"nome": "m05_esploso",
+"lez": "M05",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py M05 controprova m05_esploso",
+"cartelle": [
+"m05_esploso"
+],
+"n": 176,
+"v": "2",
+"peso": 1664,
+"da": "m05_esploso.v1.tar"
 }
 ],
 "142": [
@@ -9906,6 +9688,686 @@
 "v": "3",
 "peso": 929
 }
+],
+"1095": [
+{
+"nome": "e10_pulisce",
+"lez": "E10",
+"comando": "NMAX=75 VERO=1 python3 giri.py E10 gira e10_pulisce",
+"cartelle": [
+"e10_pulisce"
+],
+"n": 75,
+"v": "2",
+"peso": 1575
+},
+{
+"nome": "e10_lega",
+"lez": "E10",
+"comando": "NMAX=66 VERO=1 python3 giri.py E10 gira e10_lega",
+"cartelle": [
+"e10_lega"
+],
+"n": 66,
+"v": "2",
+"peso": 1404
+},
+{
+"nome": "e10_grasso",
+"lez": "E10",
+"comando": "NMAX=42 VERO=1 python3 giri.py E10 gira e10_grasso",
+"cartelle": [
+"e10_grasso"
+],
+"n": 42,
+"v": "2",
+"peso": 948
+}
+],
+"1096": [
+{
+"nome": "e04_anello",
+"lez": "E04",
+"comando": "NMAX=81 VERO=1 python3 giri.py E04 gira e04_anello",
+"cartelle": [
+"e04_anello"
+],
+"n": 81,
+"v": "2",
+"peso": 1689
+},
+{
+"nome": "a02_112",
+"lez": "A02",
+"comando": "NMAX=65 VERO=1 python3 giri.py A02 gira a02_112",
+"cartelle": [
+"a02_112"
+],
+"n": 65,
+"v": "2",
+"peso": 1385
+},
+{
+"nome": "e04_corrente",
+"lez": "E04",
+"comando": "NMAX=49 VERO=1 python3 giri.py E04 gira e04_corrente",
+"cartelle": [
+"e04_corrente"
+],
+"n": 49,
+"v": "2",
+"peso": 1081
+},
+{
+"nome": "a02_gas",
+"lez": "A02",
+"comando": "NMAX=37 VERO=1 python3 giri.py A02 gira a02_gas",
+"cartelle": [
+"a02_gas"
+],
+"n": 37,
+"v": "2",
+"peso": 853
+}
+],
+"1097": [
+{
+"nome": "e10_antimuffa",
+"lez": "E10",
+"comando": "NMAX=82 VERO=1 python3 giri.py E10 gira e10_antimuffa",
+"cartelle": [
+"e10_antimuffa"
+],
+"n": 82,
+"v": "2",
+"peso": 1708
+},
+{
+"nome": "g02_liscia",
+"lez": "E10",
+"comando": "NMAX=58 VERO=1 python3 giri.py G02 gira g02_liscia",
+"cartelle": [
+"g02_liscia"
+],
+"n": 58,
+"v": "2",
+"peso": 1252
+},
+{
+"nome": "e10_telo",
+"lez": "E10",
+"comando": "NMAX=45 VERO=1 python3 giri.py E10 gira e10_telo",
+"cartelle": [
+"e10_telo"
+],
+"n": 45,
+"v": "2",
+"peso": 1005
+}
+],
+"1098": [
+{
+"nome": "e04_scarico",
+"lez": "E04",
+"comando": "NMAX=79 VERO=1 python3 giri.py E04 gira e04_scarico",
+"cartelle": [
+"e04_scarico"
+],
+"n": 79,
+"v": "2",
+"peso": 1651
+},
+{
+"nome": "e01_goccia",
+"lez": "E01",
+"comando": "NMAX=65 VERO=1 python3 giri.py E01 gira e01_goccia",
+"cartelle": [
+"e01_goccia"
+],
+"n": 65,
+"v": "1",
+"peso": 1385
+},
+{
+"nome": "e04_cestello",
+"lez": "E04",
+"comando": "NMAX=55 VERO=1 python3 giri.py E04 gira e04_cestello",
+"cartelle": [
+"e04_cestello"
+],
+"n": 55,
+"v": "2",
+"peso": 1195
+},
+{
+"nome": "a02_riaccende",
+"lez": "A02",
+"comando": "NMAX=24 VERO=1 python3 giri.py A02 gira a02_riaccende",
+"cartelle": [
+"a02_riaccende"
+],
+"n": 24,
+"v": "2",
+"peso": 606
+},
+{
+"nome": "n16_muro",
+"lez": "N16",
+"comando": "NMAX=16 VERO=1 python3 giri.py N16 gira n16_muro",
+"cartelle": [
+"n16_muro"
+],
+"n": 16,
+"v": "2",
+"peso": 454
+}
+],
+"1099": [
+{
+"nome": "o04_danno",
+"lez": "O04",
+"comando": "NMAX=62 VERO=1 python3 giri.py O04 gira o04_danno",
+"cartelle": [
+"o04_danno"
+],
+"n": 62,
+"v": "1",
+"peso": 1328
+},
+{
+"nome": "o04_chiama",
+"lez": "O04",
+"comando": "NMAX=28 VERO=1 python3 giri.py O04 gira o04_chiama",
+"cartelle": [
+"o04_chiama"
+],
+"n": 28,
+"v": "1",
+"peso": 682
+},
+{
+"nome": "o04_carta",
+"lez": "O04",
+"comando": "NMAX=34 VERO=1 python3 giri.py O04 gira o04_carta",
+"cartelle": [
+"o04_carta"
+],
+"n": 34,
+"v": "1",
+"peso": 796
+},
+{
+"nome": "o04_carte",
+"lez": "O04",
+"comando": "NMAX=2 VERO=1 python3 giri.py O04 gira o04_carte",
+"cartelle": [
+"o04_carte"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "o06_ghiera",
+"lez": "O04",
+"comando": "NMAX=30 VERO=1 python3 giri.py O06 gira o06_ghiera",
+"cartelle": [
+"o06_ghiera"
+],
+"n": 30,
+"v": "1",
+"peso": 720
+},
+{
+"nome": "o04_sacco",
+"lez": "O04",
+"comando": "NMAX=26 VERO=1 python3 giri.py O04 gira o04_sacco",
+"cartelle": [
+"o04_sacco"
+],
+"n": 26,
+"v": "1",
+"peso": 644
+},
+{
+"nome": "o04_strizza",
+"lez": "O04",
+"comando": "NMAX=30 VERO=1 python3 giri.py O04 gira o04_strizza",
+"cartelle": [
+"o04_strizza"
+],
+"n": 30,
+"v": "1",
+"peso": 720
+},
+{
+"nome": "o04_vecchia",
+"lez": "O04",
+"comando": "NMAX=2 VERO=1 python3 giri.py O04 gira o04_vecchia",
+"cartelle": [
+"o04_vecchia"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "o04_asciutta",
+"lez": "O04",
+"comando": "NMAX=2 VERO=1 python3 giri.py O04 gira o04_asciutta",
+"cartelle": [
+"o04_asciutta"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "o04_conto",
+"lez": "O04",
+"comando": "NMAX=68 VERO=1 python3 giri.py O04 gira o04_conto",
+"cartelle": [
+"o04_conto"
+],
+"n": 68,
+"v": "1",
+"peso": 1442
+},
+{
+"nome": "o04_fine",
+"lez": "O04",
+"comando": "NMAX=50 VERO=1 python3 giri.py O04 gira o04_fine",
+"cartelle": [
+"o04_fine"
+],
+"n": 50,
+"v": "1",
+"peso": 1100
+},
+{
+"nome": "o04_messaggio",
+"lez": "O04",
+"comando": "NMAX=66 VERO=1 python3 giri.py O04 gira o04_messaggio",
+"cartelle": [
+"o04_messaggio"
+],
+"n": 66,
+"v": "1",
+"peso": 1404
+}
+],
+"1100": [
+{
+"nome": "f04_rimetti",
+"lez": "F04",
+"comando": "NMAX=78 VERO=1 python3 giri.py F04 gira f04_rimetti",
+"cartelle": [
+"f04_rimetti"
+],
+"n": 78,
+"v": "2",
+"peso": 1632
+},
+{
+"nome": "e08_scrive",
+"lez": "E08",
+"comando": "NMAX=68 VERO=1 python3 giri.py E08 gira e08_scrive",
+"cartelle": [
+"e08_scrive"
+],
+"n": 68,
+"v": "2",
+"peso": 1442
+},
+{
+"nome": "e04_guanti",
+"lez": "F01",
+"comando": "NMAX=48 VERO=1 python3 giri.py E04 gira e04_guanti",
+"cartelle": [
+"e04_guanti"
+],
+"n": 48,
+"v": "2",
+"peso": 1062
+},
+{
+"nome": "a02_scale",
+"lez": "A02",
+"comando": "NMAX=38 VERO=1 python3 giri.py A02 gira a02_scale",
+"cartelle": [
+"a02_scale"
+],
+"n": 38,
+"v": "2",
+"peso": 872
+}
+],
+"1101": [
+{
+"nome": "o04_goccia",
+"lez": "O04",
+"comando": "NMAX=55 VERO=1 python3 giri.py O04 gira o04_goccia",
+"cartelle": [
+"o04_goccia"
+],
+"n": 55,
+"v": "1",
+"peso": 1195
+},
+{
+"nome": "o05_gira",
+"lez": "O05",
+"comando": "NMAX=26 VERO=1 python3 giri.py O05 gira o05_gira",
+"cartelle": [
+"o05_gira"
+],
+"n": 26,
+"v": "1",
+"peso": 644
+},
+{
+"nome": "d02_giu",
+"lez": "O05",
+"comando": "NMAX=46 VERO=1 python3 giri.py D02 gira d02_giu",
+"cartelle": [
+"d02_giu"
+],
+"n": 46,
+"v": "1",
+"peso": 1024
+},
+{
+"nome": "o05_attrezzi",
+"lez": "O05",
+"comando": "NMAX=74 VERO=1 python3 giri.py O05 gira o05_attrezzi",
+"cartelle": [
+"o05_attrezzi"
+],
+"n": 74,
+"v": "1",
+"peso": 1556
+},
+{
+"nome": "d02_placchetta",
+"lez": "O05",
+"comando": "NMAX=48 VERO=1 python3 giri.py D02 gira d02_placchetta",
+"cartelle": [
+"d02_placchetta"
+],
+"n": 48,
+"v": "1",
+"peso": 1062
+},
+{
+"nome": "d02_leva",
+"lez": "O05",
+"comando": "NMAX=43 VERO=1 python3 giri.py D02 gira d02_leva",
+"cartelle": [
+"d02_leva"
+],
+"n": 43,
+"v": "1",
+"peso": 967
+},
+{
+"nome": "d02_ghiera",
+"lez": "O05",
+"comando": "NMAX=88 VERO=1 python3 giri.py D02 gira d02_ghiera",
+"cartelle": [
+"d02_ghiera"
+],
+"n": 88,
+"v": "1",
+"peso": 1822
+},
+{
+"nome": "d02_cartuccia",
+"lez": "O05",
+"comando": "NMAX=40 VERO=1 python3 giri.py D02 gira d02_cartuccia",
+"cartelle": [
+"d02_cartuccia"
+],
+"n": 40,
+"v": "1",
+"peso": 910
+}
+],
+"1102": [
+{
+"nome": "f04_secchio",
+"lez": "F01",
+"comando": "NMAX=78 VERO=1 python3 giri.py F04 gira f04_secchio",
+"cartelle": [
+"f04_secchio"
+],
+"n": 78,
+"v": "2",
+"peso": 1632
+},
+{
+"nome": "f04_asciuga",
+"lez": "F04",
+"comando": "NMAX=66 VERO=1 python3 giri.py F04 gira f04_asciuga",
+"cartelle": [
+"f04_asciuga"
+],
+"n": 66,
+"v": "2",
+"peso": 1404
+},
+{
+"nome": "f01_pulsante",
+"lez": "F01",
+"comando": "NMAX=54 VERO=1 python3 giri.py F01 gira f01_pulsante",
+"cartelle": [
+"f01_pulsante"
+],
+"n": 54,
+"v": "2",
+"peso": 1176
+},
+{
+"nome": "n16_misura",
+"lez": "N16",
+"comando": "NMAX=26 VERO=1 python3 giri.py N16 gira n16_misura",
+"cartelle": [
+"n16_misura"
+],
+"n": 26,
+"v": "2",
+"peso": 644
+},
+{
+"nome": "n16_ricambi",
+"lez": "N16",
+"comando": "NMAX=2 VERO=1 python3 giri.py N16 gira n16_ricambi",
+"cartelle": [
+"n16_ricambi"
+],
+"n": 2,
+"v": "2",
+"peso": 188
+}
+],
+"1103": [
+{
+"nome": "o05_cartucce",
+"lez": "O05",
+"comando": "NMAX=38 VERO=1 python3 giri.py O05 gira o05_cartucce",
+"cartelle": [
+"o05_cartucce"
+],
+"n": 38,
+"v": "1",
+"peso": 872
+},
+{
+"nome": "o05_calibro",
+"lez": "O05",
+"comando": "NMAX=52 VERO=1 python3 giri.py O05 gira o05_calibro",
+"cartelle": [
+"o05_calibro"
+],
+"n": 52,
+"v": "1",
+"peso": 1138
+},
+{
+"nome": "o05_calibro2",
+"lez": "O05",
+"comando": "NMAX=26 VERO=1 python3 giri.py O05 gira o05_calibro2",
+"cartelle": [
+"o05_calibro2"
+],
+"n": 26,
+"v": "1",
+"peso": 644
+},
+{
+"nome": "a06_maschio",
+"lez": "O05",
+"comando": "NMAX=2 VERO=1 python3 giri.py A06 gira a06_maschio",
+"cartelle": [
+"a06_maschio"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "o05_filetto",
+"lez": "O05",
+"comando": "NMAX=25 VERO=1 python3 giri.py O05 gira o05_filetto",
+"cartelle": [
+"o05_filetto"
+],
+"n": 25,
+"v": "1",
+"peso": 625
+},
+{
+"nome": "a06_quattro",
+"lez": "O05",
+"comando": "NMAX=2 VERO=1 python3 giri.py A06 gira a06_quattro",
+"cartelle": [
+"a06_quattro"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "o05_flex",
+"lez": "O05",
+"comando": "NMAX=28 VERO=1 python3 giri.py O05 gira o05_flex",
+"cartelle": [
+"o05_flex"
+],
+"n": 28,
+"v": "1",
+"peso": 682
+},
+{
+"nome": "o05_flessibili",
+"lez": "O05",
+"comando": "NMAX=48 VERO=1 python3 giri.py O05 gira o05_flessibili",
+"cartelle": [
+"o05_flessibili"
+],
+"n": 48,
+"v": "1",
+"peso": 1062
+},
+{
+"nome": "o05_foto",
+"lez": "O05",
+"comando": "NMAX=58 VERO=1 python3 giri.py O05 gira o05_foto",
+"cartelle": [
+"o05_foto"
+],
+"n": 58,
+"v": "1",
+"peso": 1252
+},
+{
+"nome": "o05_messaggio",
+"lez": "O05",
+"comando": "NMAX=54 VERO=1 python3 giri.py O05 gira o05_messaggio",
+"cartelle": [
+"o05_messaggio"
+],
+"n": 54,
+"v": "1",
+"peso": 1176
+},
+{
+"nome": "o05_dove",
+"lez": "O05",
+"comando": "NMAX=38 VERO=1 python3 giri.py O05 gira o05_dove",
+"cartelle": [
+"o05_dove"
+],
+"n": 38,
+"v": "1",
+"peso": 872
+}
+],
+"1104": [
+{
+"nome": "n16_curva",
+"lez": "N16",
+"comando": "NMAX=76 VERO=1 python3 giri.py N16 gira n16_curva",
+"cartelle": [
+"n16_curva"
+],
+"n": 76,
+"v": "2",
+"peso": 1594
+},
+{
+"nome": "m06_tondo",
+"lez": "M06",
+"comando": "NMAX=69 VERO=1 python3 giri.py M06 gira m06_tondo",
+"cartelle": [
+"m06_tondo"
+],
+"n": 69,
+"v": "2",
+"peso": 1461
+},
+{
+"nome": "f02_livello",
+"lez": "F01",
+"comando": "NMAX=51 VERO=1 python3 giri.py F02 gira f02_livello",
+"cartelle": [
+"f02_livello"
+],
+"n": 51,
+"v": "2",
+"peso": 1119
+},
+{
+"nome": "o01_chiude",
+"lez": "N16",
+"comando": "NMAX=32 VERO=1 python3 giri.py O01 gira o01_chiude",
+"cartelle": [
+"o01_chiude"
+],
+"n": 32,
+"v": "2",
+"peso": 758
+},
+{
+"nome": "m06_metro2",
+"lez": "M06",
+"comando": "NMAX=2 VERO=1 python3 giri.py M06 gira m06_metro2",
+"cartelle": [
+"m06_metro2"
+],
+"n": 2,
+"v": "2",
+"peso": 188
+}
 ]
 },
 "avvia": [
@@ -9932,6 +10394,16 @@
 "1091",
 "1092",
 "1093",
-"1094"
+"1094",
+"1095",
+"1096",
+"1097",
+"1098",
+"1099",
+"1100",
+"1101",
+"1102",
+"1103",
+"1104"
 ]
 }
