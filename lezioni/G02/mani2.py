@@ -27,7 +27,7 @@ def presa_cutter2(R_):
 @ripresa
 def g02_taglia():
     spigolo(CG2L); S=Sil2(vecchio=True); A_,c=attrezzo('cutter'); L,R_=Man10('left'),Man10('right'); XL=appoggiata2(L); XR=presa_cutter2(R_); M1,M2=cutter2(TA2,(.30,-1,.05)),cutter2(TA2,(.30,.05,-1))
-    bu=mat('taglio2',c=(.02,.02,.016),r=.9)[0]; X=np.linspace(-26,26,240); gx=[S.sez(x)[-1][1] for x in X]; F=[(j,j+1,j+241,j+240) for j in range(239)]; T1=oggetto('taglio2',[tuple(v3(x,q+.05,.03)) for x,q in zip(X,gx)]+[tuple(v3(x,q-.07,.13)) for x,q in zip(X,gx)],F,bu); T2=oggetto('taglio2b',[tuple(v3(x,.03,q+.05)) for x,q in zip(X,gx)]+[tuple(v3(x,.13,q-.07)) for x,q in zip(X,gx)],F,bu); W=[]
+    bu=mat('taglio2',c=(.02,.02,.016),r=.9)[0]; X=np.linspace(-26,26,240); gx=[S.sez(x)[-1][1] for x in X]; F=[(j,j+1,j+241,j+240) for j in range(239)]; T1=oggetto('taglio2',[tuple(v3(x,q+.02,.03)) for x,q in zip(X,gx)]+[tuple(v3(x,q-.035,.085)) for x,q in zip(X,gx)],F,bu); T2=oggetto('taglio2b',[tuple(v3(x,.03,q+.02)) for x,q in zip(X,gx)]+[tuple(v3(x,.085,q-.035)) for x,q in zip(X,gx)],F,bu); W=[]
     for o in (T1,T2): o['nome']='silicone'; n=len(o.data.vertices); V=np.empty(n*3,np.float32); o.data.vertices.foreach_get('co',V); W.append(V.reshape(-1,3))
     def segno(o,V,x): V=V.copy(); V[:,0]=np.minimum(V[:,0],x*K); o.data.vertices.foreach_set('co',V.ravel()); o.data.update(); o.hide_render=bool(x<=-25.9)
     def anim(f):
@@ -173,16 +173,18 @@ def presa_spruzzo2(R_):
         g=np.array([0,34,58,30, 0,42,62,32, 2,60,60,34, 4,64,62,36, 30,20,4,16,12],float); ct={'i':((-.1,-.6,2.5),(0,0,1)),'m':((-.1,-2.4,2.6),(0,0,1)),'t':((-1.5,1.0,6.0),(1,0,0))}; _G2['spruzzino']=presa10(R_,'spruzzino',ct,g,lambda Q: np.minimum(bo(Q),gr(Q)),(9.,-9.,34.),C=(3.5,-2.0,9.4),P=(-.94,0,-.34),D=(-.20,.06,-.98),w=(3,2,2),storta=.4,fermo=.02,prove=5)
         ct={'i':((-2.0,2.67,2.7),(0,-1,0)),'m':((-2.7,2.67,.8),(0,-1,0)),'a':((-2.4,2.67,-1.1),(0,-1,0)),'p':((-1.5,2.67,-2.9),(0,-1,0)),'t':((1.2,2.67,3.2),(0,-1,0))}; g=np.array([-3,30,18,9, 0,32,18,9, 3,32,20,10, 6,32,22,12, 20,18,0,16,12],float); _G2['spugna']=presa10(R_,'spugna',ct,g,lambda Q: np.minimum(np.max(np.abs(Q-np.array([0,1.2,0]))-np.array([3.5,1.45,5.46]),1),(Q[:,1]+1.81-np.abs(Q[:,2]))*.7071),(20.,26.,6.),C=(5.2,6.6,.6),P=(-.36,-.93,.06),D=(-.90,-.38,-.10),w=(2,2,2),storta=.4,fermo=.02,prove=4)
     return _G2['spruzzino'],_G2['spugna']
+def schiaccia2(o,m,k):
+    n=len(o.data.vertices); V=np.empty(n*3,np.float32); o.data.vertices.foreach_get('co',V); V=V.reshape(-1,3); a=2 if m else 1; s=1. if m else -1.; V[:,a]=V[:,a]*k+s*.0010; o.data.vertices.foreach_set('co',V.ravel()); o.data.update()
 @ripresa
 def e10_antimuffa():
     CA=((-20,30,64),(1.0,4.2,3.0),44,11,(0,.8,1)); spigolo(CA); R_=Man10('right',60.); rg=np.random.default_rng(11); mu=[mat('muffa1%d'%k,c=c,r=.95)[0] for k,c in enumerate(((.012,.013,.010),(.030,.032,.022),(.050,.048,.030)))]; MU=[]
     ce=[-13.6,-11,-7.6,-4.,-.5,3.5,7.,9.8,11.5]
     for j in range(190):
-        x=float(np.clip(rg.choice(ce)+rg.normal(0,1.2),-15,13.5)); m=j%2; d=abs(rg.normal(0,.62))+.05; n=int(rg.integers(3,8)); r=[rg.uniform(.03,.12)*(1 if d<1. else .6) for _ in range(n)]; L=[(x+rg.normal(0,.16),d+rg.normal(0,.10)) for _ in range(n)]; o=palline([tuple(v3(a,.012,max(.03,b)) if m else v3(a,max(.03,b),.012)) for a,b in L],[q*K for q in r],mu[j%3],'muffa10',8,6); o.scale=(1,1,1); o['nome']='muffa10'; MU.append((x,o))
+        x=float(np.clip(rg.choice(ce)+rg.normal(0,1.2),-15,13.5)); m=j%2; d=abs(rg.normal(0,.62))+.05; n=int(rg.integers(3,8)); r=[rg.uniform(.03,.12)*(1 if d<1. else .6) for _ in range(n)]; L=[(x+rg.normal(0,.16),d+rg.normal(0,.10)) for _ in range(n)]; o=palline([tuple(v3(a,.012,max(.03,b)) if m else v3(a,max(.03,b),.012)) for a,b in L],[q*K for q in r],mu[j%3],'muffa10',10,6); schiaccia2(o,m,.06); o['nome']='muffa10'; o.visible_shadow=False; MU.append((x,o))
     ba,n=mat('bagnato10',c=(.90,.94,.95),r=.03,spec=.7); n.su('Transmission Weight',.9); sc=mat('schiuma10',c=(.93,.94,.93),r=.5,sss=.1)[0]; GO=[]
     for j in range(260):
-        x=rg.uniform(-16,15); m=j%2; d=abs(rg.normal(0,1.7)); r=rg.uniform(.05,.17); o=palline([tuple(v3(x,.0,d+.05) if m else v3(x,d+.05,.0))],[r*K],ba if j%4 else sc,'gocce10',10,6); GO.append((x,o))
-    A_,sp=attrezzo('spruzzino'); OS=A_.oggetti('a.spruzzino'); [o.__setitem__('nome','antimuffa10') for o in OS]; B_,sg=attrezzo('spugna'); OB=B_.oggetti('a.spugna'); nb=[goccia_mesh() for _ in range(90)]; [o.__setitem__('nome','spruzzo10') for o in nb]; bx=rg.normal(0,1,(90,2)); bt=rg.uniform(0,1,90)
+        x=rg.uniform(-16,15); m=j%2; d=abs(rg.normal(0,1.7)); r=rg.uniform(.05,.17); o=palline([tuple(v3(x,.0,d+.05) if m else v3(x,d+.05,.0))],[r*K],ba if j%4 else sc,'gocce10',10,6); schiaccia2(o,m,.42 if j%4 else .22); GO.append((x,o))
+    A_,sp=attrezzo('spruzzino'); OS=A_.oggetti('a.spruzzino'); [o.__setitem__('nome','antimuffa10') for o in OS]; B_,sg=attrezzo('spugna'); OB=B_.oggetti('a.spugna'); nb=[goccia_mesh() for _ in range(420)]; [o.__setitem__('nome','spruzzo10') for o in nb]; bx=rg.normal(0,1,(420,2)); bt=rg.uniform(0,1,420); bs=rg.uniform(.45,1.25,420)
     XS,XG=presa_spruzzo2(R_); COL=[(6.4,-11.5),(14.2,-4.),(22.0,3.5),(29.8,10.5)]
     def anim(f):
         i=f/1.25; uno=i<41.5; [setattr(o,'hide_render',False) for o in OS]; [setattr(o,'hide_render',uno) for o in OB]
@@ -192,7 +194,7 @@ def e10_antimuffa():
                 vis=False
                 for t,x in COL:
                     a=(i-t-.5)/2.4; q=(a*1.6-bt[j]*.6)
-                    if 0<q<1 and a>0: vis=True; ar=np.array([x+bx[j,0]*2.4,max(.1,1.0+bx[j,1]*1.5),.35]); P_=bo*(1-q)+ar*q; o.location=v3(*P_); o.scale=(.020+.02*q,)*3; o.rotation_euler=(0,0,0)
+                    if 0<q<1 and a>0: vis=True; ar=np.array([x+bx[j,0]*2.4,max(.1,1.0+bx[j,1]*1.5),.35]); P_=bo*(1-q)+ar*q; o.location=v3(*P_); o.scale=((.0046+.0030*q)*bs[j],)*3; o.rotation_euler=(0,0,0)
                 o.hide_render=not vis
             for x,o in GO: o.hide_render=not any(i>t+1.6 and abs(x-c)<5.6 for t,c in COL)
             for x,o in MU: o.hide_render=False

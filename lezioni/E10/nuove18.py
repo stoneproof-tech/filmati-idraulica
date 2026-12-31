@@ -45,7 +45,7 @@ def spenta18(Z):
     [bpy.data.objects.remove(o) for o in list(bpy.data.objects) if o.type=='LIGHT' and 'lamp' in o.name.lower()]
 def segno18():
     n_=120; T=np.linspace(0,2*math.pi,n_); rr=1+.05*np.sin(T*3+1)+.035*np.sin(T*5+2)+.02*np.sin(T*9); X=4+31*rr*np.cos(T-.6); Z=46+26*rr*np.sin(T-.6); gr,_=mat('grafite',c=(.06,.06,.065),r=.7)
-    for i in range(n_-1): o=tubo([v3(X[i],261.75,Z[i]),v3(X[i+1],261.75,Z[i+1])],.030,6,gr,'segno10'); o['nome']='segno'
+    for i in range(n_-1): o=tubo([v3(X[i],261.75,Z[i]),v3(X[i+1],261.75,Z[i+1])],.019,6,gr,'segno10'); o['nome']='segno'; riga10(o)
 _matita_prima18=e10_matita
 @ripresa
 def e10_matita():

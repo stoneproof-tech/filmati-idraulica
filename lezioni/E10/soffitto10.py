@@ -68,10 +68,10 @@ def presa_rullo10(R_):
     return _PSO['rullo']
 @ripresa
 def e10_pittura():
-    Z=salotto(C10PEL); spenta10(); macchia10(Z,.80); segno18(); R_=Man10('right',60.); O=rullo10(); M0=[o.matrix_world.copy() for o in O]; so=[o for o in bpy.context.scene.objects if o.get('nome')=='soffitto' and o.type=='MESH']; [setattr(o,'matrix_world',Matrix.Translation((0,0,YSOF10*K))@Matrix.Diagonal((1.,1.,.10,1.))@Matrix.Translation((0,0,-YSOF10*K))@o.matrix_world) for o in list(bpy.context.scene.objects) if o.get('nome')=='segno']; ms=so[0].material_slots[0].material if so else mat('bianco10',c=(.84,.84,.82),r=.9)[0]
+    Z=salotto(C10PEL); spenta10(); macchia10(Z,.80); segno18(); R_=Man10('right',60.); O=rullo10(); M0=[o.matrix_world.copy() for o in O]; so=[o for o in bpy.context.scene.objects if o.get('nome')=='soffitto' and o.type=='MESH']; ms=mat('fresca10',c=(.93,.93,.915),r=.42,spec=.35)[0]
     g,T,goR=presa_rullo10(R_); PA=[(-34.,42.,26.4),(42.,-34.,46.),(-34.,42.,65.6)]; W2=10.8; ST=[]; n=80
     for k,(a,b,z) in enumerate(PA):
-        rg=np.random.default_rng(k+2); X=np.linspace(a,b,n); e1,e2=[W2+.35*np.sin(X*.21+p)+.2*np.sin(X*.7+q) for p,q in rg.uniform(0,6,(2,2))]; o=oggetto('vernice10',[(0,0,0)]*(2*n),[(j,j+1,j+1+n,j+n) for j in range(n-1)],ms); o['nome']='vernice10'; ST.append((o,X,z-e1,z+e2))
+        rg=np.random.default_rng(k+2); X=np.linspace(a,b,n); e1,e2=[W2+.35*np.sin(X*.21+p)+.2*np.sin(X*.7+q) for p,q in rg.uniform(0,6,(2,2))]; o=oggetto('vernice10',[(0,0,0)]*(2*n),[(j,j+1,j+1+n,j+n) for j in range(n-1)],ms); o['nome']='vernice10'; o.visible_shadow=False; o.visible_diffuse=False; ST.append((o,X,z-e1,z+e2))
     TT=[(4.,16.),(18.,30.),(32.,44.)]
     def anim(f):
         i=f/1.25; ks=0

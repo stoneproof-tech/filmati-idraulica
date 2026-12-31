@@ -95,7 +95,7 @@ def superfici_vere(d,parla=False):
             ti,b=_vtipo(m,nomi)
             if ti=='no': TI.setdefault('no',[]).append(k); continue
             D_=[(max(o.dimensions),sorted(o.dimensions)[1],sum(abs(x) for x in o.matrix_world.to_scale())/3) for o in O if len(o.data.vertices)]; f=float(np.median([q[2] for q in D_]))*10. if D_ else 10.; grande=bool(D_) and max(q[1] for q in D_)>6.
-            nuovo=1. if 'nuov' in k.lower() or all('nuov' in x for x in nomi) else 0.; _FMURO[0]=.38 if any('soffitt' in x for x in nomi) else 1.; _vveste(m,ti,b,f,grande,nuovo); TI.setdefault(ti,[]).append(k)
+            nuovo=1. if 'nuov' in k.lower() or all('nuov' in x for x in nomi) else 0.; _FMURO[0]=.10 if any('soffitt' in x for x in nomi) else 1.; _vveste(m,ti,b,f,grande,nuovo); TI.setdefault(ti,[]).append(k)
         except Exception as e: print('vero, materiale',k,repr(e)[:160],flush=True)
     for o in bpy.context.scene.objects:
         try:

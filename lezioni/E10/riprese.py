@@ -1,13 +1,25 @@
 
 exec(compile(open('/home/claude/corso/lezioni/E06/riprese.py').read(),'/home/claude/corso/lezioni/E06/riprese.py','exec'),globals())
+def ritaglia10(Z):
+    import cv2
+    for o in Z.oggetti('so.macchia'):
+        if o.type!='MESH' or len(o.data.vertices)!=4: continue
+        me=o.data; im=next((n.image for n in o.material_slots[0].material.node_tree.nodes if n.type=='TEX_IMAGE' and n.image),None); A=cv2.imread(bpy.path.abspath(im.filepath),-1) if im else None
+        if A is None or A.shape[2]<4: continue
+        h,w=A.shape[:2]; m=cv2.dilate((A[...,3]>3).astype(np.uint8),np.ones((9,9),np.uint8)); y,x=np.nonzero(m); H=cv2.convexHull(np.c_[x,y].astype(np.int32))[:,0].astype(float); H=H[::max(1,len(H)//60)]; U=np.c_[(H[:,0]+.5)/w,1-(H[:,1]+.5)/h]; uv=me.uv_layers.active.data; Q=np.array([uv[l.index].uv[:] for l in me.loops]); P=np.array([me.vertices[l.vertex_index].co[:] for l in me.loops]); T=np.linalg.lstsq(np.c_[Q,np.ones(len(Q))],P,rcond=None)[0]; V=np.c_[U,np.ones(len(U))]@T
+        if np.dot(np.cross(V[1]-V[0],V[2]-V[0]),me.polygons[0].normal)<0: V,U=V[::-1],U[::-1]
+        ma=o.material_slots[0].material; n_=me.uv_layers.active.name; me=bpy.data.meshes.new('so_macchia'); me.from_pydata(V.tolist(),[],[list(range(len(V)))]); l_=me.uv_layers.new(name=n_); [setattr(l_.data[k],'uv',tuple(U[me.loops[k].vertex_index])) for k in range(len(me.loops))]; me.materials.append(ma); me.update(); o.data=me
 def salotto(cam=None,via=(),aperto=False):
     Z=importa('E10',togli=('so.scala',),nomi={'soff2':'soffitto','soff3':'soffitto','soff4':'soffitto','soff5':'soffitto','so.pannello':'so.pannello','muro':'parete'}); luce_stanza('apartment',330,.75,[('finestra',(-14,-22,14),(0,-4,26),(9,9),2600,(1,.985,.96)),('riempi',(14,-20,8),(0,-4,26),(9,9),1300,(.97,.98,1)),('basso',(0,-6,4),(0,-4,26),(10,10),900,(1,.97,.93))]); [Z.mostra(i,False) for i in via]; Z.metti('so.lampada',Matrix.Translation((40,0,-8))@Z.MW['so.lampada'])
     if aperto: Z.mostra('so.pannello',False); Z.mostra('so.macchia',False)
+    ritaglia10(Z)
     if cam: cam_cm(*cam)
     return Z
 def asse10(p,d,k=1.):
     y=Vector(d).normalized(); x=y.cross(Vector((0,1,0))).normalized(); z=x.cross(y); return Matrix.Translation(Vector(p))@Matrix((x,y,z)).transposed().to_4x4()@Matrix.Scale(k,4)
 C10=((30,132,214),(4,258,40),42,11,(4,262,46)); C10_V=((12,212,100),(-1,270.5,43),58,8,(-4,272,44))
+def riga10(o):
+    n=len(o.data.vertices); V=np.empty(n*3,np.float32); o.data.vertices.foreach_get('co',V); V=V.reshape(-1,3); V[:,2]=26.166+(V[:,2]-26.175)*.03; o.data.vertices.foreach_set('co',V.ravel()); o.data.update(); o.visible_shadow=False; o.visible_diffuse=False
 def macchia10(Z,k): c=(4,261.9,46); Z.metti('so.macchia',Matrix.Translation(c)@Matrix.Diagonal((k,1,k,1))@Matrix.Translation(tuple(-q for q in c))@Z.MW['so.macchia'])
 @ripresa
 def e10_macchia():
@@ -17,7 +29,7 @@ def e10_macchia():
 @ripresa
 def e10_matita():
     Z=salotto(C10); macchia10(Z,.80); rg=np.random.default_rng(3); n_=120; T=np.linspace(0,2*math.pi,n_); rr=1+.05*np.sin(T*3+1)+.035*np.sin(T*5+2)+.02*np.sin(T*9); X=4+31*rr*np.cos(T-.6); Zz=46+26*rr*np.sin(T-.6); gr,_=mat('grafite',c=(.06,.06,.065),r=.7); S=[]
-    for i in range(n_-1): o=tubo([v3(X[i],261.75,Zz[i]),v3(X[i+1],261.75,Zz[i+1])],.030,6,gr,'segno10'); o['nome']='segno'; S.append(o)
+    for i in range(n_-1): o=tubo([v3(X[i],261.75,Zz[i]),v3(X[i+1],261.75,Zz[i+1])],.019,6,gr,'segno10'); o['nome']='segno'; riga10(o); S.append(o)
     A_,c=attrezzo('matita')
     def anim(f): t=fra(min(66,max(8,f)),8,66); i=min(n_-2,int(t*(n_-1))); [setattr(o,'hide_render',bool(k>=i or t<=0)) for k,o in enumerate(S)]; q=1-sm(fra(f,1,8))+sm(fra(f,67,76)); c.matrix_basis=W0@asse10((X[i]+64*q,261.5-48*q,Zz[i]-24*q),(.70,-.55,-.46),2.1)
     return dict(n=80,anim=anim,camp=8,lastra=40,mobili=A_.oggetti('a.matita')+S,mar=.03)
