@@ -150,3 +150,19 @@ def _monta_dito31(nome,fermi):
         if 'nome27' in o: o['nome']=o['nome27']; NO.append(o['nome27'])
     def anim(f): p,v=dito_dove31(f/1.25,T,fermi,fondo); mano_dito27(R_,p,v)
     return dict(n=d['n'],anim=anim,camp=10,lastra=64,mobili=R_.O,mar=.03,fuori_no=tuple(p.nome for p in P)+tuple(dict.fromkeys(NO))+('mano',))
+class Sacco31:
+    NU,NV=260,62
+    def __init__(s,r=7.6,h=17.,seme=14,nome='sacchetto',c=(.16,.25,.33)):
+        s.r,s.h=r,h; m,n=mat('sacchetto31',c=c,r=.26,spec=.55,coat=.25); g=n('ShaderNodeTexCoord').outputs['Object']; u=n('ShaderNodeTexNoise',{'Vector':g,'Scale':7.,'Detail':5.,'Distortion':1.3}); b=n('ShaderNodeBump',{'Height':u.outputs[0],'Strength':.42,'Distance':.04}); n.su('Normal',b.outputs[0]); rg=np.random.default_rng(seme); nu,nv=s.NU,s.NV
+        s.a=np.linspace(0,2*math.pi,nu,endpoint=False); s.t=np.r_[0,.004,np.linspace(.012,1,nv-2)]; s.fa=rg.uniform(0,6.28,12); s.c0=np.sort(rg.uniform(0,2*math.pi,15)); s.la=rg.uniform(.04,.13,15); s.pr=rg.uniform(.20,.95,15); s.da=rg.uniform(-.2,.45,15); s.st=rg.uniform(-.35,.35,15)
+        s.o=oggetto(nome,[(0,0,0)]*(nu*nv),[(j*nu+i,j*nu+(i+1)%nu,(j+1)*nu+(i+1)%nu,(j+1)*nu+i) for j in range(nv-1) for i in range(nu)],m); s.o['nome']=nome; q=s.o.modifiers.new('s','SOLIDIFY'); q.thickness=.006; q.offset=0.; s.posa((0,0,0))
+    def punti(s,k=0.,giro=0.):
+        t,a,r,h,f=s.t[:,None],s.a[None],s.r,s.h,s.fa; to=np.sqrt(np.maximum(0.,1-(1-np.minimum(1.,t/.05))**2)); sm_=lambda x: (lambda q: q*q*(3-2*q))(np.clip(x,0,1))
+        ra=r*(.88+.20*t+.05*np.sin(3.2*t+.4))*to*(1+.045*np.cos(2*a+.5+.4*t)+.03*np.cos(3*a+2.1-.7*t)); ra=ra+1.5*sm_((t-.86)/.14)
+        for c,l,p,d,q in zip(s.c0,s.la,s.pr,s.da,s.st): e=(a-c-q*t+math.pi)%(2*math.pi)-math.pi; ra=ra-to*p*np.exp(-np.abs(e/l)**1.35)*sm_((t-d)/.7)
+        ya=h*t+(.5*np.sin(2*a+f[0])+.34*np.sin(5*a+f[1])+.2*np.sin(9*a+f[2]))*t**3
+        rc=np.interp(s.t,(0,.05,.16,.30,.44,.55,.62,.68,.80,1.),(1.,1.,1.06,1.02,.74,.34,.13,.15,.27,.36))[:,None]*r*to; yc=np.interp(s.t,(0,.05,.30,.44,.55,.62,.68,1.),(0,.15,.27,.385,.49,.56,.625,.86))[:,None]*h; w=sm_((t-.26)/.30); pi=.55*np.sin(15*a+f[3]+1.2*np.sin(3*a+f[4]))+.30*np.sin(26*a+f[5])+.2*np.sin(9*a+f[6]); rc=rc*(1+w*.30*pi)+.12*np.sin(7*a+9*t+f[7])*to; yc=yc+w*.35*np.sin(4*a+f[8])*sm_((t-.7)/.3)
+        q=ra*(1-k)+rc*k; y=ya*(1-k)+yc*k; an=a+math.radians(giro)*sm_((t-.40)/.28)*np.ones_like(q); return np.stack([q*np.cos(an),y,q*np.sin(an)*(1-.05*(1-k))],2)
+    def posa(s,p,k=0.,giro=0.): Q=s.punti(k,giro).reshape(-1,3)+np.array(p,float); s.o.data.vertices.foreach_set('co',(np.c_[Q[:,0],-Q[:,2],Q[:,1]]*K).astype(np.float32).ravel()); s.o.data.update()
+fila_dito31('e01_attrezzi',['guanti','occhiali',('bacinella',bacinella18,dict(dritto=True)),_GR27('secchio_brocca',('secchio',lambda: secchio('#2f6fb0'),dict(dritto=True)),('brocca',None,dict(dritto=True))),'straccio','torcia','pinza_becchi','scovolino',('spazzolino',spazzolino18),('detersivo',_in_piedi_fila(detersivo18_cm),dict(dritto=True)),
+    _GR27('carta_sacchetto','carta',('sacchetto',lambda: Sacco31(6.4,14.) and None,dict(dritto=True)),'pennarello'),_GR27('se_serve',('aceto',_in_piedi_fila(aceto5_cm),dict(dritto=True)),'panno','ventosa',('chiave_nastro',chiave18,dict(lato='y',gira=90)))],fermi=(0,2,4,7,10,11))
