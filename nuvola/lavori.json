@@ -9863,6 +9863,17 @@
 ],
 "1094": [
 {
+"nome": "e08_versa",
+"lez": "E08",
+"comando": "NMAX=62 VERO=1 python3 giri.py E08 gira e08_versa",
+"cartelle": [
+"e08_versa"
+],
+"n": 62,
+"v": "3",
+"peso": 1328
+},
+{
 "nome": "e10_apri",
 "lez": "E10",
 "comando": "NMAX=72 VERO=1 python3 giri.py E10 gira e10_apri",
