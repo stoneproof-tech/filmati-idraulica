@@ -1,0 +1,7 @@
+blender_prova/tmp/
+blender_prova/fot/
+blender_prova/fot_bozza/
+*.so
+fabbrica/scene/*.bin
+__pycache__/
+*.log

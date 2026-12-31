@@ -1,0 +1,101 @@
+{
+ "M06": {
+  "tav": "serbatoio",
+  "titolo": "Il serbatoio da pulire: che cosa si chiude, e da dove esce l’acqua",
+  "parti": [
+   {
+    "n": 1,
+    "id": "gall",
+    "nome": "Galleggiante",
+    "f": "Quando il serbatoio è vuoto resta appeso. Con la spazzola non si tocca: il braccio si piega."
+   },
+   {
+    "n": 2,
+    "id": "valv",
+    "nome": "Entrata",
+    "f": "Da qui entra l’acqua nuova. Prima di svuotare si chiude il suo rubinetto."
+   },
+   {
+    "n": 3,
+    "id": "liv",
+    "nome": "Livello dell’acqua",
+    "f": "Per contare i litri, l’altezza si misura fino a qui. Non fino al coperchio."
+   },
+   {
+    "n": 4,
+    "id": "tropp",
+    "nome": "Troppopieno",
+    "f": "In fondo ha una retina, contro gli insetti. Si lava una volta all’anno."
+   },
+   {
+    "n": 5,
+    "id": "usc",
+    "nome": "Uscita verso la pompa",
+    "f": "Durante la pulizia si chiude: se no la melma entra nella pompa."
+   },
+   {
+    "n": 6,
+    "id": "sca",
+    "nome": "Scarico di fondo",
+    "f": "Si apre per svuotare e per sciacquare. È il buco più in basso."
+   },
+   {
+    "n": 7,
+    "id": "cop",
+    "nome": "Coperchio",
+    "f": "Si lava anche di sotto. Poi resta chiuso: senza luce non crescono le alghe."
+   }
+  ],
+  "t": [
+   "L’acqua della strada porta un poco di terra e di ruggine. Nel serbatoio sta ferma, e tutto scende sul fondo: è la melma, e dentro ci crescono i batteri.",
+   "Prima si toglie lo sporco, poi si disinfetta. Al contrario non funziona: la melma consuma la candeggina, e sotto i batteri restano vivi.",
+   "La candeggina è cloro sciolto in acqua. Per un serbatoio ne servono circa 50 milligrammi in ogni litro, per tutta la notte. È più di cento volte quella dell’acqua di casa: per questo non si beve finché l’odore non è sparito."
+  ],
+  "r": [
+   "Quanti litri tiene",
+   "litri = lunghezza × larghezza × altezza dell’acqua × 1000",
+   "Tutto in metri. Se è rotondo: metà larghezza × metà larghezza × 3,14 × altezza dell’acqua × 1000."
+  ],
+  "cerca": [
+   "usc",
+   "sca",
+   "liv"
+  ],
+  "leg": [
+   "valv",
+   "usc",
+   "sca",
+   "liv",
+   "tropp",
+   "cop"
+  ],
+  "c": {
+   "d": "Un serbatoio è lungo 1,2 metri e largo 0,8. L’acqua è alta un metro. Quanti litri di candeggina servono, a un litro ogni 1000?",
+   "f": "candeggina = 1,2 × 0,8 × 1 × 1000 ÷ 1000",
+   "p": [
+    "1,2 × 0,8 × 1 × 1000 = 960 litri d’acqua",
+    "960 ÷ 1000 = 0,96"
+   ],
+   "r": 0.96,
+   "u": "litri",
+   "tol": 0.03
+  },
+  "v": [
+   [
+    "Si può versare la candeggina senza togliere prima la melma.",
+    false,
+    "La melma la consuma, e i batteri restano."
+   ],
+   [
+    "Nel serbatoio si può entrare, se ci si sta poco.",
+    false,
+    "Lì dentro l’aria può mancare: si lavora sempre da fuori."
+   ],
+   [
+    "Dopo la candeggina, l’acqua si beve quando non si sente più l’odore.",
+    true,
+    "Prima servono acqua nuova, e mezz’ora di rubinetti aperti."
+   ]
+  ]
+ }
+}

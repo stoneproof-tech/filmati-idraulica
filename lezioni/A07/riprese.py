@@ -1,0 +1,34 @@
+
+for _p in ('/home/claude/corso/lezioni/A06/riprese.py',): exec(compile(open(_p).read(),_p,'exec'),globals())
+def boccetta7(x,z,ry=0.,y=-9.,inp=False,k=1.):
+    ro,_=mat('boc7',c=(.55,.03,.02),r=.32,coat=.3,sss=.05); bi,_=mat('tap7',c=(.86,.86,.84),r=.4); et,_=mat('eti7',c=(.90,.89,.84),r=.6); ne,_=mat('nero12',c=(.02,.02,.02),r=.5)
+    O=[cil('liquido7',[(.001,0),(1.35,0),(1.45,.12),(1.45,5.4),(1.25,6.1),(.75,6.5),(.72,7.0),(.001,7.0)],ro,56),cil('liquido7',[(1.47,1.0),(1.47,4.8)],et,56),cil('liquido7',[(.001,6.9),(.80,6.9),(.80,7.7),(.55,7.9),(.20,9.6),(.16,9.7),(.001,9.7)],bi,40)]; O.append(testo12('METALLI',.42*K,ne,Matrix.Translation((0,-1.49*K,3.5*K))@Matrix.Rotation(math.pi/2,4,'X'),'liquido7')); g=gruppo_t(O,None); [o.__setitem__('nome','liquido7') for o in O]; g.matrix_world=Matrix.Translation(v3(x,y,z))@Matrix.Rotation(math.radians(ry),4,'Z')@Matrix.Scale(k,4); return g,O
+def anelli7(x,z,y=-9.):
+    go,_=mat('gom7',c=(.03,.03,.032),r=.55); fi,_=mat('fib7',c=(.42,.10,.05),r=.7); ve,_=mat('con7',c=(.86,.86,.82),r=.45,sss=.1); O=[]
+    for (dx,dz,P,m) in ((0,0,[(.62,0),(1.02,0),(1.02,.20),(.62,.20)],fi),(2.6,.5,[(.55,0),(1.0,0),(1.0,.28),(.55,.28)],go),(.9,2.5,[(1.02,0),(1.55,0),(1.45,.35),(1.12,.95),(1.02,.95)],ve),(4.4,2.2,[(.80+.17*math.cos(t),.17+.17*math.sin(t)) for t in np.linspace(0,2*math.pi,18)[:-1]],go)): o=cil('guarnizione7',P,m,56,True); o.matrix_world=Matrix.Translation(v3(x+dx,y+.01,z+dz)); o['nome']='guarnizione7'; O.append(o)
+    return O
+@ripresa
+def a07_banco():
+    banco_b(((1.0,15,40),(1.0,-5.8,1.2),45,11,(1,-7,3)),False); A_,c=attrezzo('canapa_ciuffo'); c.matrix_basis=W0@Matrix.Translation((-13.0,-7.7,3.2))@Matrix.Rotation(math.radians(60),4,'Y')@Matrix.Scale(1.1,4); pv,_=mat('pas_v7',c=(.05,.22,.09),r=.35,coat=.3); bi,_=mat('tap7',c=(.86,.86,.84),r=.4); ne,_=mat('nero12',c=(.02,.02,.02),r=.5)
+    P=[cil('pasta7',[(.001,0),(2.2,0),(2.3,.1),(2.3,3.2),(.001,3.2)],pv,64),cil('pasta7',[(2.42,2.6),(2.42,3.7),(2.3,3.8),(.001,3.8)],bi,64),testo12('PASTA',.80*K,bi,Matrix.Translation((0,-2.34*K,1.4*K))@Matrix.Rotation(math.pi/2,4,'X'),'pasta7')]; g=gruppo_t(P,None); [o.__setitem__('nome','pasta7') for o in P]; g.matrix_world=Matrix.Translation(v3(-6.6,-9,.2)); B_,t=attrezzo('teflon_rotolo'); t.matrix_basis=W0@Matrix.Translation((-4.9,-9+.82,2.2))@Matrix.Rotation(math.radians(-12),4,'Y'); boccetta7(3.4,.0,0); D_,s=attrezzo('pistola_silicone'); [setattr(o,'hide_render',True) for o in D_.oggetti('a.pistola_silicone')]
+    wh,_=mat('car7',c=(.86,.87,.88),r=.35,coat=.2); bl,_=mat('car7b',c=(.03,.14,.42),r=.4); C=[cil('silicone7',[(.001,0),(2.35,0),(2.35,15.5),(2.1,15.8),(.9,16.0),(.85,17.2),(.001,17.2)],wh,56),cil('silicone7',[(2.37,3),(2.37,11)],bl,56),cil('silicone7',[(.001,17),(.75,17),(.24,23),(.001,23)],wh,32),testo12('SILICONE',1.15*K,wh,Matrix.Translation((0,-2.40*K,7*K))@Matrix.Rotation(math.pi/2,4,'X')@Matrix.Rotation(-math.pi/2,4,'Z'),'silicone7')]; h=gruppo_t(C,None); [o.__setitem__('nome','silicone7') for o in C]; h.matrix_world=Matrix.Translation(v3(16.8,-9+2.36,-2.6))@Matrix.Rotation(math.radians(-14),4,'Z')@Matrix.Rotation(-math.pi/2,4,'Y')@Matrix.Rotation(math.radians(90),4,'Z'); anelli7(7.4,4.6); return dict(n=1,anim=lambda f:None,camp=20,lastra=92)
+@ripresa
+def a07_liquido():
+    banco_b(((3.4,8,29),(2.4,-.4,0),48,9,(2,.4,1)),True,-10.); O=tubo_ferro_b(); ot,fl=ott6(); [setattr(o.material_slots[0],'material',ot if o.get('nome')=='tubo_b' else fl) for o in O[:2]]; g,L=boccetta7(0,0,0); m,n=mat('gel7',c=(.62,.05,.03),r=.06,coat=.6); n.b.inputs['Transmission Weight'].default_value=.5; T=bvh_mondo([o for o in O if o.get('nome')=='filetto_b']); Rv=[Rivolo([(x_,1.02*math.sin(a),1.02*math.cos(a)) for a in np.linspace(2.2,-1.3,16)],T,.16,.10,m=m,seme=i,nome='liquido7',verso=(x_,2.2,2.6),onde=.5) for i,x_ in enumerate((.95,1.35))]; V=Valvola_b(); go=goccia_mesh('liquido7'); go['nome']='liquido7'; go.material_slots[0].link='OBJECT'; go.material_slots[0].material=m
+    def anim(f):
+        e=1-sm(fra(f,3,20))+sm(fra(f,58,72)); x=.95 if f<38 else mix(.95,1.35,sm(fra(f,36,42))); g.matrix_world=Matrix.Translation(v3(x+.2+6*e,2.0+7*e,.6+9*e))@Matrix.Rotation(math.radians(28),4,'Y')@Matrix.Rotation(math.pi,4,'X')@Matrix.Translation((0,0,-9.7*K)); u=((f-24)%18)/18.; go.hide_render=not(22<f<56); q=.16*K*min(1,u*1.6); go.scale=(q,q,q); go.location=v3(x+.2,1.95-.75*max(0,u-.6)/.4,.6)
+        for i,r_ in enumerate(Rv): r_.posa(0,testa=min(1,max(0,(f-30-16*i)/16.)),forza=1. if f<118 else 1.)
+        a=1-sm(fra(f,72,92)); V.posa(1.76+11*a,0,2.5*a,3*a) if f<92 else V.posa(1.76-1.05*fra(min(126,f),92,126),1080*fra(min(126,f),92,126))
+    return dict(n=132,anim=anim,camp=8,lastra=52,mobili=L+[go]+[r_.o for r_ in Rv]+V.oggetti,mar=.03)
+@ripresa
+def a07_spacca():
+    banco_b(((3.6,6.4,24),(2.2,-.4,0),50,9,(2,.6,1.2)),True,-10.); tubo_ferro_b(); canapa1(); gr,_=mat('pla7',c=(.10,.105,.11),r=.42,coat=.1); d=cil('raccordo7',[(1.10,-.2),(1.62,-.2),(1.70,-.1),(1.70,2.7),(1.5,2.95),(1.35,3.2),(1.35,9),(1.05,9)],gr,72,True); lungo_x(d,.35); nm(d,'raccordo7'); cr=[]; bu,_=mat('buio_p',c=(.006,.006,.006),r=1.)
+    rg=np.random.default_rng(4); P_=[]; a0=math.radians(52)
+    for i in range(15): t=i/14; P_.append((.18+2.55*t,1.705*math.sin(a0+.05*math.sin(i*1.9)+.03*rg.normal()),1.705*math.cos(a0+.05*math.sin(i*1.9)+.03*rg.normal())))
+    c_=tubo([v3(*p) for p in P_],[.085*K*(1.35-.95*i/14) for i in range(15)],8,bu,'crepa7'); c_['nome']='crepa7'; w,n=mat('acq_b2',c=(.62,.84,.95),r=.02); n.b.inputs['Transmission Weight'].default_value=.9; n.b.inputs['IOR'].default_value=1.333; palline([tuple(v3(p[0],p[1]+.05,p[2]+.10)) for p in P_[1:11:2]],[.10*K,.13*K,.09*K,.12*K,.08*K],w,'perdita'); palline([tuple(v3(1.5+.3*i,-1.82-.1*(i%2),.2+.1*i)) for i in range(3)],[.16*K,.11*K,.13*K],w,'perdita'); return dict(n=1,anim=lambda f:None,camp=20,lastra=92)
+@ripresa
+def a07_spinge():
+    sala_sez(((.05,.80,5.7),(.05,.80,0),62,14,(.05,.8,0))); P=Piano((0,0,0),(1,0,0),(0,1,0),(0,0,-1)); T=tinta_taglio; G,X=filetti1(P); n=len(G); ac=T('acq1',(.16,.42,.52)); si=T('sil7',(.92,.92,.89)); polig(P,[(-1.85,.30),(X,.30),(X+.55,.30),(X+.55,G[0][3][1]+.09),(X,G[0][3][1]+.05)] if False else [(X,.30),(X+.9,.30),(X+.9,.66),(X,.66)],ac,.02,'acqua'); S_=[polig(P,g,si,.004,'silicone7') for g in G]; W=[polig(P,g,ac,.002,'acqua') for g in G]; bl=[polig(P,[(-1.62-.34*k*math.cos(t)*1.0,.70+.26*k*math.sin(t)*(1 if math.sin(t)>0 else 1.6)) for t in np.linspace(-math.pi/2,math.pi/2,18)]+[(-1.50,.70+.26*k),(-1.50,.70-.41*k)],si,-.004,'silicone7') for k in np.linspace(.15,1.,8)]
+    def anim(f):
+        t=sm(fra(f,8,56)); [setattr(o,'hide_render',i<t*n) for i,o in enumerate(S_)]; [setattr(o,'hide_render',not(i<t*n)) for i,o in enumerate(W)]; j=int(round(7*t)); [setattr(o,'hide_render',i!=j or t<.02) for i,o in enumerate(bl)]
+    return dict(n=66,anim=anim,camp=8,lastra=48,mobili=S_+W+bl,mar=.03)

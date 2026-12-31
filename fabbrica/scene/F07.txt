@@ -1,0 +1,33 @@
+muro_i0 |  | Parete | -75.5 135.0 -1.0 | null
+muro_i1 |  | Parete | 75.5 135.0 -1.0 | null
+muro_i2 |  | Parete | 0.0 49.8 -1.0 | null
+muro_i3 |  | Parete | 0.0 192.0 -1.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 105.0 | null
+fondo_i |  | Vano dietro la parete | 0.0 135.0 -16.0 | null
+telaio |  | Struttura di sostegno | 0.0 0.0 0.0 | null
+cassetta |  | Cassetta a incasso | 0.0 0.0 0.0 | null
+cass.acqua |  | Acqua nella cassetta | 0.0 61.0 -9.0 | null
+curva_risciacquo |  | Curva di risciacquo | 0.0 0.0 0.0 | null
+curva_scarico |  | Curva di scarico da 90/110 mm | 0.0 0.0 0.0 | null
+cass.scarico |  | Valvola di scarico (batteria) | 4.0 62.0 -9.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3,"e":34}
+cass.guarnizione | cass.scarico | Guarnizione della valvola di scarico | 4.0 62.3 -9.0 | {"a":[0,-1,0],"e":5,"r":3.4}
+cass.calcare |  |  | 4.0 61.6 -9.0 | null
+cass.carico |  | Valvola a galleggiante | -11.0 100.0 -9.0 | {"a":[1,0.25,0.4],"e":14,"r":2.4}
+cass.galleggiante | cass.carico | Galleggiante | -9.0 87.0 -9.0 | null
+cass.membrana | cass.carico | Membrana e filtro | -6.2 100.0 -9.0 | {"a":[1,0,0],"n":1.5,"c":1,"t":"mano","r":1.6}
+cass.arresto |  | Rubinetto d'arresto interno | -17.0 103.0 -7.0 | null
+cass.comando | cass.arresto | Comando del rubinetto interno | -17.0 103.0 -5.4 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1}
+cass.adduzione |  | Acqua fredda per la cassetta | 0.0 0.0 0.0 | null
+cass.leve |  | Leve della placca | 4.0 101.0 -5.0 | {"a":[0,0.4,1],"e":9,"r":3}
+sportellino |  | Protezione interna | 0.0 107.0 -1.6 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+telaietto |  | Telaio della placca | 0.0 107.0 0.2 | {"a":[0,0,1],"e":10,"r":8}
+telaietto.vite_dx | telaietto | Vite del telaio | 11.4 107.0 0.7 | {"a":[0,0,1],"n":3,"c":1,"t":"cacciavite_taglio","r":0.7}
+telaietto.vite_sx | telaietto | Vite del telaio | -11.4 107.0 0.7 | {"a":[0,0,1],"n":3,"c":1,"t":"cacciavite_taglio","r":0.7}
+placca |  | Placca di comando | 0.0 107.0 1.1 | {"a":[0,0.25,1],"e":13,"r":9,"mano":{"tipo":"piatta"}}
+vaso |  | Vaso sospeso | 0.0 0.0 0.0 | {"a":[0,0,1],"e":22,"r":14}
+sedile |  | Sedile con coperchio | 0.0 0.0 -10.0 | {"a":[0,1,0],"e":12,"r":14}
+tappetino |  | Tappetino fonoisolante | 0.0 28.0 0.2 | {"a":[0,0,1],"e":9,"r":9}
+manicotto_scarico |  | Manicotto di scarico da 90 mm | 0.0 22.0 3.0 | {"a":[0,0,1],"e":10,"r":4.5}
+manicotto_acqua |  | Manicotto dell'acqua da 45 mm | 0.0 32.0 3.0 | {"a":[0,0,1],"e":10,"r":2.4}
+dado_vaso_dx |  | Dado di fissaggio del vaso | 9.0 35.0 11.5 | {"a":[0,0,1],"n":4,"c":1.4,"t":"chiave_fissa","r":1}
+dado_vaso_sx |  | Dado di fissaggio del vaso | -9.0 35.0 11.5 | {"a":[0,0,1],"n":4,"c":1.4,"t":"chiave_fissa","r":1}

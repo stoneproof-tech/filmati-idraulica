@@ -1,0 +1,63 @@
+{
+"pagina": "filmati",
+"insieme": 2,
+"gruppi": {
+"000": [
+{
+"nome": "m05_rubinetto",
+"lez": "M05",
+"comando": "NMAX=37 VERO=1 python3 giri.py M05 gira m05_rubinetto",
+"cartelle": [
+"m05_rubinetto"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "m05_aceto",
+"lez": "M05",
+"comando": "NMAX=2 VERO=1 python3 giri.py M05 gira m05_aceto",
+"cartelle": [
+"m05_aceto"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "m05_crepa",
+"lez": "M05",
+"comando": "NMAX=2 VERO=1 python3 giri.py M05 gira m05_crepa",
+"cartelle": [
+"m05_crepa"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+},
+{
+"nome": "d12_dove",
+"lez": "D12",
+"comando": "NMAX=42 VERO=1 python3 giri.py D12 gira d12_dove",
+"cartelle": [
+"d12_dove"
+],
+"n": 42,
+"v": "1",
+"peso": 948
+},
+{
+"nome": "o01_foglio",
+"lez": "O01",
+"comando": "NMAX=170 VERO=1 python3 giri.py O01 gira o01_foglio",
+"cartelle": [
+"o01_foglio"
+],
+"n": 170,
+"v": "1",
+"peso": 3380
+}
+]
+}
+}

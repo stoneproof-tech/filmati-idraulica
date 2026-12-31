@@ -1,0 +1,73 @@
+muro |  | Parete | 32.0 135.0 -8.0 | null
+muro_sx |  | Parete | -106.0 135.0 87.0 | null
+pavimento |  | Pavimento | 24.0 -3.0 104.0 | null
+specchio |  | Specchio | 0.0 0.0 0.0 | null
+mensola |  | Mensola | 0.0 0.0 0.0 | null
+asciugamano |  | Asciugamano | 0.0 0.0 0.0 | null
+tubo_calda |  | Acqua calda sotto traccia | 0.0 0.0 0.0 | null
+tubo_fredda |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+tubo_fredda_wc |  | Acqua fredda per la cassetta | 0.0 0.0 0.0 | null
+scarico_lavabo |  | Scarico del lavabo sotto traccia | 0.0 0.0 0.0 | null
+bocca_lavabo |  | Attacco dello scarico nel muro | 0.0 53.0 0.0 | null
+scarico_wc |  | Scarico del WC | 0.0 0.0 0.0 | null
+colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+lavabo |  | Lavabo sospeso | 0.0 0.0 0.0 | {"a":[0,0,1],"e":14,"r":10}
+piletta |  | Piletta | 0.0 72.5 26.0 | {"a":[0,1,0],"n":5,"c":2,"t":"cacciavite_taglio","r":3}
+piletta.griglia | piletta | Griglia della piletta | 0.0 72.5 26.0 | {"a":[0,1,0],"e":5,"r":1.8,"mano":{"tipo":"pinza"}}
+piletta.capelli | piletta.griglia | Capelli impigliati | 0.0 72.5 26.0 | {"a":[0,1,0],"e":9,"r":1,"mano":{"tipo":"pinza"}}
+piletta.codolo | piletta | Codolo della piletta | 0.0 66.2 26.0 | null
+piletta.tappo | piletta | Tappo della piletta | 0.0 72.5 26.0 | null
+lavabo.acqua |  | Acqua nel lavabo | 0.0 72.4 26.0 | null
+lavabo.mulinello |  | Mulinello | 0.0 73.4 26.0 | {"a":[0,1,0]}
+tappo_muro |  | Tappo nel tubo dentro il muro | 0.0 0.0 0.0 | null
+piletta.sotto |  | Ghiera della piletta sotto il lavabo | 0.0 68.4 26.0 | {"a":[0,-1,0],"n":5,"c":2,"t":"pappagallo","r":2.9,"resta":1}
+sifone |  | Sifone a bottiglia | 0.0 0.0 0.0 | null
+sifone.ghiera_alta | sifone | Ghiera superiore del sifone | 0.0 60.6 26.0 | {"a":[0,-1,0],"n":4,"c":1.6,"t":"mano","r":2.9,"resta":1}
+sifone.canotto | sifone | Canotto | 0.0 53.2 26.0 | {"a":[0,-1,0],"e":9,"r":1.6}
+sifone.ghiera_canotto | sifone | Ghiera del canotto | 0.0 56.3 26.0 | {"a":[0,1,0],"n":3,"c":1.3,"t":"mano","r":2.6,"resta":1}
+sifone.corpo | sifone | Corpo del sifone | 0.0 49.5 26.0 | {"a":[0,-1,0.3],"e":9,"r":3.6,"man2":{"tipo":"cerchio","p":[0,3.3,0],"a":[0,1,0],"r":3.6,"d":[-0.86,0.22,0.46]}}
+sifone.acqua | sifone | Acqua del sifone | 0.0 47.6 26.0 | null
+sifone.morchia_corpo | sifone | Melma nel sifone | 0.0 49.5 26.0 | null
+sifone.guarnizione | sifone | Guarnizione del fondello | 0.0 43.4 26.0 | {"a":[0,-1,0],"e":5,"r":3.3}
+sifone.fondello | sifone | Fondello del sifone | 0.0 40.2 26.0 | {"a":[0,-1,0],"n":3,"c":1.8,"t":"mano","r":3.6}
+sifone.morchia | sifone.fondello |  | 0.0 40.9 26.0 | null
+sifone.carta_fondello | sifone | Carta intorno al fondello | 0.0 44.7 26.0 | null
+sifone.carta_alta | sifone | Carta intorno alla ghiera superiore | 0.0 60.5 26.0 | null
+sifone.carta_canotto | sifone | Carta intorno alla ghiera del canotto | 0.0 56.4 26.0 | null
+sifone.carta_tubo | sifone | Carta intorno alla ghiera del tubo a parete | 0.0 53.0 21.7 | null
+sifone.tubo | sifone | Tubo di scarico a parete | 0.0 53.0 9.9 | {"a":[0,0,1],"e":8,"r":1.6}
+sifone.ghiera_tubo | sifone | Ghiera del tubo a parete | 0.0 53.0 21.7 | {"a":[0,0,-1],"n":3,"c":1.4,"t":"mano","r":2.6,"resta":1}
+sifone.rosone | sifone | Rosone | 0.0 53.0 0.0 | {"a":[0,0,1],"e":4,"r":3.8}
+presa_c |  | Attacco femmina da 1/2" nel muro | -7.5 55.0 0.0 | {"a":[0,0,1],"r":1.2,"resta":1,"m":[0,0,0.2,30]}
+presa_f |  | Attacco femmina da 1/2" nel muro | 7.5 55.0 0.0 | {"a":[0,0,1],"r":1.2,"resta":1,"m":[0,0,0.2,30]}
+arresto_c |  | Rubinetto d'arresto dell'acqua calda | -7.5 55.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[-0.72,0.34,1]}
+arresto_c.comando | arresto_c | Comando del rubinetto d'arresto | -7.5 55.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[-0.72,0.34,1]}
+arresto_f |  | Rubinetto d'arresto dell'acqua fredda | 7.5 55.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[0.72,0.34,1]}
+arresto_f.comando | arresto_f | Comando del rubinetto d'arresto | 7.5 55.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[0.72,0.34,1]}
+flex_c |  | Flessibile dell'acqua calda | 0.0 0.0 0.0 | {"v":[-0.66,0.34,1],"a":[0,-1,0.25],"e":9,"r":0.7}
+flex_c.dado | flex_c | Dado del flessibile da 3/8" | -7.5 59.3 3.6 | {"v":[-0.66,0.34,1],"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flex_c.codolo | flex_c | Codolo M10 del flessibile | -1.1 82.9 5.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1,"v":[0.35,-1,0.75]}
+flex_f |  | Flessibile dell'acqua fredda | 0.0 0.0 0.0 | {"v":[0.66,0.34,1],"a":[0,-1,0.25],"e":9,"r":0.7}
+flex_f.dado | flex_f | Dado del flessibile da 3/8" | 7.5 59.3 3.6 | {"v":[0.66,0.34,1],"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flex_f.codolo | flex_f | Codolo M10 del flessibile | 1.1 82.9 5.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1,"v":[0.35,-1,0.75]}
+rub |  | Rubinetto a due manopole | 0.0 85.0 5.0 | null
+rub.sede_c | rub | Sede del vitone della calda | -7.2 87.6 5.0 | null
+rub.vitone_c | rub | Vitone della calda | -7.2 89.4 5.0 | {"a":[0,1,0],"n":4,"c":1.8,"t":"chiave_rullino","r":1.45}
+rub.stelo_c | rub.vitone_c | Stelo del vitone | -7.2 92.5 5.0 | null
+rub.guarn_c | rub.vitone_c | Guarnizione del vitone della calda | -7.2 86.5 5.0 | {"a":[0,-1,0],"e":3,"r":0.8,"mano":{"tipo":"pinza"}}
+rub.manopola_c | rub | Manopola della calda | -7.2 91.6 5.0 | {"a":[0,1,0],"e":5,"t":"mano","r":2.2}
+rub.vite_c | rub.manopola_c | Vite della manopola | -7.2 93.8 5.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"cacciavite_croce","r":0.6}
+rub.tappino_c | rub.manopola_c | Tappino rosso | -7.2 94.2 5.0 | {"a":[0,1,0],"e":3,"t":"cacciavite_taglio","r":0.9}
+rub.sede_f | rub | Sede del vitone della fredda | 7.2 87.6 5.0 | null
+rub.vitone_f | rub | Vitone della fredda | 7.2 89.4 5.0 | {"a":[0,1,0],"n":4,"c":1.8,"t":"chiave_rullino","r":1.45}
+rub.stelo_f | rub.vitone_f | Stelo del vitone | 7.2 92.5 5.0 | null
+rub.guarn_f | rub.vitone_f | Guarnizione del vitone della fredda | 7.2 86.5 5.0 | {"a":[0,-1,0],"e":3,"r":0.8,"mano":{"tipo":"pinza"}}
+rub.manopola_f | rub | Manopola della fredda | 7.2 91.6 5.0 | {"a":[0,1,0],"e":5,"t":"mano","r":2.2}
+rub.vite_f | rub.manopola_f | Vite della manopola | 7.2 93.8 5.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"cacciavite_croce","r":0.6}
+rub.tappino_f | rub.manopola_f | Tappino blu | 7.2 94.2 5.0 | {"a":[0,1,0],"e":3,"t":"cacciavite_taglio","r":0.9}
+rub.bocca | rub | Bocca | 0.0 85.0 5.0 | null
+rub.aeratore | rub | Aeratore | 0.0 94.2 17.5 | {"a":[0,-1,0],"n":3,"c":0.9,"t":"mano","r":1.2}
+rub.retina | rub.aeratore | Retina dell'aeratore, nel suo cestello | 0.0 94.2 17.5 | {"a":[0,1,0],"e":2.6,"r":0.9,"mano":{"tipo":"pinza","p":[0,0.2,0],"a":[0,1,0],"r":0.98}}
+rub.incrostazione | rub.aeratore | Calcare sull'aeratore | 0.0 94.2 17.5 | null
+telo |  | Telo per i pezzi | 20.0 0.3 58.0 | null
+panno_piletta |  | Panno sullo scarico | 0.0 73.5 26.0 | null

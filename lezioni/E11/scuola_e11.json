@@ -1,0 +1,105 @@
+{
+ "tav": "sotto_doccia",
+ "titolo": "Sotto il piatto doccia, tagliato",
+ "parti": [
+  {
+   "n": 1,
+   "id": "piatto",
+   "nome": "Piatto doccia",
+   "f": "È appoggiato su un dito di malta. Si alza in due: prima con le ventose, poi con le mani."
+  },
+  {
+   "n": 2,
+   "id": "gomma",
+   "nome": "Gomma grossa",
+   "f": "Sta fra il piatto e la piletta. Con il piatto alzato si toglie, e quella nuova si mette quando si richiude."
+  },
+  {
+   "n": 3,
+   "id": "corpo",
+   "nome": "Corpo della piletta",
+   "f": "Qui è murato: ha il cemento tutto intorno. Si libera con lo scalpello, e si cambia."
+  },
+  {
+   "n": 4,
+   "id": "giunto",
+   "nome": "Giunto",
+   "f": "Un dado e una gomma a cono, fra la piletta e il tubo. Si stringe con le mani."
+  },
+  {
+   "n": 5,
+   "id": "tubo",
+   "nome": "Tubo di scarico",
+   "f": "Di plastica grigia. Scende di un centimetro e mezzo ogni metro."
+  },
+  {
+   "n": 6,
+   "id": "massetto",
+   "nome": "Massetto",
+   "f": "Cemento e sabbia. Sopra lo scarico ce n’è solo un dito: si rompe a strati, piano."
+  },
+  {
+   "n": 7,
+   "id": "solaio",
+   "nome": "Solaio",
+   "f": "Regge la casa. Quando lo vedi, ti fermi: lì non si batte."
+  },
+  {
+   "n": 8,
+   "id": "mattonelle",
+   "nome": "Mattonelle di fianco",
+   "f": "Due per parte: si tolgono per metterci le mani. Poi se ne mettono quattro uguali."
+  }
+ ],
+ "t": [
+  "Fra il piatto e il solaio ci sono circa dieci centimetri di massetto. Dentro ci passa lo scarico, chiuso nel cemento.",
+  "Prima di battere si sa già dove passa il tubo. Il buco di lato della piletta dice da che parte va. Il metro dice quanto è fondo: un centimetro sotto il cemento.",
+  "Lo scalpello lavora in tre modi. Dritto, per fare il solco. Inclinato a metà, per staccare le scaglie. Sdraiato, vicino al tubo."
+ ],
+ "r": [
+  "Quanto è profondo il tubo",
+  "centimetri = profondità alla piletta + metri × 1,5",
+  "La profondità si misura dal pavimento finito, cioè dalla faccia delle mattonelle."
+ ],
+ "cerca": [
+  "giunto",
+  "gomma",
+  "massetto"
+ ],
+ "leg": [
+  "gomma",
+  "corpo",
+  "giunto",
+  "tubo",
+  "massetto",
+  "solaio"
+ ],
+ "c": {
+  "d": "Vicino alla piletta il tubo comincia a 4,5 centimetri sotto il pavimento finito. Scende di 1,5 centimetri ogni metro. A un metro e venti di distanza, a quanti centimetri comincia?",
+  "f": "profondità = 4,5 + 1,2 × 1,5",
+  "p": [
+   "1,2 × 1,5 = 1,8",
+   "4,5 + 1,8 = 6,3"
+  ],
+  "r": 6.3,
+  "u": "cm",
+  "tol": 0.1
+ },
+ "v": [
+  [
+   "Il cercatubi sente i fili anche con la corrente staccata.",
+   false,
+   "I fili li sente solo se ci passa la corrente. Per questo si cerca prima di abbassare il generale."
+  ],
+  [
+   "La fuga vuota salva la mattonella vicina.",
+   true,
+   "La crepa si ferma dove non c’è più lo stucco."
+  ],
+  [
+   "Se il giunto perde, si stringe il dado con la pinza.",
+   false,
+   "È di plastica, e si spacca. Si apre, e si rimette dritta la gomma."
+  ]
+ ]
+}

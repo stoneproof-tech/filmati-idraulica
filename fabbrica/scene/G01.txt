@@ -1,0 +1,43 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -158.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+tubo_c |  | Tubo della calda nel muro | 0.0 0.0 0.0 | null
+tubo_f |  | Tubo della fredda nel muro | 0.0 0.0 0.0 | null
+ecc_c |  | Eccentrico della calda | -7.5 110.0 0.0 | {"a":[0,0,1],"n":4,"c":1.5,"t":"chiave_rullino","r":1.3}
+rosone_c |  | Rosone | -7.5 110.0 0.0 | {"a":[0,0,1],"e":5,"r":3}
+ghiera_c |  | Ghiera del miscelatore della calda | -7.5 110.0 4.2 | {"a":[0,0,-1],"n":4,"c":1.2,"t":"chiave_rullino","r":1.8,"resta":1}
+guarn_c |  | Guarnizione piana da 3/4" | -7.5 110.0 4.4 | {"a":[0,0,1],"e":5,"r":1.2,"mano":{"tipo":"pinza"}}
+ecc_f |  | Eccentrico della fredda | 7.5 110.0 0.0 | {"a":[0,0,1],"n":4,"c":1.5,"t":"chiave_rullino","r":1.3}
+rosone_f |  | Rosone | 7.5 110.0 0.0 | {"a":[0,0,1],"e":5,"r":3}
+ghiera_f |  | Ghiera del miscelatore della fredda | 7.5 110.0 4.2 | {"a":[0,0,-1],"n":4,"c":1.2,"t":"chiave_rullino","r":1.8,"resta":1}
+guarn_f |  | Guarnizione piana da 3/4" | 7.5 110.0 4.4 | {"a":[0,0,1],"e":5,"r":1.2,"mano":{"tipo":"pinza"}}
+misc |  | Miscelatore da parete | 0.0 110.0 5.6 | {"a":[0,0,1],"e":14,"r":2.6}
+misc.attacco | misc | Attacco del flessibile da 1/2" | 0.0 106.0 7.2 | null
+misc.cappuccio | misc | Calotta del miscelatore | 0.0 112.2 7.2 | {"a":[0,1,0],"n":2,"c":1,"t":"mano","r":2.2}
+misc.leva | misc | Leva | 0.0 114.8 7.2 | {"a":[0,1,0],"e":5,"r":1.9}
+misc.cartuccia | misc | Cartuccia da 35 mm | 0.0 111.2 7.2 | {"a":[0,1,0],"e":6,"r":1.7}
+misc.deviatore | misc | Pomello del deviatore | 0.0 111.0 10.0 | {"a":[0,0,1],"n":3,"c":1,"t":"mano","r":1.1}
+asta |  | Asta saliscendi | 0.0 0.0 0.0 | null
+doccetta |  | Doccetta | 22.0 188.0 14.6 | {"a":[0,0.91,0.41],"n":4,"c":1.4,"t":"mano","r":1.3}
+doccetta.piatto | doccetta | Ugelli della doccetta | 22.0 194.2 18.9 | null
+doccetta.calcare | doccetta |  | 22.0 193.9 19.9 | null
+doccetta.limitatore | doccetta | Limitatore di portata | 22.0 177.4 9.9 | null
+tubo_doccia |  | Flessibile della doccia | 0.0 0.0 0.0 | {"a":[0,-1,0.3],"e":12,"r":0.8}
+tubo_doccia.cono | tubo_doccia | Dado conico del flessibile | 22.0 176.1 9.3 | {"a":[0,-0.9135,-0.4067],"n":3,"c":1.6,"t":"mano","r":1.25,"resta":1,"mano":{"tipo":"pinza"}}
+tubo_doccia.dado | tubo_doccia | Dado del flessibile | 0.0 105.4 7.2 | {"a":[0,-1,0],"n":3,"c":1.2,"t":"mano","r":1.2,"resta":1}
+tubo_giu |  | Flessibile con un capo libero | 0.0 0.0 0.0 | {"a":[0,-1,0.3],"e":12,"r":0.8,"dove":[2,88,10]}
+tubo_giu.dado | tubo_giu | Dado del flessibile | 0.0 105.4 7.2 | {"a":[0,-1,0],"n":3,"c":1.2,"t":"mano","r":1.2,"resta":1}
+sez.vecchio |  | Tubo vecchio, tagliato a metà | -56.0 13.0 60.0 | {"a":[0,1,0],"r":1.8}
+sez.nuovo |  | Tubo nuovo, tagliato a metà | -44.0 13.0 60.0 | {"a":[0,1,0],"r":1.8}
+catino |  | Bacinella con l'aceto | -64.0 0.4 64.0 | null
+catino.acqua | catino | Aceto | -64.0 0.4 64.0 | null
+piatto |  | Piatto doccia | 0.0 0.0 0.0 | null
+panno_griglia |  | Panno e cartone sul piatto doccia | 0.0 4.8 47.0 | null
+pil.griglia |  | Griglia della piletta | 0.0 3.4 47.0 | {"a":[0,1,0],"e":9,"r":5,"t":"mano","mano":{"tipo":"dita"}}
+pil.bicchiere |  | Bicchiere del sifone | 0.0 -0.6 47.0 | {"a":[0,1,0],"e":12,"r":3.6}
+pil.corpo |  | Corpo della piletta | 0.0 0.0 0.0 | null
+pil.capelli |  | Capelli e sapone | 0.0 1.4 47.0 | null
+cristallo |  | Parete in cristallo | 0.0 0.0 0.0 | null
+silicone.vecchio |  | Silicone vecchio | 0.0 6.2 0.4 | null
+silicone.nuovo |  | Cordone di silicone nuovo | 0.0 6.2 0.4 | null
+telo |  | Telo per i pezzi | -70.0 0.3 80.0 | null

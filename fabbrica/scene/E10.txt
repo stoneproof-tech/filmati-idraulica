@@ -1,0 +1,16 @@
+muro |  | Parete | 0.0 140.0 -47.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 110.0 | null
+soff2 |  | Soffitto | -100.0 264.0 90.0 | null
+soff3 |  | Soffitto | 100.0 264.0 90.0 | null
+soff4 |  | Soffitto | 0.0 264.0 -8.0 | null
+soff5 |  | Soffitto | 0.0 264.0 152.0 | null
+solaio |  | Solaio | 0.0 292.0 90.0 | null
+so.pannello |  | Cartongesso da aprire | 0.0 264.0 44.0 | {"a":[0,-1,0],"e":30,"r":16,"mano":{"tipo":"piatta"}}
+so.macchia |  | Macchia sul soffitto | 4.0 261.9 46.0 | null
+so.piletta |  | Piletta della doccia di sopra | 0.0 0.0 0.0 | null
+so.ghiera | so.piletta | Ghiera dello scarico | -5.0 274.0 44.0 | {"a":[1,0,0],"n":3,"c":1.5,"t":"mano","r":3.3,"resta":1}
+so.tubo |  | Tubo di scarico della doccia | 0.0 0.0 0.0 | {"a":[0,-1,0],"e":14,"r":2.5}
+so.oring | so.tubo | Guarnizione a labbro | 26.6 273.4 44.0 | {"a":[-1,0,0],"e":6,"r":2.7}
+so.adduzione |  | Tubi dell'acqua della doccia | 0.0 0.0 0.0 | null
+so.lampada |  | Lampadario | 0.0 0.0 0.0 | null
+so.scala |  | Scala | 0.0 0.0 0.0 | null

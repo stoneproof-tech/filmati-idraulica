@@ -1,0 +1,48 @@
+muro |  | Muro della casa | 0.0 140.0 -8.0 | null
+nm.sotto_a |  | Tubo sotto terra, verso la casa | 0.0 0.0 0.0 | null
+nm.sotto_b |  | Tubo sotto terra, dal contatore | 0.0 0.0 0.0 | null
+nm.rub |  | Tubo del rubinetto da giardino | 0.0 0.0 0.0 | null
+nm.racc |  | Raccordo tra polietilene e ferro | 0.0 0.0 0.0 | null
+terreno |  | Terreno | 0.0 0.0 0.0 | null
+prato |  | Prato | 0.0 0.0 0.0 | null
+marciapiede |  | Marciapiede | 0.0 1.0 15.0 | null
+e.rub |  | Rubinetto portagomma | 0.0 62.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.6,"e":9}
+e.vitone | e.rub | Vitone del rubinetto | 0.0 64.4 6.4 | {"a":[0,1,0],"n":4,"c":1.8,"t":"chiave_rullino","r":1.4}
+e.guarn | e.vitone | Guarnizione del vitone | 0.0 62.0 6.4 | {"a":[0,-1,0],"e":4,"r":0.9,"mano":{"tipo":"pinza"}}
+e.manopola | e.vitone | Manopola | 0.0 67.8 6.4 | {"a":[0,1,0],"n":2,"c":0.5,"t":"mano","r":2.2,"valvola":1}
+e.crepa | e.rub | Crepa da gelo | 0.6 61.4 8.2 | null
+e.muffa |  |  | 0.0 40.0 0.1 | null
+e.tubo_a |  | Tubo in polietilene, lato casa | 0.0 0.0 0.0 | null
+e.tubo_b |  | Tubo in polietilene, lato rete | 0.0 0.0 0.0 | null
+e.rotto |  | Tratto rotto | 0.0 -40.0 82.0 | {"a":[0,1,0],"e":14,"r":1.6}
+e.nuovo |  | Tratto nuovo | 0.0 -40.0 82.0 | {"a":[0,1,0],"e":14,"r":1.6}
+e.giunto_a |  | Raccordo a compressione | -12.0 -40.0 82.0 | {"a":[0,1,0],"e":12,"r":3}
+e.ghiera_a1 | e.giunto_a | Ghiera del raccordo | -16.6 -40.0 82.0 | {"a":[-1,0,0],"n":3,"c":1.5,"t":"mano","r":3,"resta":1}
+e.ghiera_a2 | e.giunto_a | Ghiera del raccordo | -7.4 -40.0 82.0 | {"a":[1,0,0],"n":3,"c":1.5,"t":"mano","r":3,"resta":1}
+e.giunto_b |  | Raccordo a compressione | 12.0 -40.0 82.0 | {"a":[0,1,0],"e":12,"r":3}
+e.ghiera_b1 | e.giunto_b | Ghiera del raccordo | 7.4 -40.0 82.0 | {"a":[-1,0,0],"n":3,"c":1.5,"t":"mano","r":3,"resta":1}
+e.ghiera_b2 | e.giunto_b | Ghiera del raccordo | 16.6 -40.0 82.0 | {"a":[1,0,0],"n":3,"c":1.5,"t":"mano","r":3,"resta":1}
+e.sabbia |  | Letto di sabbia | 0.0 -48.0 82.0 | null
+e.copre |  | Sabbia sopra il tubo | 0.0 -36.0 82.0 | null
+e.nastro |  | Nastro segnalatore | 0.0 -16.0 82.0 | null
+e.fango |  | Acqua nella buca | 0.0 -54.0 82.0 | null
+e.pozzetto |  | Pozzetto del contatore | 0.0 0.0 0.0 | null
+telo |  | Telo per i pezzi | -86.0 0.3 90.0 | null
+muro_n0 |  | Muro del pianerottolo | -90.0 130.0 -632.0 | null
+muro_n1 |  | Muro del pianerottolo | 90.0 130.0 -632.0 | null
+muro_n2 |  | Muro del pianerottolo | 0.0 36.0 -632.0 | null
+muro_n3 |  | Muro del pianerottolo | 0.0 192.0 -632.0 | null
+fondo_nicchia |  | Fondo della nicchia | 0.0 98.0 -642.5 | null
+pianerottolo |  | Pianerottolo | 0.0 -3.0 -549.0 | null
+sportello |  | Sportello della nicchia | -35.0 98.0 -619.4 | {"v":[0.14,0.34,1]}
+nm.rete |  | Tubo della rete, dentro il muro | 0.0 0.0 -620.0 | {"v":[0.14,0.34,1]}
+nm.casa |  | Tubo che va in casa, dentro il muro | 0.0 0.0 -620.0 | {"v":[0.14,0.34,1]}
+stucco_n |  | Malta intorno al tubo | 0.0 0.0 -620.0 | null
+tubo_arrivo |  | Tubo di arrivo dalla rete | -30.3 96.0 -631.0 | {"v":[0.14,0.34,1]}
+rubinetto_gestore |  | Rubinetto del gestore | -23.0 96.0 -631.0 | {"v":[0.14,0.34,1]}
+contatore |  | Contatore | -9.0 96.0 -631.0 | {"v":[0.14,0.34,1]}
+rotellina | contatore | Rotellina del contatore | -9.0 97.2 -627.2 | {"v":[0.14,0.34,1]}
+tubo_medio |  | Tubo dopo il contatore | 4.5 96.0 -631.0 | {"v":[0.14,0.34,1]}
+valvola_generale |  | Valvola generale a sfera | 14.0 96.0 -631.0 | {"a":[0,0,1],"e":14,"r":2.3,"v":[0.14,0.34,1]}
+comando_generale | valvola_generale | Leva della valvola generale | 14.0 99.9 -631.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3,"valvola":1,"v":[0.14,0.34,1]}
+tubo_casa |  | Tubo verso l'appartamento | 26.2 96.0 -631.0 | {"v":[0.14,0.34,1]}

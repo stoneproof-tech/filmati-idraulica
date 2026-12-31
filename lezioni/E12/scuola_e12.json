@@ -1,0 +1,35 @@
+{
+ "tav": "sotto_doccia",
+ "titolo": "La doccia richiusa, tagliata",
+ "parti": [
+  {"n": 1, "id": "piatto", "nome": "Piatto doccia", "f": "Appoggia su un dito di malta fresca. Si mette in piano: la pendenza verso lo scarico è già dentro il piatto."},
+  {"n": 2, "id": "gomma", "nome": "Gomma grossa", "f": "Sta fra il piatto e la piletta. Si mette a malta dura, prima del piatto: dopo non ci si arriva più."},
+  {"n": 3, "id": "corpo", "nome": "Corpo della piletta", "f": "Mentre si versa la malta, una mano lo tiene fermo. Poi lo tiene la malta."},
+  {"n": 4, "id": "giunto", "nome": "Giunto", "f": "È già stato provato con l’acqua, a pavimento aperto. Sotto la malta non lo vedi più."},
+  {"n": 5, "id": "tubo", "nome": "Tubo di scarico", "f": "La malta va prima sotto il tubo, e poi sopra: se sotto resta un vuoto, il tubo si abbassa."},
+  {"n": 6, "id": "massetto", "nome": "Malta nuova", "f": "Riempie lo scavo fino a filo del cemento vecchio. Un giorno per indurire, due se fa freddo."},
+  {"n": 7, "id": "solaio", "nome": "Solaio", "f": "Regge la casa. Sta sotto a tutto, e non si tocca."},
+  {"n": 8, "id": "mattonelle", "nome": "Mattonelle di fianco", "f": "Si mettono per ultime, dopo le prime due prove. Le fughe con lo stucco, il bordo del piatto con il silicone."}
+ ],
+ "t": [
+  "Si richiude dal basso in alto. Malta intorno al tubo, gomma grossa, un dito di malta, il piatto, la ghiera, le mattonelle.",
+  "Le prove si fanno prima di chiudere quello che sta sopra. Se perde, si riapre un passaggio solo, e non tutto.",
+  "La bolla della livella sta sempre dalla parte alta. Si preme da quella parte, finché torna in mezzo."
+ ],
+ "r": ["Quanta malta serve", "chili = lungo × largo × fondo × 2, con le misure in decimetri", "Un decimetro è dieci centimetri. Un litro di malta pesa circa due chili."],
+ "cerca": ["gomma", "massetto", "piatto"],
+ "leg": ["gomma", "corpo", "giunto", "tubo", "massetto", "solaio"],
+ "c": {
+  "d": "Lo scavo è lungo 35 centimetri, largo 20 e profondo 8. Ogni litro di malta pesa 2 chili. Quanti chili di malta servono?",
+  "f": "chili = 3,5 × 2 × 0,8 × 2",
+  "p": ["3,5 × 2 × 0,8 = 5,6 litri", "5,6 × 2 = 11,2"],
+  "r": 11.2,
+  "u": "kg",
+  "tol": 0.3
+ },
+ "v": [
+  ["Se la bolla è a destra, si preme a sinistra.", false, "La bolla sta dalla parte alta. È lì che si preme, per abbassarla."],
+  ["Le prime due prove si fanno prima di mettere le mattonelle.", true, "Se perde, rialzare il piatto è ancora facile."],
+  ["Fra il piatto e la mattonella va lo stucco, come nelle altre fughe.", false, "Lì va il silicone. Il piatto si muove appena, e lo stucco si crepa."]
+ ]
+}

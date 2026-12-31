@@ -1,0 +1,269 @@
+{
+"A01": [],
+"A03": [],
+"A04": [],
+"A05": [
+"a05_sfera"
+],
+"A06": [
+"a06_cono",
+"a06_20x2",
+"a06_tubo"
+],
+"A07": [
+"a07_spinge"
+],
+"A08": [],
+"A09": [],
+"A10": [],
+"B01": [
+"b01_dentro"
+],
+"B02": [],
+"B03": [
+"b03_dentro"
+],
+"B04": [],
+"B05": [
+"b05_dentro",
+"b05_troppo"
+],
+"B06": [
+"b06_dentro",
+"b06_vuoto"
+],
+"B07": [
+"b07_dentro",
+"b07_troppo"
+],
+"B08": [
+"b08_dentro",
+"b08_chiuso"
+],
+"B09": [
+"b09_dentro",
+"b09_tira"
+],
+"B10": [],
+"B11": [
+"b11_dentro"
+],
+"B12": [
+"b12_verso",
+"b12_contrario",
+"b12_ribaltata",
+"b12_dentro"
+],
+"B13": [
+"b13_piena",
+"b13_canale"
+],
+"B14": [],
+"B15": [
+"b15_aria"
+],
+"B16": [
+"b16_pila",
+"b16_giusto",
+"b16_sbagliato",
+"b16_dentro"
+],
+"C01": [],
+"C02": [],
+"C03": [
+"c03_chiodo",
+"c03_bordo",
+"c03_smusso",
+"c03_dentro"
+],
+"C04": [
+"c04_sezione"
+],
+"C05": [
+"c05_dentro"
+],
+"C06": [
+"c06_dentro"
+],
+"C07": [],
+"C08": [],
+"C09": [],
+"D01": [
+"d01_sezione"
+],
+"D02": [],
+"D03": [
+"d03_dentro"
+],
+"D04": [
+"d04_sezione",
+"d04_storta"
+],
+"D05": [
+"d05_sezione"
+],
+"D06": [
+"d06_dentro"
+],
+"D07": [
+"d07_corsa",
+"d07_fermo"
+],
+"D08": [],
+"D09": [
+"d09_sezione"
+],
+"D10": [
+"d10_dentro",
+"d10_intasato"
+],
+"D11": [
+"d11_ghiaccio",
+"d11_antigelo"
+],
+"D12": [
+"d12_dentro",
+"d12_granello"
+],
+"D13": [
+"d13_dentro"
+],
+"D14": [
+"d14_dentro"
+],
+"E02": [
+"e02_senza",
+"e02_strati",
+"e02_cono",
+"e02_contrario"
+],
+"E03": [],
+"E06": [
+"e06_tappo",
+"e06_passa",
+"e06_ferma",
+"e06_senza"
+],
+"E09": [
+"e09_verso",
+"e09_monta"
+],
+"F03": [],
+"F05": [],
+"F06": [],
+"F07": [
+"f07_dentro",
+"f07_corto"
+],
+"F08": [],
+"F09": [],
+"G01": [
+"g01_tubi"
+],
+"G02": [
+"g02_piatto"
+],
+"G03": [
+"g03_sezione",
+"g03_buona"
+],
+"G04": [
+"g04_sezione"
+],
+"G05": [],
+"H01": [
+"h01_sezione",
+"h01_nuova"
+],
+"H02": [
+"h02_sezione",
+"h02_infila"
+],
+"H03": [
+"h03_granello"
+],
+"H04": [
+"h04_piegato"
+],
+"H05": [
+"h05_basso",
+"h05_tappo",
+"h05_alto"
+],
+"H06": [
+"h06_oring"
+],
+"H07": [],
+"H08": [
+"h08_dentro"
+],
+"I01": [
+"i01_vuoto"
+],
+"I02": [
+"i02_molla",
+"i02_cresce",
+"i02_granello",
+"i02_vaso"
+],
+"I03": [],
+"I04": [],
+"I05": [],
+"I06": [],
+"I07": [],
+"I08": [],
+"I09": [],
+"I10": [],
+"I11": [],
+"I12": [
+"i12_ustione"
+],
+"L01": [
+"l01_conti",
+"l01_bolletta"
+],
+"L02": [],
+"L03": [],
+"L04": [
+"l04_ordine",
+"l04_conto"
+],
+"L05": [],
+"L06": [],
+"M01": [
+"m01_lavora",
+"m01_scarico"
+],
+"M02": [],
+"M03": [],
+"M04": [],
+"M05": [],
+"N01": [
+"n01_ordine"
+],
+"N02": [],
+"N03": [],
+"N04": [],
+"N05": [],
+"N06": [],
+"N07": [],
+"N08": [],
+"N09": [],
+"N10": [],
+"N11": [],
+"N12": [
+"n12_gradini"
+],
+"N13": [
+"n13_manichetta"
+],
+"N14": [
+"n14_dove",
+"n14_giro"
+],
+"N15": [
+"n15_foro",
+"n15_conto",
+"n15_bolle"
+]
+}

@@ -1,0 +1,42 @@
+{
+ "madre": {
+  "slug": "af3c385a-878c-405b-b4c6-366eff526b5d",
+  "url": "https://claude.ai/artifact/Ne3uMJBHtCQGwpF4q11Wsv",
+  "versione": "1798302841-98eb"
+ },
+ "E": {
+  "slug": "c9fc1a0c-d93d-44dd-906c-f8c5704fb4b3",
+  "url": "https://claude.ai/artifact/RwdgxTvUTLyinSUFdt3GMG",
+  "versione": "1798308413-9299"
+ },
+ "F": {
+  "slug": "cacaee69-240e-4388-b425-cc58f7a4e597",
+  "url": "https://claude.ai/artifact/S3RJaGjKyCJ1XrWedKYhpS",
+  "versione": "1798302839-21a5"
+ },
+ "O": {
+  "slug": "3a58337b-de54-4241-88dc-715874b1dd23",
+  "url": "https://claude.ai/artifact/8CsPA6PPU9tuGojqSSPd2z",
+  "versione": "1798283754-2e63"
+ },
+ "A": {
+  "slug": "9dccb730-35b8-47cf-8917-5d9cf7af972f",
+  "url": "https://claude.ai/artifact/LVB9jM4TUPrCcQ2qFQe1Mp",
+  "versione": "1798302838-11cb"
+ },
+ "M": {
+  "slug": "8fbbbba7-1029-4c3f-b848-c86519097cfb",
+  "url": "https://claude.ai/artifact/JkRymSbKAk37b31grTY2ux",
+  "versione": "1798308414-b9f9"
+ },
+ "N": {
+  "slug": "fbca7a44-2c2f-4fb2-8c3b-9f92220a659a",
+  "url": "https://claude.ai/artifact/Y6MDh8CuwqqCxHjw8xtGdF",
+  "versione": "1798283758-6a6f"
+ },
+ "pezzi": {
+  "slug": "916d8f40-b78c-42ce-8bc2-af6aff743b3b",
+  "url": "https://claude.ai/artifact/JxZw3x5jH6zs6HYeLDM5Pp",
+  "versione": "1798302970-db7a"
+ }
+}
