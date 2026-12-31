@@ -10378,52 +10378,40 @@
 ],
 "1114": [
 {
-"nome": "o01_tubo",
-"lez": "D12",
-"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py O01 controprova o01_tubo",
+"nome": "e10_prova3",
+"lez": "E10",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E10 controprova e10_prova3",
 "cartelle": [
-"o01_tubo"
+"e10_prova3"
 ],
 "n": 61,
-"v": "4",
-"peso": 629,
-"da": "o01_tubo.v3.tar"
-},
-{
-"nome": "e04_caldo",
-"lez": "E04",
-"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E04 controprova e04_caldo",
-"cartelle": [
-"e04_caldo"
-],
-"n": 28,
-"v": "3",
-"peso": 332,
-"da": "e04_caldo.v2.tar"
-},
-{
-"nome": "m05_spazzola",
-"lez": "M06",
-"comando": "VERO=1 python3 giri.py M05 controprova m05_spazzola",
-"cartelle": [
-"m05_spazzola"
-],
-"n": 81,
-"v": "3",
-"peso": 809,
-"da": "m05_spazzola.v2.tar"
-},
-{
-"nome": "e11_intorno",
-"lez": "E11",
-"comando": "VERO=1 python3 giri.py E11 controprova e11_intorno",
-"cartelle": [
-"e11_intorno"
-],
-"n": 66,
 "v": "2",
-"peso": 674,
-"da": "e11_intorno.v1.tar"
+"peso": 629,
+"da": "e10_prova3.v1.tar"
+},
+{
+"nome": "e04_grasso",
+"lez": "E04",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E04 controprova e04_grasso",
+"cartelle": [
+"e04_grasso"
+],
+"n": 109,
+"v": "3",
+"peso": 1061,
+"da": "e04_grasso.v2.tar"
+},
+{
+"nome": "e11_luce",
+"lez": "E11",
+"comando": "VERO=1 python3 giri.py E11 controprova e11_luce",
+"cartelle": [
+"e11_luce"
+],
+"n": 72,
+"v": "2",
+"peso": 728,
+"da": "e11_luce.v1.tar"
 }
 ],
 "1115": [
@@ -11267,40 +11255,52 @@
 ],
 "1136": [
 {
-"nome": "e10_prova3",
-"lez": "E10",
-"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E10 controprova e10_prova3",
+"nome": "o01_tubo",
+"lez": "D12",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py O01 controprova o01_tubo",
 "cartelle": [
-"e10_prova3"
+"o01_tubo"
 ],
 "n": 61,
-"v": "2",
+"v": "4",
 "peso": 629,
-"da": "e10_prova3.v1.tar"
+"da": "o01_tubo.v3.tar"
 },
 {
-"nome": "e04_grasso",
+"nome": "e04_caldo",
 "lez": "E04",
-"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E04 controprova e04_grasso",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E04 controprova e04_caldo",
 "cartelle": [
-"e04_grasso"
+"e04_caldo"
 ],
-"n": 109,
+"n": 28,
 "v": "3",
-"peso": 1061,
-"da": "e04_grasso.v2.tar"
+"peso": 332,
+"da": "e04_caldo.v2.tar"
 },
 {
-"nome": "e11_luce",
-"lez": "E11",
-"comando": "VERO=1 python3 giri.py E11 controprova e11_luce",
+"nome": "m05_spazzola",
+"lez": "M06",
+"comando": "VERO=1 python3 giri.py M05 controprova m05_spazzola",
 "cartelle": [
-"e11_luce"
+"m05_spazzola"
 ],
-"n": 72,
+"n": 81,
+"v": "3",
+"peso": 809,
+"da": "m05_spazzola.v2.tar"
+},
+{
+"nome": "e11_intorno",
+"lez": "E11",
+"comando": "VERO=1 python3 giri.py E11 controprova e11_intorno",
+"cartelle": [
+"e11_intorno"
+],
+"n": 66,
 "v": "2",
-"peso": 728,
-"da": "e11_luce.v1.tar"
+"peso": 674,
+"da": "e11_intorno.v1.tar"
 }
 ],
 "1137": [
