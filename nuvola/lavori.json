@@ -4784,92 +4784,15 @@
 ],
 "064": [
 {
-"nome": "o05_banco",
-"lez": "O05",
-"comando": "NMAX=86 VERO=1 python3 giri.py O05 gira o05_banco",
+"nome": "e04_versa",
+"lez": "E08",
+"comando": "NMAX=62 VERO=1 python3 giri.py E08 gira e04_versa",
 "cartelle": [
-"o05_banco"
+"e04_versa"
 ],
-"n": 86,
-"v": "1",
-"peso": 1784
-},
-{
-"nome": "o05_scritte",
-"lez": "O05",
-"comando": "NMAX=38 VERO=1 python3 giri.py O05 gira o05_scritte",
-"cartelle": [
-"o05_scritte"
-],
-"n": 38,
-"v": "1",
-"peso": 872
-},
-{
-"nome": "o05_scorta",
-"lez": "O05",
-"comando": "NMAX=86 VERO=1 python3 giri.py O05 gira o05_scorta",
-"cartelle": [
-"o05_scorta"
-],
-"n": 86,
-"v": "1",
-"peso": 1784
-},
-{
-"nome": "o05_foglio",
-"lez": "O05",
-"comando": "NMAX=30 VERO=1 python3 giri.py O05 gira o05_foglio",
-"cartelle": [
-"o05_foglio"
-],
-"n": 30,
-"v": "1",
-"peso": 720
-},
-{
-"nome": "d02_goccia",
-"lez": "O06",
-"comando": "NMAX=41 VERO=1 python3 giri.py D02 gira d02_goccia",
-"cartelle": [
-"d02_goccia"
-],
-"n": 41,
-"v": "1",
-"peso": 929
-},
-{
-"nome": "o06_ordine",
-"lez": "O06",
-"comando": "NMAX=64 VERO=1 python3 giri.py O06 gira o06_ordine",
-"cartelle": [
-"o06_ordine"
-],
-"n": 64,
-"v": "1",
-"peso": 1366
-},
-{
-"nome": "o06_attrezzi",
-"lez": "O06",
-"comando": "NMAX=74 VERO=1 python3 giri.py O06 gira o06_attrezzi",
-"cartelle": [
-"o06_attrezzi"
-],
-"n": 74,
-"v": "1",
-"peso": 1556
-},
-{
-"nome": "d02_perde_leva",
-"lez": "O06",
-"comando": "NMAX=2 VERO=1 python3 giri.py D02 gira d02_perde_leva",
-"cartelle": [
-"d02_perde_leva"
-],
-"n": 2,
-"v": "1",
-"peso": 188
+"n": 62,
+"v": "2",
+"peso": 1328
 }
 ],
 "065": [
@@ -10368,25 +10291,99 @@
 "v": "2",
 "peso": 188
 }
+],
+"1105": [
+{
+"nome": "o05_banco",
+"lez": "O05",
+"comando": "NMAX=86 VERO=1 python3 giri.py O05 gira o05_banco",
+"cartelle": [
+"o05_banco"
+],
+"n": 86,
+"v": "1",
+"peso": 1784
+},
+{
+"nome": "o05_scritte",
+"lez": "O05",
+"comando": "NMAX=38 VERO=1 python3 giri.py O05 gira o05_scritte",
+"cartelle": [
+"o05_scritte"
+],
+"n": 38,
+"v": "1",
+"peso": 872
+},
+{
+"nome": "o05_scorta",
+"lez": "O05",
+"comando": "NMAX=86 VERO=1 python3 giri.py O05 gira o05_scorta",
+"cartelle": [
+"o05_scorta"
+],
+"n": 86,
+"v": "1",
+"peso": 1784
+},
+{
+"nome": "o05_foglio",
+"lez": "O05",
+"comando": "NMAX=30 VERO=1 python3 giri.py O05 gira o05_foglio",
+"cartelle": [
+"o05_foglio"
+],
+"n": 30,
+"v": "1",
+"peso": 720
+},
+{
+"nome": "d02_goccia",
+"lez": "O06",
+"comando": "NMAX=41 VERO=1 python3 giri.py D02 gira d02_goccia",
+"cartelle": [
+"d02_goccia"
+],
+"n": 41,
+"v": "1",
+"peso": 929
+},
+{
+"nome": "o06_ordine",
+"lez": "O06",
+"comando": "NMAX=64 VERO=1 python3 giri.py O06 gira o06_ordine",
+"cartelle": [
+"o06_ordine"
+],
+"n": 64,
+"v": "1",
+"peso": 1366
+},
+{
+"nome": "o06_attrezzi",
+"lez": "O06",
+"comando": "NMAX=74 VERO=1 python3 giri.py O06 gira o06_attrezzi",
+"cartelle": [
+"o06_attrezzi"
+],
+"n": 74,
+"v": "1",
+"peso": 1556
+},
+{
+"nome": "d02_perde_leva",
+"lez": "O06",
+"comando": "NMAX=2 VERO=1 python3 giri.py D02 gira d02_perde_leva",
+"cartelle": [
+"d02_perde_leva"
+],
+"n": 2,
+"v": "1",
+"peso": 188
+}
 ]
 },
 "avvia": [
-"1071",
-"1072",
-"1073",
-"1074",
-"1075",
-"1076",
-"1077",
-"1078",
-"1079",
-"1080",
-"1081",
-"1082",
-"1083",
-"1084",
-"1085",
-"1086",
 "1087",
 "1088",
 "1089",
@@ -10404,6 +10401,7 @@
 "1101",
 "1102",
 "1103",
-"1104"
+"1104",
+"1105"
 ]
 }

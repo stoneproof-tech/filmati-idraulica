@@ -105,8 +105,9 @@ class AcquaBac27:
         for _ in range(22): m=(a+b)/2; ok=s.dentro((np.c_[c+D*m[:,None],np.ones(s.n)]@I.T)[:,:3]); a=np.where(ok,m,a); b=np.where(ok,b,m)
         P=np.r_[c+D*a[:,None],[c]]; s.o.data.vertices.foreach_set('co',(np.c_[P[:,0],-P[:,2],P[:,1]]*K).astype(np.float32).ravel()); s.o.data.update()
 def versa_dove27(i,sec): e=va27(i,0,12); u=va27(i,(sec-22)/1.25,(sec-4)/1.25); a=(2+13*e+74*min(1.,max(0.,(i-12.4)/38.)))*(1-.93*u); q=a27(46-32.3*e+34*u,70-9.3*e+14*u,44); return tra(*q)@rot((0,0,1),a)@rot((0,1,0),90-BET27)@tra(*(-LAB27)),a
+SPV27=eval(os.environ.get('SPV27','(.08,0,0)'))
 def mani_versa27(R,L,M,a):
-    bacinella27(R,L); Q=presa27(R,'bacinella',{},(0,0,1),(1,0,0),(0,0,0),None,(25,24,66)); Q=va_con27(Q,tra(1.0,.05,0),Q[2]); X=np.array(M)@np.array(tra(0,0,-24)); k=a/90.
+    Q=presa27(R,'bacinella37',{},(0,0,1),(1,0,0),(0,0,0),None,(28,27,66)); Q=va_con27(Q,tra(*SPV27),Q[2]); X=np.array(M)@np.array(tra(0,0,-24)); k=a/90.
     for m,q in ((R,Q),(L,specchio27(Q))):
         q=va_con27(q,X); h=q[1][:3,3]; e=(np.array(M)[:3,:3]@np.array([.12*(1 if m is R else -1),.30,.95]))*30.; e2=np.array([20.,-3.,22.]); d=e*(1-.5*k)+e2*(.5*k); mano27(m,(q[0],q[1],h+d,q[3],q[4]))
 # <<< VERSA

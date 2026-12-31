@@ -113,7 +113,7 @@ def m05_guarn():
     luce_tagliato(); cam_cm(*eval(_evm('CAM5G','((0,4.6,58),(0,-.55,-.4),106,16,(0,-.5,0))'))); D=mats5(); C=tinte5(D); bl('sfondo5',-60,60,-40,40,-16,-15,m_spac('sf5',(.30,.31,.32),(.34,.35,.36),.9,.5,.1,.01),0); M=[]
     for X,vecchio in ((-8.3,True),(1.3,False)):
         P=pezzi5v(D,12.,film=True,punta=-.95); via5(P,'palla','copiglia','disco','dado_tubo','gomma_tubo','tubo','acqua','parete','guarnizione','rondella','dado'); P['disco']=disco5(vecchio,'guarn9' if vecchio else 'guarn9n'); scava_m(P['braccio'],[bl('t',7.9,60,-20,20,-20,20,D['ac'],0)]);
-        for k_,c in dict(corpo='ot',pistone='ac',disco='gv' if vecchio else 'go',braccio='ac',perno='ac').items(): taglia5(P[k_],C[c]); mette5(P[k_],tra5(X,0,0))
+        for k_,c in dict(corpo='ot',pistone='ac',disco='gv' if vecchio else 'go',braccio='ac',perno='ac').items(): (taglia5(P[k_],C[c]) if not os.environ.get('INTERA5') else None); mette5(P[k_],tra5(X,0,0))
         aq=Mezza5(9 if not vecchio else 20,D['aq'],C['aq']); aq.posa([(0,-.95),(.67,-.95),(.67,2.13),(.393,2.41),(.393,SE5-.06),(.46,SE5-.004),(.44,SE5-.004),(.40,SE5-.004),(0,SE5-.004)] if not vecchio else [(0,-.95),(.67,-.95),(.67,2.13),(.393,2.41),(.393,SE5-.06),(.46,SE5+.006),(.52,SE5+.006),(.575,SE5-.05),(.63,SE5-.055),(.70,SE5-.03),(.71,SE5+.03),(.685,SE5+.065),(.60,SE5+.25),(.52,SE5+.30),(.44,SE5+.275),(.36,SE5+.17),(.28,SE5+.0),(.2,SE5-.004),(.1,SE5-.004),(0,SE5-.004)],X)
         if vecchio: M=[Rivolo5([(X+2.99,-.60,-.09),(X+2.96,-.78,-.09),(X+2.93,-1.15,-.10),(X+2.97,-1.60,-.11),(X+3.04,-2.20,-.12),(X+3.06,-4.2,-.12),(X+3.06,-9.5,-.12)],.13,D['ge'])]
     def anim(f): [r.posa(f+7*i,1.) for i,r in enumerate(M)]
