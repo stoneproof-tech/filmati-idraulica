@@ -45,6 +45,7 @@ VB0_=CA3_+20; VB1_=VB0_+20; VB2_=VB1_+4; VB3_=VB2_+38
 FO0_=VB3_+8; FO1_=FO0_+28; FO2_=FO1_+12; FO3_=FO2_+18
 TR0_=FO3_+4; TR1_=TR0_+16; AP0_=TR1_+2; N0P_=100
 TOT_=int(AP0_+N0P_)
+C1_,C2_,C3_,C4_,C5_,C6_,CT_=16.,38.,82.,94.,138.,156.,182.
 CEN4=np.array([0,0,ZE4-.50]); CENc=np.array([0,CEN4[2]*10,0])
 def _spalle(i,v):
     k=[t for t,_ in v]; j=max(0,min(len(k)-2,int(np.searchsorted(k,i,side='right'))-1)); return np.array(v[j][1],float)+(np.array(v[j+1][1],float)-np.array(v[j][1],float))*passo_u(i,k[j],k[j+1])
@@ -96,6 +97,7 @@ class Gesti:
         s.gT=s.bordo('left',5.,SCO_-20)
         g,T=s.bordo('left'); s.gB=dict(left=(g,T),right=s.bordo('right')); s.gB2=dict(left=s.bordo('left',-5.,VB1_),right=s.bordo('right',-5.,VB1_))
         s.pC=presa_cil(D,'bottiglia_tiene',4.80,parla=False); s.vC=vera('bottiglia_tiene','right')[1]@s.pC[3]; v=roty(s.vC,0); v/=np.linalg.norm(v); s.CAF=np.linalg.inv(metti_cil(s.pC,(0,0,0),(0,1,0),v))@mat4(np.c_[v-np.array([0,1.,0])*v[1],np.array([0,1.,0]),np.cross(v,(0,1.,0))]/np.linalg.norm(np.c_[v-np.array([0,1.,0])*v[1],np.array([0,1.,0]),np.cross(v,(0,1.,0))],axis=0),(0,0,0)); s.fuoriC=mat4(rot3((1,0,0),-25.),(0,0,0))@metti_cil(s.pC,(16,-78,46),(0,1,0),roty(s.vC,-100))
+        s.pF=presa_cil(L,'bottiglia_tiene',4.02,parla=False); s.pT=presa_cil(L,'bottiglia_tiene',2.30,parla=False); s.vF=vera('bottiglia_tiene','left')[1]@s.pF[3]; s.vT=vera('bottiglia_tiene','left')[1]@s.pT[3]; s.fuoriF=metti_cil(s.pF,(-20,-80,44),(.2,.95,-.2),roty(s.vF,108)); s.fuoriT=metti_cil(s.pT,(-20,-80,44),(.2,.95,-.2),roty(s.vT,108))
         s.gF=s.sul_foglio()
     def vivo(s,A,i): k=min(1,max(0,(i-GU1_)/4.))*min(1,max(0,(GU2_-i)/4.)); return A[0]+_N27['APRE10']*.30*k*math.sin((i-GU1_)*.42),A[1]
     def bordo(s,lato,dz=0.,t=None):
@@ -194,16 +196,36 @@ class Gesti:
     def sul_foglio(s):
         m=s.D; _,R,_=vera('carta','right'); A=np.array([[1.,0,0],[0,0,1.],[0,-1.,0]]); y=-72.35; cont={k:((x,y,z),(.15,1.6,.15),(0,-1,0)) for k,x,z in (('i',3.,-6.),('m',5.5,-7.2),('a',8.,-6.4),('p',10.4,-4.),('t',.5,.5))}
         g0=vera('carta','right')[0].copy(); g0[0:4]=[8.,g0[5]*.9,g0[6]+4,g0[7]+2]; g0[12:16]=[-9.,g0[9]*.8,g0[10]+6,g0[11]+3]; g,T,no=appoggia(m,'carta',A@R,cont,None,g0=g0,libera=9.,gira=30.,palmo=lambda P: P[:,1]-(y-.1),giri=[(q,0,0) for q in (-20,0,20)],polso=lambda g,T: min(9.,gomiti(m,g,T,SD_(FO1_),(.8,-.4,.1),16)[2])); s.nota=getattr(s,'nota',[])+[('foglio',no,gomiti(m,g,T,SD_(FO1_),(.8,-.4,.1),36)[1])]; T=T.copy(); T[2,3]+=6.; return g,T
-    def braccia(s,i0,i1):
+    def sin_c(s,j):
+        A=s.presaS(s.SCB,s.giuB); F=(s.pF[0],s.fuoriF)
+        if j<=C1_: g,T=A; k=liscio(fra1(j,0,5)); return fra_due(fra1(j,3,C1_),(g+_N27['APRE10']*.55*k,T),F,(-4,4,3),0.) if j>3 else (g+_N27['APRE10']*.55*k,T)
+        if j<=C2_: return fra_due(fra1(j,C1_,C2_),F,s.stro(C2_)[:2],(-3,2,3),0.)
+        if j<=C5_: return s.stro(j)[:2]
+        if j<=C6_: g,T=s.stro(C5_)[:2]; return fra_due(fra1(j,C5_,C6_),(g,T),(s.pT[0],s.fuoriT),(-4,-2,3),0.)
+        return fra_due(fra1(j,C6_,CT_),(s.pT[0],s.fuoriT),s.dito(GUA_),(-4,4,4),.8)
+    def stro(s,j):
+        u=liscio(fra1(j,C3_,C4_)); g=s.pF[0]*(1-u)+s.pT[0]*u; y=-43.9+(-48.4+43.9)*u; t0=fra1(j,C2_+1,C3_-1)*4 if j<=C3_ else fra1(j,C4_+1,C5_-1)*4; k=min(3,int(t0)); w=liscio(t0-k); a0,a1=(84.,132.) if k%2==0 else (132.,84.); a=a0+(a1-a0)*w; y-=(.7*math.sin(math.pi*min(1,t0/4))**2 if j<=C3_ else 1.0*t0/4); r=3.86*(1-u)+2.12*u
+        TF=metti_cil(s.pF,(0,y,0),(0,1,0),roty(s.vF,a)); TT=metti_cil(s.pT,(0,y,0),(0,1,0),roty(s.vT,a)); return g,_N27['slerpT'](TF,TT,u),r,y,a
+    def carta_c(s,j):
+        if not C1_<=j<=C6_: return None
+        if j<=C2_: g,T,r,y,a=s.stro(C2_)
+        elif j>=C5_: g,T,r,y,a=s.stro(C5_)
+        else: g,T,r,y,a=s.stro(j)
+        v=roty(s.vF*(1-liscio(fra1(j,C3_,C4_)))+s.vT*liscio(fra1(j,C3_,C4_)),a); v=np.array([v[0],0,v[2]]); v/=np.linalg.norm(v); M=mat4(np.c_[v,np.array([0,1.,0]),np.cross(v,(0,1.,0))],(0,y,0)); return s.sin_c(j)[1]@np.linalg.inv(T)@M,r
+    def braccia(s,i0,i1,ins=False):
         from scipy.ndimage import gaussian_filter1d as gf; s.i0=int(i0)-14; N=int(i1)+15-s.i0; s.E={}; s.pol={}
         MU=lambda E_: 30*max(0.,(E_[0]-21.8)/4.)**2
         for k,m,f,S_,fu in (('d',s.D,s.destra,SD_,FD_),('s',s.L,s.sinistra,SS_,FS_)):
-            T_=[min(TOT_+10,max(0,s.i0+j)) for j in range(N)]; E,po=strada_gomito(m,[(*f(i),S_(i)) for i in T_],lambda j: fu(T_[j]),muro=MU if k=='d' else None); s.E[k]=gf(E,2.2,axis=0,mode='nearest'); s.pol[k]=po
+            T_=[min(TOT_+10,max(0,s.i0+j)) for j in range(N)]
+            if ins: T_=[min(CT_,max(0,s.i0+j)) for j in range(N)]; SC_=lambda i: _spalle(i,[(0,SS_(POS_)),(C1_-2,(-24,-46,100)),(C2_-4,(-22,-41,59)),(C5_,(-22,-41,59)),(C6_-1,(-24,-46,100)),(CT_-5,SS_(GUA_))]); s.SC_=SC_; f,S_,fu=(lambda i: s.destra(POS_),lambda i: SD_(POS_),lambda i: FD_(POS_)) if k=='d' else (s.sin_c,SC_,lambda i: (lambda u: (np.array([-.8,-.55,.1])*(1-u)+np.array([-.95,.05,0.])*u,.35+1.6*u))(max(1-passo_u(i,2,C1_-2),passo_u(i,C6_+4,CT_-2))))
+            E,po=strada_gomito(m,[(*f(i),S_(i)) for i in T_],lambda j: fu(T_[j]),muro=MU if k=='d' else None); s.E[k]=gf(E,2.2,axis=0,mode='nearest'); s.pol[k]=po
         return s
     def gom(s,k,i): x=min(len(s.E[k])-1.001,max(0,i-s.i0)); j=int(x); return s.E[k][j]*(1-x+j)+s.E[k][j+1]*(x-j)
 def carta_mano():
-    nu,nv=56,44; U_,V_=[a.ravel() for a in np.meshgrid(np.linspace(-1,1,nu),np.linspace(-1,1,nv))]; cr=np.array([1-abs(rum(u*2.3+4,v*1.9,.7,4)) for u,v in zip(U_,V_)]); th=U_*(2.55+.10*np.sin(V_*3)); r=4.56+.05+.30*np.maximum(0,cr)**3+1.5*np.clip(np.abs(U_)-.80,0,1)**1.2; y=V_*4.6+.45*np.sin(U_*4); m,n=mat('carta_u',c=(.90,.90,.885),r=.92); tc=n('ShaderNodeTexCoord'); v=n('ShaderNodeTexVoronoi',{'Vector':tc.outputs['Object'],'Scale':9.0}); b=n('ShaderNodeBump',{'Height':v.outputs[0],'Strength':.30,'Distance':.03}); n.su('Normal',b.outputs[0])
-    o=oggetto('tampone',np.c_[r*np.cos(th),y,r*np.sin(th)].tolist(),[(b_*nu+a,b_*nu+a+1,(b_+1)*nu+a+1,(b_+1)*nu+a) for b_ in range(nv-1) for a in range(nu-1)],m); o['nome']='carta'; q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.14; q.offset=1; return o
+    nu,nv=170,110; U_,V_=[a.ravel() for a in np.meshgrid(np.linspace(-1,1,nu),np.linspace(-1,1,nv))]; cre=lambda a,b,s_,k: np.array([1-min(1.,abs(rum(u*a+4,v*b+k,s_,3))*3.2) for u,v in zip(U_,V_)]); c1=cre(2.6,1.3,.8,1.7); c2=cre(6.5,3.1,.8,7.3); c3=cre(13.,8.,.8,3.1); lar=np.array([rum(u*2.2,v*1.2+9,.8,3) for u,v in zip(U_,V_)])
+    al=np.clip(np.abs(V_)-.55,0,1)/.45; th=U_*(2.55+.10*np.sin(V_*3))+.06*np.sin(V_*7+U_*3); r=4.56+.04+.26*c1**4+.13*c2**3+.05*c3**2+al**1.6*(.42+1.1*np.maximum(0,lar))*(V_<0)+al**1.6*(.18+.5*np.maximum(0,lar))*(V_>0)+1.6*np.clip(np.abs(U_)-.82,0,1)**1.1; y=V_*4.5+.40*np.sin(U_*4)+.30*al*np.sign(V_)*np.sin(U_*11+1)
+    m,n=mat('carta_u',c=(.90,.90,.885),r=.93); tc=n('ShaderNodeTexCoord'); v=n('ShaderNodeTexVoronoi',{'Vector':tc.outputs['Object'],'Scale':1.7}); b=n('ShaderNodeBump',{'Height':v.outputs[0],'Strength':.35,'Distance':.025}); n.su('Normal',b.outputs[0]); T=m.node_tree; mk=T.nodes.new('ShaderNodeValue'); mk.name='macchia_u'; mk.outputs[0].default_value=0.; t=n('ShaderNodeTexNoise',{'Vector':tc.outputs['Object'],'Scale':.62,'Detail':6.0,'Roughness':.62}); q=n('ShaderNodeMapRange',{'Value':n('ShaderNodeMath',{0:t.outputs[0],1:mk.outputs[0]},operation='ADD').outputs[0],'From Min':.70,'From Max':.90}); x=n('ShaderNodeMix',{0:q.outputs[0]},data_type='RGBA'); x.inputs[6].default_value=(.90,.90,.885,1); x.inputs[7].default_value=(.23,.17,.085,1); n.su('Base Color',x.outputs[2])
+    o=oggetto('tampone',np.c_[r*np.cos(th),y,r*np.sin(th)].tolist(),[(b_*nu+a,b_*nu+a+1,(b_+1)*nu+a+1,(b_+1)*nu+a) for b_ in range(nv-1) for a in range(nu-1)],m); o['nome']='carta'; q=o.modifiers.new('s','SOLIDIFY'); q.thickness=.05; q.offset=1; carta_mano.macchia=lambda k: setattr(mk.outputs[0],'default_value',.42*k); return o
 def foglio_u():
     m=bpy.data.materials.get('carta_u') or mat('carta_u',c=(.90,.90,.885),r=.92)[0]; nx,ny=60,50; X=np.linspace(-14.,14.,nx); Z=np.linspace(-12.,12.,ny); V=[(x,.36+.16*math.sin(x*.22+.5)*math.cos(z*.17)+.10*math.sin(z*.5+x*.1)+.10*abs(rum(x*.25,z*.25,.3,3)),z) for z in Z for x in X]; F=[(j*nx+i,(j+1)*nx+i,(j+1)*nx+i+1,j*nx+i+1) for j in range(ny-1) for i in range(nx-1)]; o=oggetto('foglio',V,F,m); o['nome']='carta'; return o
 def chiari_u(S):
@@ -219,15 +241,22 @@ def acqua_passa():
         x,y,z=P[:,0],P[:,1],P[:,2]; r=np.hypot(x,y); fo=-5.06; rb=np.minimum(.312,.17+np.sqrt(np.maximum(0,(z-fo)*.30))); A=np.minimum.reduce([rb-r,z-fo,-3.50-z]); U=np.minimum.reduce([.158-np.hypot(y,z+3.70),x-.10]); T1=np.minimum(.162-r,z+4.86); parete=np.minimum.reduce([r-.162,.196-r,z+4.85]); pieno=np.maximum.reduce([np.minimum(A,-np.where(z>-4.85,.196-r,-(z+4.85)-0*r)),np.minimum(U,r-.196),T1]); return pieno
     fl=FX.Flusso('unico2',(-.40,-.40,-5.16),(1.22,.40,-2.10),dx=.026,passi=2*N0P_-1,assesta=8,ss=5,flip=.90,nmax=600000); fl.forma(forma); fl.riempi((-.38,-.38,-5.14),(.38,.38,-3.86),None); fl.fonte((0,0,-2.25),.105,(0,0,-9.),da=8,a=2*(N0P_-26),apre=14,agita=.05); fl.buco((1.12,-.4,-4.2),(1.3,.4,-3.2)); fl.lancia(fili=2); os.environ.get('SOLO') or FX.pelli('unico2')
 R_ACQUA['unico2']=acqua_passa
+def melma_u():
+    m,n=mat('melma_u',c=(.085,.066,.036),r=.20,coat=.7); tc=n('ShaderNodeTexCoord'); t=n('ShaderNodeTexNoise',{'Vector':tc.outputs['Object'],'Scale':7.0,'Detail':7.0,'Roughness':.62}); x=n('ShaderNodeMix',{0:n('ShaderNodeMapRange',{'Value':t.outputs[0],'From Min':.40,'From Max':.62}).outputs[0]},data_type='RGBA'); x.inputs[6].default_value=(.30,.25,.16,1); x.inputs[7].default_value=(.050,.038,.020,1); n.su('Base Color',x.outputs[2]); b=n('ShaderNodeBump',{'Height':t.outputs[0],'Strength':.5,'Distance':.03}); n.su('Normal',b.outputs[0])
+    T=m.node_tree; ou=next(q for q in T.nodes if q.type=='OUTPUT_MATERIAL'); a=ou.inputs[0].links[0].from_socket; N_=lambda t_: T.nodes.new('ShaderNode'+t_); v=N_('Value'); n2=N_('TexNoise'); n2.inputs['Scale'].default_value=4.2; n2.inputs['Detail'].default_value=5.; T.links.new(tc.outputs['Object'],n2.inputs['Vector']); s=N_('Math'); s.operation='SUBTRACT'; T.links.new(v.outputs[0],s.inputs[0]); T.links.new(n2.outputs[0],s.inputs[1]); q=N_('MapRange'); q.inputs['From Min'].default_value=-.03; q.inputs['From Max'].default_value=.03; T.links.new(s.outputs[0],q.inputs['Value']); y=N_('MixShader'); T.links.new(q.outputs[0],y.inputs[0]); T.links.new(N_('BsdfTransparent').outputs[0],y.inputs[1]); T.links.new(a,y.inputs[2]); T.links.new(y.outputs[0],ou.inputs[0]); O=[]
+    for nome,r0,z0,z1,sp,dz in (('melma_tubo',.199,-4.865,-4.05,.036,.0),('melma_filetto',.3655,-4.375,-4.235,.0045,.0)):
+        nu,nv=120,60; V=[(lambda th,z: (lambda r: (r*math.cos(th),r*math.sin(th),z+.035*rum(math.cos(th)*2.1+3,math.sin(th)*2.1,.8,3)*(1. if j==0 else 0.)))(r0+sp*max(.06,.55+1.3*rum(math.cos(th)*1.6+1.3*z,math.sin(th)*1.6+2.1*z,.9,4))*(1. if j else .35)))(2*math.pi*i/nu,z0+(z1-z0)*j/(nv-1)) for j in range(nv) for i in range(nu)]; F=[(j*nu+i,j*nu+(i+1)%nu,(j+1)*nu+(i+1)%nu,(j+1)*nu+i) for j in range(nv-1) for i in range(nu)]; o=oggetto(nome,V,F,m); o['nome']='melma'; O.append(o)
+    def posa(k): v.outputs[0].default_value=.14+.80*k; [setattr(o,'hide_render',k<=.001) for o in O]
+    posa.O=O; return posa
 def velo_u(b):
     m=next(x for x in b.data.materials if x and x.name.startswith('grasso_d')); T=m.node_tree; o=next(x for x in T.nodes if x.type=='OUTPUT_MATERIAL'); a=o.inputs[0].links[0].from_socket; N_=lambda t: T.nodes.new('ShaderNode'+t); c=N_('BsdfPrincipled'); c.inputs['Base Color'].default_value=(.72,.72,.70,1); c.inputs['Roughness'].default_value=.36; tc=N_('TexCoord'); n=N_('TexNoise'); n.inputs['Scale'].default_value=5.; n.inputs['Detail'].default_value=6.; T.links.new(tc.outputs['Object'],n.inputs['Vector']); v=N_('Value'); s=N_('Math'); s.operation='SUBTRACT'; T.links.new(v.outputs[0],s.inputs[0]); T.links.new(n.outputs[0],s.inputs[1]); q=N_('MapRange'); q.inputs['From Min'].default_value=-.05; q.inputs['From Max'].default_value=.06; T.links.new(s.outputs[0],q.inputs['Value']); x=N_('MixShader'); T.links.new(q.outputs[0],x.inputs[0]); T.links.new(a,x.inputs[1]); T.links.new(c.outputs[0],x.inputs[2]); T.links.new(x.outputs[0],o.inputs[0])
     def posa(k): v.outputs[0].default_value=.20+.66*k
     return posa
-def unico(da=0.,n=None):
-    S=sotto_v4(bac=BAC,sporco=True); anta(S); cam_bac(); bpy.context.view_layer.update(); D,L=man27('right'),man27('left'); D.H.cuff=L.H.cuff=5.0; tot=TOT_-da if n is None else n; G=Gesti(D,L).braccia(da,da+tot); w=FX.AcquaF('unico1',acqua_grigia()); w.o['nome']='acqua_bacinella'; pul=velo_u(S.bic)
+def unico(da=0.,n=None,ins=False):
+    S=sotto_v4(bac=BAC,sporco=True); anta(S); cam_bac(); bpy.context.view_layer.update(); D,L=man27('right'),man27('left'); D.H.cuff=L.H.cuff=5.0; tot=TOT_-da if n is None else n; G=Gesti(D,L).braccia(da,da+tot,ins); mel=melma_u(); mel(1. if ins or da<POS_ else 0.); w=FX.AcquaF('unico1',acqua_grigia()); w.o['nome']='acqua_bacinella'; pul=velo_u(S.bic)
     pb=contorno4([S.bic],np.eye(4)); pa=contorno4([S.corpo],None,lambda P: P[:,0]<.03); MT=[np.array(T4)]; D.H.duri=[lambda W: tondo4(D.H,W,pb,MT[0])]; L.H.duri=[lambda W: tondo4(L.H,W,pa,np.eye(4))]; MA=[Manica(m,m.H.materiali4()[2]) for m in (D,L)]
     for x in MA: x.O0=np.array(W0N27)[:3,3]
-    cm_=carta_mano(); fg=foglio_u(); chi=chiari_u(S); w2=FX.AcquaF('unico2',acqua(sporca=.06,nome='acqua_p')); w2.o['nome']='acqua'; WB=w.o.matrix_world.copy()
+    cm_=carta_mano(); RCM=np.array([v.co[:] for v in cm_.data.vertices]); BCM=abs(RCM[:,2]).max()<abs(RCM[:,1]).max()*0; fg=foglio_u(); chi=chiari_u(S); w2=FX.AcquaF('unico2',acqua(sporca=.06,nome='acqua_p')); w2.o['nome']='acqua'; WB=w.o.matrix_world.copy()
     def calma(u):
         if not hasattr(calma,'V'):
             from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components as cc
@@ -236,12 +265,15 @@ def unico(da=0.,n=None):
         V=calma.V.copy(); V[:,2]+=(calma.z-V[:,2])*calma.p*liscio(u); calma.m.vertices.foreach_set('co',V.astype(np.float32).ravel()); calma.m.update(); w.o.data=calma.m; w.o.hide_render=False
     A_,sc=attrezzo('scovolino'); scO=A_.oggetti('a.scovolino'); bacO=[o for o in bpy.data.objects if o.get('nome')=='bacinella']; B0=[o.matrix_world.copy() for o in bacO]
     def anim(f):
-        i=f/1.25+da; giri,I,_,_=coppa(i); S.bic.matrix_world=inB(I)@Matrix.Rotation(-2*math.pi*giri,4,'Z')@T4; MT[0]=np.array(inB(I)@T4)
-        for m,k,h,S_,x in ((D,'d',G.destra,SD_,MA[0]),(L,'s',G.sinistra,SS_,MA[1])): g,T=h(i); E=G.gom(k,i); m.posa(g,T,E); d_,p_=braccio_v(m,g,T); x.posa(p_+(E-p_)/np.linalg.norm(E-p_)*22.4,p_,S_(i))
+        j_=f/1.25+da; i=POS_ if ins else j_; giri,I,_,_=coppa(i); S.bic.matrix_world=inB(I)@Matrix.Rotation(-2*math.pi*giri,4,'Z')@T4; MT[0]=np.array(inB(I)@T4)
+        for m,k,h,S_,x in ((D,'d',G.destra,SD_,MA[0]),(L,'s',G.sinistra,SS_,MA[1])): g,T=G.sin_c(j_) if ins and k=='s' else h(i); E=G.gom(k,j_); m.posa(g,T,E); d_,p_=braccio_v(m,g,T); x.posa(p_+(E-p_)/np.linalg.norm(E-p_)*22.4,p_,G.SC_(j_) if ins and k=='s' else S_(i))
         q=G.bacinella(i); [setattr(o,'matrix_world',Matrix.Translation((0,-q*.1,0) if i>BAC0_-1 else (0,-9.,-3.))@M) for o,M in zip(bacO,B0)]; sc.matrix_world=cmM(G.scov(i)[0]@np.diag([1.,G.CORTO,1.,1.])); pul(fra1(i,PUL_+8,FPU_-6))
         k=int(round(i-I0A_)); setattr(w.o,'hide_render',True) if k<0 else w.posa(k) if k<N0A_-1 else calma((k-N0A_+1)/22.); w.o.matrix_world=Matrix.Translation((0,-q*.1,0) if i>VB2_ else (0,0,0))@WB
-        c_=G.carta_dove(i); cm_.hide_render=c_ is None
+        c_=G.carta_c(j_) if ins else G.carta_dove(i); cm_.hide_render=c_ is None
+        if ins and c_ is not None: Q_=RCM.copy(); q_=np.hypot(Q_[:,0],Q_[:,2]); z_=(c_[1]+q_-4.56)/q_; Q_[:,0]*=z_; Q_[:,2]*=z_; cm_.data.vertices.foreach_set('co',(np.c_[Q_[:,0],-Q_[:,2],Q_[:,1]*.86]*.1 if BCM else Q_).astype(np.float32).ravel()); cm_.data.update(); c_=c_[0]
         if c_ is not None: cm_.matrix_world=cmM(c_)
+        carta_mano.macchia((.55*passo_u(j_,C2_+4,C3_)+.45*passo_u(j_,C4_+2,C5_-4)) if ins else .30*passo_u(i,CA2_+6,CA3_-4))
+        if ins: mel(1-.55*passo_u(j_,C2_+4,C3_)-.45*passo_u(j_,C4_+2,C5_-4) if j_<C5_-3 else 0.)
         fg.hide_render=i<FO0_-2; fg.matrix_world=cmM(mat4(np.eye(3),(1.5+(3.*(1-passo_u(i,FO0_,FO1_))),-72.55,1.5+50.*(1-passo_u(i,FO0_,FO1_)))))
         chi(passo_u(i,TR0_,TR1_)); k2=int(round(i-AP0_)); w2.posa(min(max(0,k2),N0P_-1)) if i>=TR0_-1 else setattr(w2.o,'hide_render',True)
 
@@ -253,6 +285,7 @@ def unico(da=0.,n=None):
     if tocca((CA1_-1,VB0_+1)): mob_+=[cm_]
     if tocca((FO0_-3,FO1_+1)): mob_+=[fg]
     if tocca(chiaro_): mob_+=[w2.o]+[o for o in chi.pezzi if o not in mob_]
+    if ins: mob_=list(L.O)+[cm_]+mel.O+[S.bic]*0
     d=dict(n=(tot-1)*PASSO+.01,anim=anim,camp=8,lastra=36,mobili=lambda f: list(mob_),mar=.03,fuori_no=('mano','bicchiere','guarnizione','acqua','acqua_bacinella','scovolino','bacinella','carta','sifone','pescante')); anim(0); GN.metti_nitrile(d,[L.H,D.H]); d['G']=G; return d
 R['e04_unico']=unico
 # ---------- LE FETTE: lo stesso filmato in pezzi da meno di quaranta fotogrammi, per farli girare insieme su tanti computer. L'ultimo fotogramma di una fetta è il primo di quella dopo
@@ -261,3 +294,8 @@ def _fetta(k,a,b):
     def r(): return unico(a,b-a+1)
     r.__name__=f'e04_u{k:02d}'; R[r.__name__]=r
 [_fetta(k,a,b) for k,(a,b) in enumerate(FETTE_)]
+def _fetta_c(k,a,b):
+    def r(): return unico(a,b-a+1,True)
+    r.__name__=f'e04_c{k:02d}'; R[r.__name__]=r
+FETTC_=(lambda N: [(round(k*CT_/N),round((k+1)*CT_/N)) for k in range(N)])(5); [_fetta_c(k,a,b) for k,(a,b) in enumerate(FETTC_)]
+R['e04_cx']=lambda: unico(0,int(CT_)+1,True)
