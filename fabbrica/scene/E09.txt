@@ -1,0 +1,60 @@
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+muro |  | Parete | 0.0 135.0 -8.0 | null
+schienale |  | Rivestimento | 0.0 120.0 0.5 | null
+mobileS |  | Mobile della cucina | -105.0 48.0 29.0 | null
+mobileD |  | Mobile della cucina | 105.0 48.0 29.0 | null
+fondo_mobile |  | Fondo del mobile | 0.0 11.0 29.0 | null
+zoccolo_c |  | Zoccolo | 0.0 5.0 52.0 | null
+anta |  | Anta aperta | -59.0 48.0 58.4 | null
+anta2 |  | Anta aperta | 59.0 48.0 58.4 | null
+piano_c |  | Piano di lavoro | 0.0 0.0 0.0 | null
+lavello |  | Lavello a due vasche | 0.0 0.0 0.0 | {"a":[0,1,0],"e":20,"r":12}
+pil_sx |  | Piletta con cestello | -20.0 71.0 33.5 | {"a":[0,1,0],"n":4,"c":1.4,"t":"cacciavite_taglio","r":4}
+cesto_sx | pil_sx | Cestello | -20.0 71.4 33.5 | {"a":[0,1,0],"e":8,"r":3,"mano":{"tipo":"pinza"}}
+ghiera_pil_sx |  | Ghiera della piletta | -20.0 69.7 33.5 | {"a":[0,-1,0],"n":4,"c":1.6,"t":"mano","r":4.5,"resta":1}
+attacco_pil_sx |  | Attacco filettato della piletta | 0.0 0.0 0.0 | null
+pil_dx |  | Piletta con cestello | 20.0 71.0 33.5 | {"a":[0,1,0],"n":4,"c":1.4,"t":"cacciavite_taglio","r":4}
+cesto_dx | pil_dx | Cestello | 20.0 71.4 33.5 | {"a":[0,1,0],"e":8,"r":3,"mano":{"tipo":"pinza"}}
+ghiera_pil_dx |  | Ghiera della piletta | 20.0 69.7 33.5 | {"a":[0,-1,0],"n":4,"c":1.6,"t":"mano","r":4.5,"resta":1}
+attacco_pil_dx |  | Attacco filettato della piletta | 0.0 0.0 0.0 | null
+tubo_vasche |  | Collegamento tra le due vasche | 0.0 0.0 0.0 | {"a":[0,-1,0.3],"e":10,"r":2}
+scar.d1 |  | Ghiera dello scarico | -20.0 62.0 33.5 | {"a":[0,-1,0],"n":3,"c":1.4,"t":"mano","r":2.8,"resta":1}
+scar.d2 |  | Ghiera dello scarico | 20.0 62.0 33.5 | {"a":[0,-1,0],"n":3,"c":1.4,"t":"mano","r":2.8,"resta":1}
+scar.d3 |  | Ghiera dello scarico | 15.4 56.7 33.5 | {"a":[-1,0,0],"n":3,"c":1.4,"t":"mano","r":2.8,"resta":1}
+sif_c |  | Sifone della cucina | 20.0 0.0 33.5 | null
+sif_c.corpo | sif_c | Corpo del sifone | 20.0 0.0 33.5 | null
+sif_c.acqua | sif_c | Acqua del sifone | 20.0 38.6 33.5 | null
+sif_c.guarnizione | sif_c | Guarnizione del bicchiere | 20.0 34.4 33.5 | {"a":[0,-1,0],"e":5,"r":4}
+sif_c.bicchiere | sif_c | Bicchiere del sifone | 20.0 29.2 33.5 | {"a":[0,-1,0],"n":3,"c":2,"t":"mano","r":4.8}
+sif_c.grasso | sif_c.bicchiere |  | 20.0 30.1 33.5 | null
+tubo_muro |  | Tubo verso il muro | 0.0 0.0 0.0 | {"a":[0,0,1],"e":9,"r":2}
+scar.d4 |  | Ghiera del tubo a muro | 20.0 49.5 28.4 | {"a":[0,0,-1],"n":3,"c":1.4,"t":"mano","r":2.8,"resta":1}
+att_lavast |  | Attacco per la lavastoviglie | 0.0 0.0 0.0 | null
+tubo_lavast |  | Tubo di scarico della lavastoviglie | 0.0 0.0 0.0 | {"a":[1,-0.4,0.3],"e":10,"r":1.2}
+tubo_lavast.fasc | tubo_lavast | Fascetta | 0.0 0.0 0.0 | null
+nm.c0 |  | Acqua calda sotto traccia | 0.0 0.0 0.0 | null
+nm.f0 |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+nm.s0 |  | Scarico sotto traccia | 0.0 0.0 0.0 | null
+nm.colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+arresto_c |  | Rubinetto d'arresto dell'acqua calda | -7.5 52.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[-0.72,0.34,1]}
+arresto_c.comando | arresto_c | Comando del rubinetto d'arresto | -7.5 52.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[-0.72,0.34,1]}
+arresto_f |  | Rubinetto d'arresto dell'acqua fredda | 7.5 52.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[0.72,0.34,1]}
+arresto_f.comando | arresto_f | Comando del rubinetto d'arresto | 7.5 52.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[0.72,0.34,1]}
+flex_c |  | Flessibile dell'acqua calda | 0.0 0.0 0.0 | {"a":[0,-1,0.3],"e":9,"r":0.7}
+flex_c.dado | flex_c | Dado del flessibile da 3/8" | -7.5 56.2 3.6 | {"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flex_c.codolo | flex_c | Codolo M10 | -1.2 87.8 11.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1}
+flex_f |  | Flessibile dell'acqua fredda | 0.0 0.0 0.0 | {"a":[0,-1,0.3],"e":9,"r":0.7}
+flex_f.dado | flex_f | Dado del flessibile da 3/8" | 7.5 56.2 3.6 | {"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flex_f.codolo | flex_f | Codolo M10 | 1.2 87.8 11.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1}
+mixc.dado |  | Dado di fissaggio del rubinetto | 0.0 88.6 11.0 | {"a":[0,-1,0],"n":4,"c":1.4,"t":"chiave_lavabo","r":1.7}
+mixc |  | Miscelatore da cucina con doccetta estraibile | 0.0 90.6 11.0 | {"a":[0,1,0],"e":16,"r":2.6}
+mixc.canna | mixc | Canna girevole | 0.0 90.6 11.0 | null
+mixc.doccetta | mixc | Doccetta estraibile | 0.0 117.4 29.6 | {"a":[0,-0.8,0.55],"e":12,"r":1.6}
+mixc.calcare | mixc.doccetta |  | 0.0 109.8 34.7 | null
+mixc.leva | mixc | Leva | 2.2 100.2 11.0 | {"a":[1,0,0],"e":6,"r":1.6}
+tubo_doccetta |  | Tubo della doccetta con contrappeso | 0.0 0.0 0.0 | null
+contrappeso | tubo_doccetta | Contrappeso | -9.6 50.0 17.4 | {"a":[0,0,1],"e":7,"r":1.6}
+cassettone |  | Detersivi | 0.0 0.0 0.0 | null
+bacinella |  | Bacinella | 20.0 12.0 40.0 | null
+bacinella.acqua | bacinella | Acqua nella bacinella | 20.0 12.0 40.0 | null
+telo |  | Telo per i pezzi | 0.0 0.3 84.0 | null

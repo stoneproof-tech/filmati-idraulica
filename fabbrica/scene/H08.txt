@@ -1,0 +1,31 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -158.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+q.linea |  | Linea dell'acqua fredda | 0.0 0.0 0.0 | null
+q.v_monte |  | Valvola a sfera | -66.0 118.0 9.0 | null
+q.v_monte.leva | q.v_monte | Leva della valvola | -66.0 122.0 9.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3,"valvola":1}
+q.man |  | Manometro | -50.0 119.9 9.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+q.man.lancetta | q.man | Lancetta | -50.0 125.7 9.7 | null
+nm.casa |  | Tubo che va in casa | 0.0 0.0 0.0 | null
+q.filtro |  | Filtro generale | -28.0 118.0 9.0 | null
+q.ghiera | q.filtro | Ghiera del bicchiere | -28.0 113.6 9.0 | {"a":[0,-1,0],"n":3,"c":2,"t":"mano","r":4.6}
+q.bicchiere | q.filtro | Bicchiere trasparente | -28.0 113.0 9.0 | {"a":[0,-1,0],"e":16,"r":3.6}
+q.fango | q.bicchiere |  | -28.0 113.0 9.0 | null
+q.rete | q.filtro | Rete filtrante | -28.0 106.0 9.0 | {"a":[0,-1,0],"e":12,"r":2.2}
+q.rete_sporca | q.rete |  | -28.0 106.0 9.0 | null
+q.oring | q.filtro | O-ring | -28.0 113.4 9.0 | {"a":[0,-1,0],"e":6,"r":3.6}
+q.spurgo | q.filtro | Rubinetto di spurgo | -28.0 95.0 9.0 | {"a":[0,0,1],"n":0.25,"t":"mano","r":1.2,"valvola":1}
+q.add |  | Addolcitore | 0.0 0.0 0.0 | null
+q.add_testa | q.add | Centralina | 46.0 98.0 34.0 | null
+q.coperchio_sale | q.add | Sportello del sale | 46.0 91.0 58.0 | {"a":[0,1,0.4],"e":14,"r":6,"mano":{"tipo":"piatta"}}
+q.sale | q.add | Pastiglie di sale | 46.0 86.0 58.0 | null
+q.bypass |  | By-pass dell'addolcitore | 0.0 0.0 0.0 | null
+q.v_entra | q.bypass | Valvola di entrata dell'addolcitore | 30.0 108.0 9.0 | null
+q.v_entra.leva | q.v_entra | Leva della valvola | 30.0 108.0 12.6 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.7,"valvola":1}
+q.v_esce | q.bypass | Valvola di uscita dell'addolcitore | 62.0 108.0 9.0 | null
+q.v_esce.leva | q.v_esce | Leva della valvola | 62.0 108.0 12.6 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.7,"valvola":1}
+q.v_centro |  | Valvola a sfera | 46.0 118.0 9.0 | null
+q.v_centro.leva | q.v_centro | Leva della valvola | 46.0 122.0 9.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3,"valvola":1}
+q.rub_prova |  | Rubinetto di prelievo | 84.0 116.4 9.0 | {"a":[0,-1,0],"e":6,"r":1.4}
+telo |  | Telo per i pezzi | -28.0 0.3 70.0 | null
+secchio |  | Secchio | -28.0 0.0 24.0 | null

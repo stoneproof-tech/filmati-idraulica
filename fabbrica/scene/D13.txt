@@ -1,0 +1,19 @@
+muro_n0 |  | Muro del pianerottolo | -90.0 130.0 -12.0 | null
+muro_n1 |  | Muro del pianerottolo | 90.0 130.0 -12.0 | null
+muro_n2 |  | Muro del pianerottolo | 0.0 36.0 -12.0 | null
+muro_n3 |  | Muro del pianerottolo | 0.0 192.0 -12.0 | null
+fondo_nicchia |  | Fondo della nicchia | 0.0 98.0 -22.5 | null
+pianerottolo |  | Pianerottolo | 0.0 -3.0 71.0 | null
+sportello |  | Sportello della nicchia | -35.0 98.0 0.6 | {"v":[0.14,0.34,1]}
+nm.rete |  | Tubo della rete, dentro il muro | 0.0 0.0 0.0 | {"v":[0.14,0.34,1]}
+nm.casa |  | Tubo che va in casa, dentro il muro | 0.0 0.0 0.0 | {"v":[0.14,0.34,1]}
+stucco_n |  | Malta intorno al tubo | 0.0 0.0 0.0 | null
+tubo_arrivo |  | Tubo di arrivo dalla rete | -30.3 96.0 -11.0 | {"v":[0.14,0.34,1]}
+rubinetto_gestore |  | Rubinetto del gestore | -23.0 96.0 -11.0 | {"v":[0.14,0.34,1]}
+contatore |  | Contatore | -9.0 96.0 -11.0 | {"v":[0.14,0.34,1]}
+rotellina | contatore | Rotellina del contatore | -9.0 97.2 -7.2 | {"v":[0.14,0.34,1]}
+tubo_medio |  | Tubo dopo il contatore | 4.5 96.0 -11.0 | {"v":[0.14,0.34,1]}
+valvola_generale |  | Rubinetto generale a volantino | 14.0 96.0 -11.0 | {"a":[0,0,1],"e":14,"r":2.4,"v":[0.14,0.34,1]}
+premistoppa | valvola_generale | Dado premistoppa | 14.0 101.3 -11.0 | {"a":[0,1,0],"n":0.25,"t":"chiave_rullino","r":0.95,"resta":1,"v":[0.14,0.34,1]}
+comando_generale | valvola_generale | Volantino | 14.0 102.0 -11.0 | {"a":[0,1,0],"n":3,"c":0.6,"t":"mano","r":3.4,"valvola":1,"v":[0.14,0.34,1]}
+tubo_casa |  | Tubo verso l'appartamento | 26.2 96.0 -11.0 | {"v":[0.14,0.34,1]}

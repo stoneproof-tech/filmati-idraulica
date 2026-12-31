@@ -1,0 +1,42 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -148.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+nm.c0 |  | Acqua calda sotto traccia | 0.0 0.0 0.0 | null
+nm.f0 |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+nm.s0 |  | Scarico sotto traccia | 0.0 0.0 0.0 | null
+nm.colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+arresto_c |  | Rubinetto d'arresto dell'acqua calda | -7.5 16.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[-0.72,0.34,1]}
+arresto_c.comando | arresto_c | Comando del rubinetto d'arresto | -7.5 16.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[-0.72,0.34,1]}
+arresto_f |  | Rubinetto d'arresto dell'acqua fredda | 7.5 16.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[0.72,0.34,1]}
+arresto_f.comando | arresto_f | Comando del rubinetto d'arresto | 7.5 16.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[0.72,0.34,1]}
+bd.scarico |  | Scarico a parete | 0.0 0.0 0.0 | null
+bd |  | Bidet a terra | 0.0 0.0 0.0 | {"a":[0,0.2,1],"e":24,"r":14}
+bd.mix | bd | Miscelatore da bidet | 0.0 0.0 0.0 | null
+mixb | bd.mix | Miscelatore monocomando | 0.0 40.2 13.0 | {"a":[0,1,0],"e":12,"r":2.6}
+mixb.corpo | mixb | Corpo del miscelatore | 0.0 40.2 13.0 | null
+mixb.sede | mixb | Sede della cartuccia | 0.0 46.3 13.0 | null
+mixb.calcare | mixb |  | 0.0 46.4 13.0 | null
+mixb.bocca | mixb | Bocca di erogazione | 0.0 40.2 13.0 | null
+mixb.aeratore | mixb | Aeratore | 0.0 46.0 27.1 | {"a":[0,-1,0],"n":3,"c":0.9,"t":"mano","r":1.2}
+mixb.retina | mixb.aeratore | Retina dell'aeratore, nel suo cestello | 0.0 46.0 27.1 | {"a":[0,1,0],"e":2.6,"r":0.9,"mano":{"tipo":"pinza","p":[0,0.2,0],"a":[0,1,0],"r":0.98}}
+mixb.incrostazione | mixb.aeratore | Calcare sull'aeratore | 0.0 46.0 27.1 | null
+mixb.cartuccia | mixb | Cartuccia a dischi ceramici | 0.0 46.4 13.0 | {"a":[0,1,0],"e":7,"t":"mano","r":1.75}
+mixb.ghiera | mixb | Ghiera di serraggio | 0.0 50.4 13.0 | {"a":[0,1,0],"n":3,"c":1.1,"t":"chiave_rullino","r":2.05}
+mixb.calotta | mixb | Calotta cromata | 0.0 49.5 13.0 | {"a":[0,1,0],"n":2,"c":1.2,"t":"mano","r":2.7}
+mixb.leva | mixb | Leva del miscelatore | 0.0 52.3 13.0 | {"a":[0,1,0],"e":6,"t":"mano","r":2.2}
+mixb.grano | mixb.leva | Grano | 0.0 53.0 15.1 | {"a":[0,0,1],"n":3,"c":0.3,"t":"brugola","r":0.5,"resta":1,"man":[0.95,-0.3,0.08],"arco":44}
+mixb.placchetta | mixb.leva | Placchetta rosso/blu | 0.0 53.0 15.4 | {"a":[0,0,1],"e":3,"r":0.5}
+flexb_c |  | Flessibile dell'acqua calda | 0.0 0.0 0.0 | {"a":[0,-1,0.25],"e":9,"r":0.7}
+flexb_c.dado | flexb_c | Dado del flessibile da 3/8" | -7.5 20.3 3.6 | {"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flexb_c.codolo | flexb_c | Codolo M10 del flessibile | -1.1 38.4 13.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1}
+flexb_f |  | Flessibile dell'acqua fredda | 0.0 0.0 0.0 | {"a":[0,-1,0.25],"e":9,"r":0.7}
+flexb_f.dado | flexb_f | Dado del flessibile da 3/8" | 7.5 20.3 3.6 | {"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flexb_f.codolo | flexb_f | Codolo M10 del flessibile | 1.1 38.4 13.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1}
+bd.sifone |  | Sifone da bidet | 0.0 0.0 0.0 | {"a":[0,0,1],"e":9,"r":2}
+bd.segni |  | Segni | 0.0 0.0 0.0 | null
+bd.foro_sx |  | Foro con tassello | -10.8 0.1 40.0 | null
+bd.vite_sx |  | Vite di fissaggio | -11.4 5.0 40.0 | {"a":[-1,0.5,0],"n":4,"c":1.6,"t":"chiave_fissa","r":0.8,"e":7}
+bd.foro_dx |  | Foro con tassello | 10.8 0.1 40.0 | null
+bd.vite_dx |  | Vite di fissaggio | 11.4 5.0 40.0 | {"a":[1,0.5,0],"n":4,"c":1.6,"t":"chiave_fissa","r":0.8,"e":7}
+bd.silicone |  | Cordone di silicone | 0.0 0.3 33.6 | null
+telo |  | Telo per i pezzi | 64.0 0.3 64.0 | null

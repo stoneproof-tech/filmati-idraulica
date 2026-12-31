@@ -1,0 +1,34 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -148.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+cald |  | Caldaia murale a condensazione | 0.0 0.0 0.0 | null
+cald.mantello |  | Mantello frontale | 0.0 145.0 30.5 | {"a":[0,0.2,1],"e":26,"r":16,"mano":{"tipo":"piatta"}}
+cald.scambiatore |  | Scambiatore primario e bruciatore | 0.0 0.0 0.0 | null
+cald.vaso |  | Vaso di espansione | 0.0 0.0 0.0 | null
+cald.schrader | cald.vaso | Valvola del vaso di espansione | -15.0 144.0 8.0 | {"a":[0,0,1],"n":3,"c":1,"t":"mano","r":0.6}
+cald.pompa |  | Circolatore | 10.0 122.0 14.0 | {"a":[0,0,1],"e":14,"r":5}
+cald.vite_pompa | cald.pompa | Vite di sblocco del circolatore | 10.0 122.0 19.2 | {"a":[0,0,1],"n":4,"c":1,"t":"cacciavite_taglio","r":1}
+cald.albero | cald.pompa | Albero del circolatore | 10.0 122.0 19.0 | {"a":[0,0,1],"n":1,"t":"cacciavite_taglio","r":0.6,"resta":1}
+cald.piastre |  | Scambiatore a piastre | -9.0 121.0 16.0 | {"a":[0,0,1],"e":14,"r":5}
+cald.man |  | Manometro della caldaia | 16.0 108.6 27.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+cald.man.lancetta | cald.man | Lancetta | 16.0 113.8 27.7 | null
+cald.sicurezza |  | Valvola di sicurezza da 3 bar | -18.0 114.0 20.0 | null
+cald.flussostato |  | Flussostato | 0.0 0.0 0.0 | null
+cald.tubi |  | Tubi interni | 0.0 0.0 0.0 | null
+vs_mandata |  | Valvola mandata riscaldamento | -16.0 94.0 12.0 | null
+vs_mandata.leva | vs_mandata | Leva della valvola | -16.0 94.0 14.9 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.2,"valvola":1}
+vs_calda |  | Valvola uscita acqua calda | -8.0 94.0 12.0 | null
+vs_calda.leva | vs_calda | Leva della valvola | -8.0 94.0 14.9 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.2,"valvola":1}
+vs_gas |  | Valvola gas | 0.0 94.0 12.0 | null
+vs_gas.leva | vs_gas | Leva della valvola | 0.0 94.0 14.9 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.2,"valvola":1}
+vs_fredda |  | Valvola ingresso acqua fredda | 8.0 94.0 12.0 | null
+vs_fredda.leva | vs_fredda | Leva della valvola | 8.0 94.0 14.9 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.2,"valvola":1}
+vs_ritorno |  | Valvola ritorno riscaldamento | 16.0 94.0 12.0 | null
+vs_ritorno.leva | vs_ritorno | Leva della valvola | 16.0 94.0 14.9 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.2,"valvola":1}
+nm.c0 |  | Mandata sotto traccia | 0.0 0.0 0.0 | null
+nm.c1 |  | Acqua calda sotto traccia | 0.0 0.0 0.0 | null
+nm.f0 |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+nm.f1 |  | Ritorno sotto traccia | 0.0 0.0 0.0 | null
+nm.gas |  | Tubo del gas nel muro | 0.0 0.0 0.0 | null
+cald.carico |  | Rubinetto di carico | 12.0 105.0 20.0 | {"a":[0,-1,0],"n":1,"t":"mano","r":1.6,"valvola":1}
+telo |  | Telo per i pezzi | -44.0 0.3 74.0 | null

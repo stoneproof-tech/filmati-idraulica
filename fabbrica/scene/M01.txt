@@ -1,0 +1,45 @@
+muro |  | Parete | 0.0 130.0 -8.0 | null
+muro_lato |  | Parete | -198.0 130.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+a.serbatoio |  | Serbatoio di prima raccolta | 0.0 0.0 0.0 | null
+a.acqua |  | Acqua nel serbatoio | -110.0 14.0 40.0 | null
+a.gall_s |  | Valvola a galleggiante del serbatoio | 0.0 0.0 0.0 | null
+a.gall_palla | a.gall_s | Galleggiante | -106.0 97.0 40.0 | {"a":[0,1,0],"e":8,"r":5}
+a.arrivo |  | Acqua dalla rete | 0.0 0.0 0.0 | null
+a.valv_asp |  | Valvola in aspirazione | -54.0 26.0 40.0 | null
+a.valv_asp.leva | a.valv_asp | Leva della valvola | -54.0 30.5 40.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3.4,"valvola":1}
+a.fondo |  | Valvola di ritegno in aspirazione | 0.0 0.0 0.0 | null
+a.pompa |  | Elettropompa autoadescante | 0.0 0.0 0.0 | {"a":[0,0.2,1],"e":24,"r":10}
+a.pompa_acqua | a.pompa | Acqua nella pompa | -7.0 37.0 43.0 | null
+a.pompa.scarico | a.pompa | Tappo di svuotamento | -19.4 20.2 40.0 | {"a":[-1,0,0],"n":4,"c":1.4,"t":"chiave_rullino","r":1.1}
+a.pompa.scatola | a.pompa | Scatola dei fili del motore | 9.0 38.6 40.0 | null
+a.tappo_ad | a.pompa | Tappo di adescamento | -7.0 37.3 43.0 | {"a":[0,1,0],"n":4,"c":1.7,"t":"chiave_rullino","r":1.55,"dove":[0,0.85,0]}
+a.croce |  | Raccordo a cinque vie | 0.0 0.0 0.0 | null
+a.vaso |  | Vaso a membrana da 24 litri | 0.0 0.0 0.0 | null
+a.schrader | a.vaso | Valvola dell'aria del vaso | 44.0 79.0 40.0 | {"a":[1,0,0],"n":3,"c":1,"t":"mano","r":0.8}
+a.man |  | Manometro dell'autoclave | -14.0 59.4 40.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+a.man.lancetta | a.man | Lancetta | -14.0 65.0 40.7 | null
+a.pressostato |  | Pressostato | -14.0 55.0 49.0 | null
+a.pr_dado | a.pressostato | Dado grande del pressostato | -15.6 62.6 53.0 | {"a":[0,1,0],"n":2,"c":0.6,"t":"chiave_fissa","r":0.8,"resta":1}
+a.pr_diff | a.pressostato | Dado piccolo: differenziale | -11.6 61.8 53.0 | {"a":[0,1,0],"n":2,"c":0.5,"t":"chiave_fissa","r":0.6,"resta":1}
+a.pr_coperchio | a.pressostato | Coperchio del pressostato | -14.0 61.6 53.0 | {"a":[0,1,0],"e":10,"r":3}
+a.mandata |  | Tubo di mandata verso la casa | 0.0 0.0 0.0 | null
+a.valv_man |  | Valvola in mandata | 70.0 55.0 14.0 | null
+a.valv_man.leva | a.valv_man | Leva della valvola | 70.0 59.3 14.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3.2,"valvola":1}
+a.casa |  | Tubo verso i rubinetti | 0.0 0.0 0.0 | null
+a.presa |  | Presa e spina della pompa | 70.0 112.0 0.0 | null
+a.spina | a.presa | Spina | 70.0 112.0 4.4 | {"a":[0,0,1],"e":9,"r":2,"t":"mano","mano":{"tipo":"cerchio","p":[0,0,1.7],"a":[0,0,1],"r":1.9},"m":[0,0,0,58]}
+a.cavo1 |  | Cavo dalla presa al pressostato | 0.0 0.0 0.0 | null
+a.cavo2 |  | Cavo dal pressostato al motore | 0.0 0.0 0.0 | null
+a.muro1 |  | Tubo dell'acquedotto | 0.0 0.0 0.0 | null
+a.muro2 |  | Tubo che sale agli appartamenti | 0.0 0.0 0.0 | null
+telo |  | Telo per i pezzi | 20.0 0.3 104.0 | null
+cas.scatola1 |  | Scatolone delle luminarie | -36.0 0.2 66.0 | {"a":[0,0.4,1],"e":20,"r":4}
+cas.scatola2 |  | Scatolone sfondato | -34.0 28.6 65.0 | {"a":[0,0.4,1],"e":20,"r":4}
+cas.vernice1 |  | Smalto secco | -2.0 0.2 70.0 | {"a":[0,0.5,1],"e":18,"r":4}
+cas.vernice2 |  | Barattolo di antiruggine | 14.0 0.2 62.0 | {"a":[0,0.5,1],"e":18,"r":4}
+cas.vernice3 |  | Barattolo di tempera | -1.0 18.4 70.0 | {"a":[0,0.5,1],"e":18,"r":4}
+cas.straccio |  | Telo ammuffito | -8.0 0.2 90.0 | {"a":[0,1,0.5],"e":16,"r":2.4}
+cas.gomma |  | Gomma dell'auto vecchia | 32.0 10.0 68.0 | {"a":[0,0.4,1],"e":20,"r":5}
+cas.muffa |  | Muffa | -10.0 34.0 0.1 | null
+cas.pozza |  | Acqua ferma | 0.0 0.1 52.0 | null

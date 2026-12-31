@@ -1,0 +1,26 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -158.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+lavatrice |  | Lavatrice | -10.0 0.0 36.0 | null
+lav.sportello | lavatrice | Sportellino del filtro di scarico | 10.0 7.0 64.4 | {"a":[0,0,1],"e":6,"r":5}
+lav.filtro | lavatrice | Filtro della pompa di scarico | 10.0 7.4 63.0 | {"a":[0,0,1],"n":2,"c":1.6,"t":"mano","r":3.4}
+lav.sporco | lav.filtro |  | 10.0 7.4 63.0 | null
+lav.valvola | lavatrice | Elettrovalvola di carico | 8.0 78.0 7.0 | null
+lav.filtrino | lav.valvola | Filtrino dell'elettrovalvola | 8.0 78.0 5.3 | {"a":[0,0,-1],"e":5,"r":1,"t":"pappagallo","mano":{"tipo":"pinza"}}
+lav.dado | lavatrice | Dado del tubo di carico da 3/4" | 8.0 78.0 4.6 | {"a":[0,0,-1],"n":3,"c":1.6,"t":"mano","r":1.9,"resta":1}
+lav.scarico | lavatrice | Attacco dello scarico | -30.0 70.0 7.0 | null
+nm.f0 |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+nm.s0 |  | Scarico sotto traccia | 0.0 0.0 0.0 | null
+nm.colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+rub_lav |  | Rubinetto della lavatrice | 58.0 78.0 0.0 | {"a":[0,0,1],"n":4,"c":1.5,"t":"chiave_rullino","r":1.4,"e":8}
+rub_lav.comando | rub_lav | Manopola del rubinetto | 58.0 78.0 7.0 | {"a":[0,0,1],"n":1.5,"t":"mano","r":2,"valvola":1}
+rub_lav.ariete |  | Ammortizzatore di colpo d'ariete | 58.0 72.2 4.4 | {"a":[0,-1,0],"n":3,"c":1.4,"t":"mano","r":1.6}
+scarico_lav |  | Scarico a muro con sifone | 80.0 0.0 0.0 | null
+tubo_scarico_lav |  | Tubo di scarico della lavatrice | 0.0 0.0 0.0 | {"a":[0,1,0],"e":14,"r":1.4}
+archetto | tubo_scarico_lav | Archetto di sostegno | 0.0 0.0 0.0 | null
+presa |  | Presa di corrente | 28.0 110.0 0.0 | null
+lav.spina | presa | Spina della lavatrice | 25.9 110.0 1.5 | {"a":[0,0,1],"e":9,"r":2,"t":"mano","mano":{"tipo":"cerchio","p":[0,0,1.7],"a":[0,0,1],"r":1.9},"m":[0,0,0,40]}
+lav.cavo |  | Cavo della lavatrice | 0.0 0.0 0.0 | null
+telo |  | Telo per i pezzi | 50.0 0.3 78.0 | null
+bacinella |  | Bacinella | 58.0 0.0 18.0 | null
+bacinella.acqua | bacinella | Acqua nella bacinella | 58.0 0.0 18.0 | null

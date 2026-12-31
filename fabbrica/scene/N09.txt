@@ -1,0 +1,28 @@
+pavimento |  | Pavimento | 0.0 -3.0 150.0 | null
+muro |  | Parete del capannone | 0.0 165.0 -46.0 | null
+fascia |  | Fascia dipinta | 0.0 55.0 -39.8 | null
+v.linea |  | Linea del vapore | 0.0 0.0 0.0 | null
+v.linea_c |  | Linea della condensa | 0.0 0.0 0.0 | null
+v.tasca |  | Tasca di raccolta | 0.0 0.0 0.0 | null
+v.valv_1 |  | Valvola di intercettazione a monte | -60.0 92.0 18.0 | null
+v.valv_1.leva | v.valv_1 | Leva della valvola | -60.0 97.1 18.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3.8,"valvola":1}
+v.filtro |  | Filtro a Y | 0.0 0.0 0.0 | null
+v.filtro.tappo | v.filtro | Tappo del filtro | -29.8 83.8 18.0 | {"a":[0.67,-0.74,0],"n":4,"c":1.6,"t":"chiave_rullino","r":2.3}
+v.filtro.rete | v.filtro | Rete del filtro | -33.0 87.3 18.0 | {"a":[0.67,-0.74,0],"e":12,"r":1.7}
+v.scar |  | Scaricatore di condensa a galleggiante | -6.0 92.0 18.0 | {"a":[0,0,1],"e":18,"r":8}
+v.coperchio |  | Coperchio dello scaricatore | -6.0 91.0 26.4 | {"a":[0,0,1],"e":14,"r":7}
+v.vite_1 |  | Vite del coperchio | -14.0 96.0 28.6 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_fissa","r":1}
+v.vite_2 |  | Vite del coperchio | 2.0 96.0 28.6 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_fissa","r":1}
+v.vite_3 |  | Vite del coperchio | -14.0 85.0 28.6 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_fissa","r":1}
+v.vite_4 |  | Vite del coperchio | 2.0 85.0 28.6 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_fissa","r":1}
+v.gall |  | Galleggiante dello scaricatore | -8.0 90.0 20.0 | {"a":[0,0,1],"e":14,"r":4}
+v.spia |  | Spia di passaggio | 0.0 0.0 0.0 | null
+v.ritegno |  | Valvola di ritegno | 0.0 0.0 0.0 | null
+v.valv_2 |  | Valvola di intercettazione a valle | 46.0 92.0 18.0 | null
+v.valv_2.leva | v.valv_2 | Leva della valvola | 46.0 97.1 18.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3.8,"valvola":1}
+v.bypass |  | Valvola di by-pass | -6.0 118.0 18.0 | null
+v.bypass.leva | v.bypass | Leva della valvola | -6.0 122.3 18.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3.2,"valvola":1}
+v.ricciolo |  | Ricciolo del manometro | 0.0 0.0 0.0 | null
+v.man |  | Manometro del vapore | -84.0 125.6 25.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+v.man.lancetta | v.man | Lancetta | -84.0 131.4 25.7 | null
+telo |  | Telo per i pezzi | 0.0 0.3 88.0 | null

@@ -1,0 +1,22 @@
+pavimento |  | Pavimento | 0.0 -3.0 150.0 | null
+muro |  | Parete del capannone | 0.0 165.0 -46.0 | null
+fascia |  | Fascia dipinta | 0.0 55.0 -39.8 | null
+d.valv_m |  | Valvola a monte | -72.0 96.0 10.0 | null
+d.valv_m.leva | d.valv_m | Leva della valvola | -72.0 102.4 10.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":4.8,"valvola":1}
+d.filtro |  | Filtro ispezionabile | 0.0 0.0 0.0 | null
+d.filtro.tappo | d.filtro | Tappo del filtro | -39.5 86.7 10.0 | {"a":[0.64,-0.77,0],"n":4,"c":1.6,"t":"chiave_rullino","r":2.7}
+d.filtro.rete | d.filtro | Rete del filtro | -42.6 90.4 10.0 | {"a":[0.64,-0.77,0],"e":12,"r":2.1}
+d.disc |  | Disconnettore a zona di pressione ridotta, tipo BA | 0.0 0.0 0.0 | null
+d.scarico | d.disc | Scarico della camera intermedia | 0.0 0.0 0.0 | null
+d.presa_monte |  | Presa di pressione a monte | -22.0 102.4 15.4 | {"a":[0,0.5,0.87],"n":2,"c":1,"t":"mano","r":0.9}
+d.presa_camera |  | Presa della camera intermedia | -3.0 102.4 15.4 | {"a":[0,0.5,0.87],"n":2,"c":1,"t":"mano","r":0.9}
+d.presa_valle |  | Presa di pressione a valle | 14.0 102.4 15.4 | {"a":[0,0.5,0.87],"n":2,"c":1,"t":"mano","r":0.9}
+d.imbuto |  | Imbuto di scarico | 0.0 0.0 0.0 | null
+d.valv_v |  | Valvola a valle | 39.0 96.0 10.0 | null
+d.valv_v.leva | d.valv_v | Leva della valvola | 39.0 102.4 10.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":4.8,"valvola":1}
+d.man_m |  | Manometro a monte | -59.0 98.7 10.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+d.man_m.lancetta | d.man_m | Lancetta | -59.0 104.3 10.7 | null
+d.man_v |  | Manometro a valle | 26.4 98.7 10.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+d.man_v.lancetta | d.man_v | Lancetta | 26.4 104.3 10.7 | null
+d.kit |  | Manometro differenziale | -4.0 130.0 20.0 | null
+telo |  | Telo per i pezzi | 0.0 0.3 84.0 | null

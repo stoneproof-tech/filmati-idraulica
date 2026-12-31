@@ -1,0 +1,22 @@
+pav_off |  | Pavimento | 0.0 -3.0 60.0 | null
+muro_off |  | Muro | 0.0 135.0 -52.0 | null
+pannello_attrezzi |  | Pannello portattrezzi | 0.0 0.0 0.0 | null
+pan.chiave_rullino | pannello_attrezzi | Chiave a rullino | -58.0 150.0 -42.6 | null
+pan.giratubi | pannello_attrezzi | Giratubi | -34.0 144.0 -42.6 | null
+pan.pappagallo | pannello_attrezzi | Pinza a pappagallo | -10.0 150.0 -42.6 | null
+pan.mazzetta | pannello_attrezzi | Mazzetta e scalpello | 14.0 144.0 -42.6 | null
+pan.seghetto | pannello_attrezzi | Seghetto da ferro | 38.0 150.0 -42.6 | null
+pan.livella | pannello_attrezzi | Livella | 62.0 144.0 -42.6 | null
+bar.viti |  | Barattolo di viti | 16.0 108.0 -38.6 | null
+bar.tasselli |  | Barattolo di tasselli | 28.5 108.0 -38.6 | null
+bar.dadi |  | Barattolo di dadi | 41.0 108.0 -38.6 | null
+bar.rondelle |  | Barattolo di rondelle | 53.5 108.0 -38.6 | null
+banco |  | Banco da lavoro | 0.0 87.5 -8.0 | null
+telo |  | Telo per i pezzi | -14.0 90.1 19.0 | null
+g.a |  | Tubo scanalato da 2" | 0.0 97.0 3.0 | {"v":[0.32,0.62,1],"m":[0,0,0,46],"r":3}
+g.b |  | Secondo tubo | 0.0 97.0 3.0 | {"v":[0.32,0.62,1],"m":[0,0,0,46],"a":[1,0,0],"mano":{"p":[8,0,0]},"e":11,"r":3}
+g.guarn |  | Guarnizione a C | 0.0 97.0 3.0 | {"v":[0.32,0.62,1],"m":[0,0,0,46],"a":[-1,0,0],"e":6,"r":3.5}
+g.gus_su |  | Mezzo guscio superiore | 0.0 97.0 3.0 | {"v":[0.32,0.62,1],"m":[0,0,0,46],"a":[0,1,0],"e":8,"r":4}
+g.gus_giu |  | Mezzo guscio inferiore | 0.0 97.0 3.0 | {"v":[0.32,0.62,1],"m":[0,0,0,46],"a":[0,-1,0],"e":6,"r":4}
+g.bull_1 |  | Bullone del giunto | 0.0 98.6 -2.2 | {"a":[0,1,0],"n":4,"c":1.6,"t":"chiave_fissa","r":0.95,"e":7,"v":[0.32,0.7,1]}
+g.bull_2 |  | Bullone del giunto | 0.0 98.6 8.2 | {"a":[0,1,0],"n":4,"c":1.6,"t":"chiave_fissa","r":0.95,"e":7,"v":[0.32,0.7,1]}

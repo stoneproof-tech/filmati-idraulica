@@ -1,0 +1,93 @@
+muro |  | Parete | 32.0 135.0 -8.0 | null
+muro_sx |  | Parete | -106.0 135.0 87.0 | null
+pavimento |  | Pavimento | 24.0 -3.0 104.0 | null
+specchio |  | Specchio | 0.0 0.0 0.0 | null
+mensola |  | Mensola | 0.0 0.0 0.0 | null
+asciugamano |  | Asciugamano | 0.0 0.0 0.0 | null
+tubo_calda |  | Acqua calda sotto traccia | 0.0 0.0 0.0 | null
+tubo_fredda |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+tubo_fredda_wc |  | Acqua fredda per la cassetta | 0.0 0.0 0.0 | null
+scarico_lavabo |  | Scarico del lavabo sotto traccia | 0.0 0.0 0.0 | null
+bocca_lavabo |  | Attacco dello scarico nel muro | 0.0 53.0 0.0 | null
+scarico_wc |  | Scarico del WC | 0.0 0.0 0.0 | null
+colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+lavabo |  | Lavabo sospeso | 0.0 0.0 0.0 | {"a":[0,0,1],"e":14,"r":10}
+piletta |  | Piletta | 0.0 72.5 26.0 | {"a":[0,1,0],"n":5,"c":2,"t":"cacciavite_taglio","r":3}
+piletta.griglia | piletta | Griglia della piletta | 0.0 72.5 26.0 | {"a":[0,1,0],"e":5,"r":1.8,"mano":{"tipo":"pinza"}}
+piletta.capelli | piletta.griglia | Capelli impigliati | 0.0 72.5 26.0 | {"a":[0,1,0],"e":9,"r":1,"mano":{"tipo":"pinza"}}
+piletta.codolo | piletta | Codolo della piletta | 0.0 66.2 26.0 | null
+piletta.tappo | piletta | Tappo della piletta | 0.0 72.5 26.0 | null
+lavabo.acqua |  | Acqua nel lavabo | 0.0 72.4 26.0 | null
+lavabo.mulinello |  | Mulinello | 0.0 73.4 26.0 | {"a":[0,1,0]}
+tappo_muro |  | Tappo nel tubo dentro il muro | 0.0 0.0 0.0 | null
+piletta.sotto |  | Ghiera della piletta sotto il lavabo | 0.0 68.4 26.0 | {"a":[0,-1,0],"n":5,"c":2,"t":"pappagallo","r":2.9,"resta":1}
+sifone |  | Sifone a bottiglia | 0.0 0.0 0.0 | null
+sifone.ghiera_alta | sifone | Ghiera superiore del sifone | 0.0 60.6 26.0 | {"a":[0,-1,0],"n":4,"c":1.6,"t":"mano","r":2.9,"resta":1}
+sifone.canotto | sifone | Canotto | 0.0 53.2 26.0 | {"a":[0,-1,0],"e":9,"r":1.6}
+sifone.ghiera_canotto | sifone | Ghiera del canotto | 0.0 56.3 26.0 | {"a":[0,1,0],"n":3,"c":1.3,"t":"mano","r":2.6,"resta":1}
+sifone.corpo | sifone | Corpo del sifone | 0.0 49.5 26.0 | {"a":[0,-1,0.3],"e":9,"r":3.6,"man2":{"tipo":"cerchio","p":[0,3.3,0],"a":[0,1,0],"r":3.6,"d":[-0.86,0.22,0.46]}}
+sifone.acqua | sifone | Acqua del sifone | 0.0 47.6 26.0 | null
+sifone.morchia_corpo | sifone | Melma nel sifone | 0.0 49.5 26.0 | null
+sifone.guarnizione | sifone | Guarnizione del fondello | 0.0 43.4 26.0 | {"a":[0,-1,0],"e":5,"r":3.3}
+sifone.fondello | sifone | Fondello del sifone | 0.0 40.2 26.0 | {"a":[0,-1,0],"n":3,"c":1.8,"t":"mano","r":3.6}
+sifone.morchia | sifone.fondello |  | 0.0 40.9 26.0 | null
+sifone.carta_fondello | sifone | Carta intorno al fondello | 0.0 44.7 26.0 | null
+sifone.carta_alta | sifone | Carta intorno alla ghiera superiore | 0.0 60.5 26.0 | null
+sifone.carta_canotto | sifone | Carta intorno alla ghiera del canotto | 0.0 56.4 26.0 | null
+sifone.carta_tubo | sifone | Carta intorno alla ghiera del tubo a parete | 0.0 53.0 21.7 | null
+sifone.tubo | sifone | Tubo di scarico a parete | 0.0 53.0 9.9 | {"a":[0,0,1],"e":8,"r":1.6}
+sifone.ghiera_tubo | sifone | Ghiera del tubo a parete | 0.0 53.0 21.7 | {"a":[0,0,-1],"n":3,"c":1.4,"t":"mano","r":2.6,"resta":1}
+sifone.rosone | sifone | Rosone | 0.0 53.0 0.0 | {"a":[0,0,1],"e":4,"r":3.8}
+presa_c |  | Attacco femmina da 1/2" nel muro | -7.5 55.0 0.0 | {"a":[0,0,1],"r":1.2,"resta":1,"m":[0,0,0.2,30]}
+presa_f |  | Attacco femmina da 1/2" nel muro | 7.5 55.0 0.0 | {"a":[0,0,1],"r":1.2,"resta":1,"m":[0,0,0.2,30]}
+arresto_c |  | Rubinetto d'arresto dell'acqua calda | -7.5 55.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[-0.72,0.34,1]}
+arresto_c.comando | arresto_c | Comando del rubinetto d'arresto | -7.5 55.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[-0.72,0.34,1]}
+arresto_f |  | Rubinetto d'arresto dell'acqua fredda | 7.5 55.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[0.72,0.34,1]}
+arresto_f.comando | arresto_f | Comando del rubinetto d'arresto | 7.5 55.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[0.72,0.34,1]}
+flex_c |  | Flessibile dell'acqua calda | 0.0 0.0 0.0 | {"v":[-0.66,0.34,1],"a":[0,-1,0.25],"e":9,"r":0.7}
+flex_c.dado | flex_c | Dado del flessibile da 3/8" | -7.5 59.3 3.6 | {"v":[-0.66,0.34,1],"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flex_c.codolo | flex_c | Codolo M10 del flessibile | -1.1 82.9 5.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1,"v":[0.35,-1,0.75]}
+flex_f |  | Flessibile dell'acqua fredda | 0.0 0.0 0.0 | {"v":[0.66,0.34,1],"a":[0,-1,0.25],"e":9,"r":0.7}
+flex_f.dado | flex_f | Dado del flessibile da 3/8" | 7.5 59.3 3.6 | {"v":[0.66,0.34,1],"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+flex_f.codolo | flex_f | Codolo M10 del flessibile | 1.1 82.9 5.0 | {"a":[0,-1,0],"n":4,"c":1.3,"t":"mano","r":0.6,"resta":1,"v":[0.35,-1,0.75]}
+mix.tirante |  | Tirante di fissaggio | 0.0 79.5 3.6 | null
+mix.staffa |  | Staffa a ferro di cavallo | 0.0 82.1 4.8 | {"a":[0,-1,0],"e":7,"r":2.4,"v":[0.35,-1,0.75],"mano":{"tipo":"pinza","p":[0,0,2.4],"a":[1,0,0],"n":[0,1,0],"r":0.4}}
+mix.dado_fissaggio |  | Dado di fissaggio del miscelatore | 0.0 81.4 3.6 | {"a":[0,-1,0],"n":4,"c":1.4,"t":"chiave_lavabo","r":0.85,"v":[0.35,-1,0.75]}
+mix |  | Miscelatore monocomando | 0.0 85.0 5.0 | {"a":[0,1,0],"e":12,"r":2.6}
+mix.corpo | mix | Corpo del miscelatore | 0.0 85.0 5.0 | null
+mix.sede | mix | Sede della cartuccia | 0.0 91.1 5.0 | null
+mix.calcare | mix |  | 0.0 91.2 5.0 | null
+mix.bocca | mix | Bocca di erogazione | 0.0 85.0 5.0 | null
+mix.aeratore | mix | Aeratore | 0.0 90.8 19.1 | {"a":[0,-1,0],"n":3,"c":0.9,"t":"mano","r":1.2}
+mix.retina | mix.aeratore | Retina dell'aeratore, nel suo cestello | 0.0 90.8 19.1 | {"a":[0,1,0],"e":2.6,"r":0.9,"mano":{"tipo":"pinza","p":[0,0.2,0],"a":[0,1,0],"r":0.98}}
+mix.incrostazione | mix.aeratore | Calcare sull'aeratore | 0.0 90.8 19.1 | null
+mix.cartuccia | mix | Cartuccia a dischi ceramici | 0.0 91.2 5.0 | {"a":[0,1,0],"e":7,"t":"mano","r":1.75}
+mix.ghiera | mix | Ghiera di serraggio | 0.0 95.2 5.0 | {"a":[0,1,0],"n":3,"c":1.1,"t":"chiave_rullino","r":2.05}
+mix.calotta | mix | Calotta cromata | 0.0 94.3 5.0 | {"a":[0,1,0],"n":2,"c":1.2,"t":"mano","r":2.7}
+mix.leva | mix | Leva del miscelatore | 0.0 97.1 5.0 | {"a":[0,1,0],"e":6,"t":"mano","r":2.2}
+mix.grano | mix.leva | Grano | 0.0 97.8 7.0 | {"a":[0,0,1],"n":3,"c":0.3,"t":"brugola","r":0.5,"resta":1,"man":[0.95,-0.3,0.08],"arco":44}
+mix.placchetta | mix.leva | Placchetta rosso/blu | 0.0 97.8 7.4 | {"a":[0,0,1],"e":3,"r":0.5}
+wc |  | Vaso | 0.0 0.0 0.0 | {"a":[0,0.3,1],"e":14,"r":12}
+wc.acqua | wc |  | 85.0 23.2 38.2 | null
+wc.manicotto |  | Manicotto di scarico del vaso | 0.0 0.0 0.0 | null
+wc.sedile |  | Sedile | 85.0 0.0 0.0 | {"a":[0,1,0],"e":12,"r":16}
+wc.coperchio_sedile |  | Coperchio del sedile | 85.0 41.5 18.4 | null
+wc.cassetta |  | Cassetta di scarico | 0.0 0.0 0.0 | null
+wc.coperchio |  | Coperchio della cassetta | 85.0 79.2 8.3 | {"a":[0,1,0],"e":16,"r":8,"mano":{"tipo":"piatta"}}
+wc.pulsante |  | Pulsante di scarico | 85.0 80.4 8.0 | {"a":[0,1,0],"n":4,"c":1.8,"t":"mano","r":3.4}
+wc.acqua_cassetta |  | Acqua nella cassetta | 85.0 42.4 8.0 | null
+wc.base_campana |  | Sede della valvola di scarico | 85.0 44.0 8.0 | null
+wc.calcare |  |  | 85.0 42.6 8.0 | null
+wc.campana |  | Valvola di scarico (campana) | 85.0 42.6 8.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3.4,"e":30}
+wc.guarnizione | wc.campana | Guarnizione della valvola di scarico | 85.0 43.0 8.0 | {"a":[0,-1,0],"e":5,"r":3.4}
+wc.carico |  | Valvola di carico | 0.0 0.0 0.0 | {"a":[1,0,0],"e":10,"r":2}
+wc.dado_carico | wc.carico | Dado della valvola di carico | 65.4 72.0 8.0 | {"a":[-1,0,0],"n":4,"c":1.4,"t":"mano","r":1.4}
+wc.galleggiante | wc.carico | Galleggiante | 70.5 62.0 8.0 | null
+wc.vite_livello | wc.carico | Vite di regolazione del livello | 74.2 70.5 8.0 | {"a":[0,1,0],"n":2,"t":"cacciavite_taglio","r":0.7,"resta":1}
+wc.membrana | wc.carico | Filtro e membrana della valvola di carico | 71.8 72.0 8.0 | {"a":[1,0,0],"n":1.5,"c":1,"t":"mano","r":1.4}
+arresto_wc |  | Rubinetto d'arresto della cassetta | 58.0 72.0 0.0 | {"a":[0,0,1],"n":4,"c":1.6,"t":"chiave_rullino","r":1.35,"e":7,"v":[0.72,0.34,1]}
+arresto_wc.comando | arresto_wc | Comando del rubinetto d'arresto | 58.0 72.0 5.5 | {"a":[0,0,1],"n":0.25,"t":"cacciavite_taglio","r":0.8,"valvola":1,"tacca":0.36,"v":[0.72,0.34,1]}
+flex_wc |  | Flessibile di carico della cassetta | 0.0 0.0 0.0 | null
+flex_wc.dado | flex_wc | Dado del flessibile della cassetta | 58.0 76.3 3.6 | {"a":[0,1,0],"n":3,"c":1.2,"t":"chiave_fissa","r":1.05,"resta":1}
+portarotolo |  | Portarotolo | 0.0 0.0 0.0 | null
+panno_piletta |  | Panno sullo scarico | 0.0 73.5 26.0 | null

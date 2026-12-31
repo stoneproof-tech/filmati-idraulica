@@ -1,0 +1,29 @@
+pavimento |  | Pavimento | 0.0 -3.0 150.0 | null
+muro |  | Parete del capannone | 0.0 165.0 -46.0 | null
+fascia |  | Fascia dipinta | 0.0 55.0 -39.8 | null
+x.fissa |  | Testata fissa | -22.0 66.0 24.0 | {"a":[1,0,0],"e":16,"r":20}
+x.piastre |  | Pacco di piastre | 0.0 0.0 0.0 | {"a":[1,0,0],"e":10,"r":18}
+x.mobile |  | Testata mobile | 8.0 66.0 24.0 | {"a":[1,0,0],"e":16,"r":20}
+x.sporco |  | Calcare e fanghi sulle piastre | 0.0 0.0 0.0 | null
+x.tirante_1 |  | Tirante 1 | -7.0 104.0 -1.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_2 |  | Tirante 2 | -7.0 78.0 -1.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_3 |  | Tirante 3 | -7.0 54.0 -1.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_4 |  | Tirante 4 | -7.0 28.0 -1.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_5 |  | Tirante 5 | -7.0 104.0 49.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_6 |  | Tirante 6 | -7.0 78.0 49.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_7 |  | Tirante 7 | -7.0 54.0 49.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.tirante_8 |  | Tirante 8 | -7.0 28.0 49.6 | {"a":[1,0,0],"n":5,"c":3,"t":"chiave_fissa","r":1.7,"e":30,"dove":[18.6,0,0],"man":[0,-0.5,0.9],"v":[0.78,0.36,0.82]}
+x.v1 |  | Valvola calda in ingresso | -50.0 30.0 36.0 | null
+x.v1.leva | x.v1 | Leva della valvola | -50.0 30.0 44.5 | {"a":[0,1,0],"n":0.25,"t":"mano","r":6.4,"valvola":1}
+x.v2 |  | Valvola calda in uscita | -50.0 30.0 12.0 | null
+x.v2.leva | x.v2 | Leva della valvola | -50.0 38.5 12.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":6.4,"valvola":1}
+x.v3 |  | Valvola fredda in uscita | -50.0 102.0 36.0 | null
+x.v3.leva | x.v3 | Leva della valvola | -50.0 102.0 44.5 | {"a":[0,1,0],"n":0.25,"t":"mano","r":6.4,"valvola":1}
+x.v4 |  | Valvola fredda in ingresso | -50.0 102.0 12.0 | null
+x.v4.leva | x.v4 | Leva della valvola | -50.0 110.5 12.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":6.4,"valvola":1}
+x.man_1 |  | Manometro in ingresso | -34.0 34.8 36.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+x.man_1.lancetta | x.man_1 | Lancetta | -34.0 40.2 36.7 | null
+x.man_2 |  | Manometro in uscita | -34.0 106.8 36.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+x.man_2.lancetta | x.man_2 | Lancetta | -34.0 112.2 36.7 | null
+x.pompa_lav |  | Pompa di lavaggio | -64.0 0.0 96.0 | null
+telo |  | Telo per i pezzi | 20.0 0.3 104.0 | null

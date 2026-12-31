@@ -1,0 +1,64 @@
+pavimento |  | Pavimento | 0.0 -3.0 150.0 | null
+muro |  | Parete del capannone | 0.0 165.0 -46.0 | null
+fascia |  | Fascia dipinta | 0.0 55.0 -39.8 | null
+l.tratto |  | Tubazione DN 80 | 33.4 100.0 20.0 | null
+l.freccia |  | Etichetta del fluido | 0.0 0.0 0.0 | null
+l.sar |  | Saracinesca | 0.0 0.0 0.0 | null
+l.sar.fl_m | l.sar | Flange della saracinesca | -109.8 100.0 20.0 | null
+l.sar.fl_v | l.sar | Flange della saracinesca | -70.2 100.0 20.0 | null
+l.sar.baderna |  | Baderna | -90.0 124.6 20.0 | {"a":[0,1,0],"e":7,"r":2.2,"mano":{"tipo":"pinza"}}
+l.sar.premistoppa |  | Premistoppa | -90.0 126.6 20.0 | {"a":[0,1,0],"e":9,"r":3}
+l.sar.dado_1 |  | Dado del premistoppa | -94.6 128.0 20.0 | {"a":[0,1,0],"n":4,"c":1.3,"t":"chiave_fissa","r":1}
+l.sar.dado_2 |  | Dado del premistoppa | -85.4 128.0 20.0 | {"a":[0,1,0],"n":4,"c":1.3,"t":"chiave_fissa","r":1}
+l.sar.volantino |  | Volantino | -90.0 142.0 20.0 | {"a":[0,1,0],"n":4,"c":0.6,"t":"mano","r":11,"valvola":1}
+l.lucchetto |  | Lucchetto di blocco | -79.0 138.0 25.0 | {"a":[0,-1,0.6],"e":9,"r":1.6,"t":"mano"}
+l.cartello |  | Cartellino | -79.0 127.0 26.0 | {"a":[0,-1,0.6],"e":9,"r":3,"t":"mano"}
+l.filtro |  | Filtro a Y | 0.0 0.0 0.0 | null
+l.filtro.fl_m | l.filtro | Flange del filtro | -56.2 100.0 20.0 | null
+l.filtro.fl_v | l.filtro | Flange del filtro | -3.8 100.0 20.0 | null
+l.filtro.cestello |  | Cestello del filtro | -21.8 87.2 20.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"e":22,"r":3.6}
+l.filtro.sporco | l.filtro.cestello | Ruggine e sabbia | -21.8 87.2 20.0 | null
+l.filtro.tappo |  | Coperchio del filtro | -18.3 83.0 20.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"e":14,"r":5}
+l.filtro.vite_1 |  | Vite del coperchio | -14.4 84.5 24.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"n":4,"c":1.4,"t":"chiave_fissa","r":0.95}
+l.filtro.vite_2 |  | Vite del coperchio | -20.4 79.4 24.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"n":4,"c":1.4,"t":"chiave_fissa","r":0.95}
+l.filtro.vite_3 |  | Vite del coperchio | -20.5 79.4 16.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"n":4,"c":1.4,"t":"chiave_fissa","r":0.95}
+l.filtro.vite_4 |  | Vite del coperchio | -14.4 84.5 16.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"n":4,"c":1.4,"t":"chiave_fissa","r":0.95}
+l.filtro.guarn |  | Guarnizione del coperchio | -19.0 83.8 20.0 | {"a":[0.6426867154479664,-0.7661290921161424,0],"e":9,"r":5}
+l.man_a |  | Manometro prima del filtro | -63.2 105.8 20.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+l.man_a.lancetta | l.man_a | Lancetta | -63.2 111.8 20.7 | null
+l.man_b |  | Manometro dopo il filtro | 2.6 105.8 20.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+l.man_b.lancetta | l.man_b | Lancetta | 2.6 111.8 20.7 | null
+l.fl_a |  | Flangia fissa | 10.3 100.0 20.0 | null
+l.fl_b |  | Flangia mobile | 12.7 100.0 20.0 | null
+l.guarn |  | Guarnizione della flangia | 11.5 100.0 20.0 | {"a":[0,1,0],"e":16,"r":5}
+l.guarn_nuova |  | Guarnizione nuova | 11.5 100.0 20.0 | {"a":[0,1,0],"e":16,"r":5}
+l.residui |  | Resti della vecchia guarnizione | 0.0 0.0 0.0 | null
+l.bull_1 |  | Bullone 1 | 11.5 107.4 23.1 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_2 |  | Bullone 2 | 11.5 103.1 27.4 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_3 |  | Bullone 3 | 11.5 96.9 27.4 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_4 |  | Bullone 4 | 11.5 92.6 23.1 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_5 |  | Bullone 5 | 11.5 92.6 16.9 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_6 |  | Bullone 6 | 11.5 96.9 12.6 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_7 |  | Bullone 7 | 11.5 103.1 12.6 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.bull_8 |  | Bullone 8 | 11.5 107.4 16.9 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.farf.fl_m |  | Flangia | 54.2 100.0 20.0 | null
+l.farf.fl_v |  | Flangia | 60.8 100.0 20.0 | null
+l.farf |  | Valvola a farfalla | 57.5 100.0 20.0 | {"a":[0,1,0],"e":26,"r":7}
+l.farf.disco | l.farf | Disco | 57.5 100.0 20.0 | null
+l.farf.leva | l.farf | Leva della farfalla | 57.5 115.0 20.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3,"valvola":1}
+l.fb_1 |  | Bullone 1 | 57.5 107.4 23.1 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_2 |  | Bullone 2 | 57.5 103.1 27.4 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_3 |  | Bullone 3 | 57.5 96.9 27.4 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_4 |  | Bullone 4 | 57.5 92.6 23.1 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_5 |  | Bullone 5 | 57.5 92.6 16.9 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_6 |  | Bullone 6 | 57.5 96.9 12.6 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_7 |  | Bullone 7 | 57.5 103.1 12.6 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.fb_8 |  | Bullone 8 | 57.5 107.4 16.9 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[4.949999999999999,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+l.scarico |  | Rubinetto di scarico della linea | 0.0 0.0 0.0 | null
+l.scar | l.scarico | Valvola di scarico | 41.0 85.0 20.0 | null
+l.scar.leva | l.scar | Leva della valvola | 41.0 85.0 23.5 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2.6,"valvola":1}
+l.sfiato |  | Rubinetto di sfiato | 0.0 0.0 0.0 | null
+l.sfi | l.sfiato | Valvola di sfiato | 46.0 112.0 20.0 | null
+l.sfi.leva | l.sfi | Leva della valvola | 46.0 112.0 22.7 | {"a":[0,1,0],"n":0.25,"t":"mano","r":2,"valvola":1}
+secchio |  | Secchio | 41.0 0.0 20.0 | null
+telo |  | Telo per i pezzi | 0.0 0.3 92.0 | null

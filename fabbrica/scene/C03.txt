@@ -1,0 +1,83 @@
+muro_p0 |  | Parete piastrellata | -90.0 135.0 -0.5 | null
+muro_p1 |  | Parete piastrellata | 90.0 135.0 -0.5 | null
+muro_p2 |  | Parete piastrellata | 0.0 20.0 -0.5 | null
+muro_p3 |  | Parete piastrellata | 0.0 175.0 -0.5 | null
+muro_dietro |  | Mattoni | 0.0 135.0 -13.0 | null
+muro_m0 |  | Muro | 0.0 0.0 0.0 | null
+muro_m1 |  | Muro | 0.0 0.0 0.0 | null
+muro_m2 |  | Muro | 0.0 0.0 0.0 | null
+muro_m3 |  | Muro | 0.0 0.0 0.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 114.0 | null
+battiscopa |  | Zoccolino | 0.0 3.5 0.5 | null
+tubo.sotto |  | Tubo sano, sotto | -4.0 26.0 -5.0 | {"r":1.3,"a":[0,1,0],"dove":[0,24.2,0]}
+tubo.sopra |  | Tubo sano, sopra | 0.0 0.0 0.0 | {"r":1.3,"dove":[-4,72,-5]}
+tubo.tratto |  | Tratto di tubo danneggiato | -4.0 61.0 -5.0 | {"a":[0,0,1],"e":16,"r":1.3,"mano":{"p":[0,-4.5,0],"a":[0,1,0],"r":1.3,"tipo":"pugno"}}
+tubo.foro | tubo.tratto | Il foro | -3.6 63.0 -3.8 | null
+tubo_calda |  | Tubo dell'acqua calda | 0.0 0.0 0.0 | null
+tubo.isolante |  | Guaina isolante | 0.0 0.0 0.0 | null
+giunto.sotto |  | Manicotto di riparazione | -4.0 52.0 -5.0 | {"a":[0,-1,0],"e":5.700000000000003,"r":1.7,"mano":{"p":[0,0,0],"a":[0,1,0],"r":1.7,"tipo":"pinza"}}
+giunto.sotto.bu | giunto.sotto | Impronta della pressatura | -4.0 52.0 -5.0 | null
+giunto.sotto.bg | giunto.sotto | Impronta della pressatura | -4.0 52.0 -5.0 | null
+giunto.sopra |  | Manicotto di riparazione | -4.0 70.0 -5.0 | {"a":[0,1,0],"e":5.700000000000003,"r":1.7,"mano":{"p":[0,0,0],"a":[0,1,0],"r":1.7,"tipo":"pinza"}}
+giunto.sopra.bu | giunto.sopra | Impronta della pressatura | -4.0 70.0 -5.0 | null
+giunto.sopra.bg | giunto.sopra | Impronta della pressatura | -4.0 70.0 -5.0 | null
+manicotto_giu |  | Manicotto di riparazione | -4.0 46.3 -5.0 | {"a":[0,1,0],"e":12,"r":1.7,"mano":{"p":[0,0,0],"a":[0,1,0],"r":1.7,"tipo":"pinza"}}
+manicotto_giu.bu | manicotto_giu | Impronta della pressatura | -4.0 46.3 -5.0 | null
+manicotto_giu.bg | manicotto_giu | Impronta della pressatura | -4.0 46.3 -5.0 | null
+manicotto_su |  | Manicotto di riparazione | -4.0 75.7 -5.0 | {"a":[0,-1,0],"e":12,"r":1.7,"mano":{"p":[0,0,0],"a":[0,1,0],"r":1.7,"tipo":"pinza"}}
+manicotto_su.bu | manicotto_su | Impronta della pressatura | -4.0 75.7 -5.0 | null
+manicotto_su.bg | manicotto_su | Impronta della pressatura | -4.0 75.7 -5.0 | null
+segni_tubo |  | Segni di pennarello | 0.0 0.0 0.0 | null
+tratto.nuovo |  | Tratto di tubo nuovo | -4.0 61.0 -5.0 | {"a":[0,0,1],"e":14,"r":1.3,"mano":{"p":[0,0,0],"a":[0,1,0],"r":1.3,"tipo":"pugno"}}
+segni_tratto | tratto.nuovo | Segni di pennarello | -4.0 61.0 -5.0 | null
+isolante.nuovo |  | Guaina isolante nuova | 0.0 0.0 0.0 | null
+collare_ripara |  | Collare di riparazione | -4.0 63.0 -5.0 | {"a":[0,0,1],"e":11,"r":2.4,"mano":{"p":[0,-1.5,0.6],"a":[0,1,0],"r":2.06,"tipo":"pugno"}}
+collare_ripara.dietro | collare_ripara | Guscio di dietro | -6.5 63.0 -5.0 | null
+collare_ripara.v1 | collare_ripara | Vite del collare | -1.2 65.1 -4.5 | {"a":[0,0,1],"n":4,"c":0.7,"t":"cacciavite_croce","r":0.5}
+collare_ripara.v2 | collare_ripara | Vite del collare | -1.2 60.9 -4.5 | {"a":[0,0,1],"n":4,"c":0.7,"t":"cacciavite_croce","r":0.5}
+riemp.1 |  | Intonaco e malta sopra il tubo | 0.0 73.3 -5.0 | null
+riemp.2 |  | Intonaco e malta sopra il tubo | 0.0 60.0 -5.0 | null
+riemp.3 |  | Intonaco e malta sopra il tubo | 0.0 46.7 -5.0 | null
+macerie |  | Calcinacci | 0.0 0.0 0.0 | null
+piastrella.1 |  | Piastrella | -10.0 70.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+nuova.1 |  | Piastrella nuova | -10.0 70.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+piastrella.2 |  | Piastrella | 10.0 70.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+nuova.2 |  | Piastrella nuova | 10.0 70.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+piastrella.3 |  | Piastrella | -10.0 50.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+nuova.3 |  | Piastrella nuova | -10.0 50.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+piastrella.4 |  | Piastrella | 10.0 50.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+nuova.4 |  | Piastrella nuova | 10.0 50.0 -0.5 | {"a":[0,0,1],"e":10,"r":8,"mano":{"tipo":"piatta"}}
+fuga_vecchia |  | Fuga tra le piastrelle | 0.0 60.0 -0.7 | null
+fuga_nuova |  | Fughe stuccate | 0.0 60.0 -0.7 | null
+malta.riempie |  | Malta di riempimento | 0.0 60.0 -5.6 | null
+rasatura |  | Intonaco a filo | 0.0 60.0 -2.0 | null
+colla |  | Colla per piastrelle | 0.0 0.0 0.0 | null
+cartone |  | Cartone sul pavimento | 0.0 0.0 0.0 | null
+metro.foto |  | Metro appoggiato per la foto | 0.0 0.0 0.0 | null
+crocette |  | Crocette distanziatrici | 0.0 0.0 0.0 | null
+macchia |  | Macchia di umidità | 0.0 0.0 0.0 | null
+macchia.segno |  | Bordo della macchia a matita, con l'ora sul nastro di carta | 0.0 0.0 0.0 | null
+rilevatore.segni |  | Punti dove il rilevatore ha suonato | 0.0 0.0 0.0 | null
+macchia.fuori |  | Macchia di umidità | 0.0 0.0 0.0 | null
+taglio.fughe |  | Taglio lungo le fughe | 0.0 0.0 0.0 | null
+segni |  | Traccia segnata a matita | 0.0 0.0 0.0 | null
+rubinetto_m |  | Attacchi del lavello | 0.0 0.0 0.0 | null
+telo |  | Telo per i pezzi | 40.0 0.3 52.0 | null
+muro_n0 |  | Muro del pianerottolo | -90.0 130.0 -632.0 | null
+muro_n1 |  | Muro del pianerottolo | 90.0 130.0 -632.0 | null
+muro_n2 |  | Muro del pianerottolo | 0.0 36.0 -632.0 | null
+muro_n3 |  | Muro del pianerottolo | 0.0 192.0 -632.0 | null
+fondo_nicchia |  | Fondo della nicchia | 0.0 98.0 -642.5 | null
+pianerottolo |  | Pianerottolo | 0.0 -3.0 -549.0 | null
+sportello |  | Sportello della nicchia | -35.0 98.0 -619.4 | {"v":[0.14,0.34,1]}
+nm.rete |  | Tubo della rete, dentro il muro | 0.0 0.0 -620.0 | {"v":[0.14,0.34,1]}
+nm.casa |  | Tubo che va in casa, dentro il muro | 0.0 0.0 -620.0 | {"v":[0.14,0.34,1]}
+stucco_n |  | Malta intorno al tubo | 0.0 0.0 -620.0 | null
+tubo_arrivo |  | Tubo di arrivo dalla rete | -30.3 96.0 -631.0 | {"v":[0.14,0.34,1]}
+rubinetto_gestore |  | Rubinetto del gestore | -23.0 96.0 -631.0 | {"v":[0.14,0.34,1]}
+contatore |  | Contatore | -9.0 96.0 -631.0 | {"v":[0.14,0.34,1]}
+rotellina | contatore | Rotellina del contatore | -9.0 97.2 -627.2 | {"v":[0.14,0.34,1]}
+tubo_medio |  | Tubo dopo il contatore | 4.5 96.0 -631.0 | {"v":[0.14,0.34,1]}
+valvola_generale |  | Valvola generale a sfera | 14.0 96.0 -631.0 | {"a":[0,0,1],"e":14,"r":2.3,"v":[0.14,0.34,1]}
+comando_generale | valvola_generale | Leva della valvola generale | 14.0 99.9 -631.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":3,"valvola":1,"v":[0.14,0.34,1]}
+tubo_casa |  | Tubo verso l'appartamento | 26.2 96.0 -631.0 | {"v":[0.14,0.34,1]}

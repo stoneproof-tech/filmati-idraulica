@@ -1,0 +1,12 @@
+muro |  | Muro della casa | 0.0 140.0 -8.0 | null
+nm.fogna_a |  | Tubo sotto terra, dalla colonna al pozzetto | 0.0 0.0 0.0 | null
+cortile |  | Cortile | 0.0 0.0 0.0 | null
+f.colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+f.tappo_isp | f.colonna | Tappo d'ispezione | -60.0 34.0 19.0 | {"a":[0,0,1],"n":2,"c":1.6,"t":"pappagallo","r":4}
+f.pozzetto |  | Pozzetto d'ispezione | 0.0 0.0 0.0 | null
+f.fronte |  | Parete del pozzetto | 0.0 -43.0 105.0 | null
+f.liquido |  | Acqua di scarico | 0.0 -71.0 78.0 | null
+f.chiusino |  | Chiusino in ghisa | 62.0 1.0 78.0 | {"a":[0,1,0],"e":20,"r":16}
+f.tappo |  | Tappo di grasso e salviette | 0.0 -56.0 53.0 | null
+f.idro |  | Lancia dell'idropulitrice | 0.0 0.0 0.0 | null
+telo |  | Telo per i pezzi | -70.0 0.3 110.0 | null

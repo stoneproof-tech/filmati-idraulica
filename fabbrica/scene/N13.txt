@@ -1,0 +1,32 @@
+pavimento |  | Pavimento | 0.0 -3.0 150.0 | null
+muro |  | Parete del capannone | 0.0 165.0 -46.0 | null
+fascia |  | Fascia dipinta | 0.0 55.0 -39.8 | null
+p.base |  | Basamento | 0.0 0.0 0.0 | null
+p.motore |  | Motore elettrico | 0.0 0.0 0.0 | {"a":[1,0,0],"e":20,"r":12}
+p.corpo |  | Corpo della pompa | 0.0 0.0 0.0 | null
+p.tenuta |  | Tenuta meccanica | -2.0 62.0 30.0 | {"a":[1,0,0],"e":14,"r":4}
+p.giunto |  | Giunto elastico | 20.0 62.0 30.0 | {"a":[0,1,0],"e":14,"r":6}
+p.grano | p.giunto | Grano del giunto | 15.6 68.2 30.0 | {"a":[0,1,0],"n":3,"c":0.7,"t":"brugola","r":0.6,"resta":1}
+p.carter |  | Protezione del giunto | 18.0 62.0 30.0 | {"a":[0,1,0],"e":22,"r":10}
+p.girante |  | Girante | -26.0 62.0 50.0 | null
+p.fl_a1 |  | Flangia | -44.0 62.0 30.0 | null
+p.fl_a2 |  | Flangia | -46.4 62.0 30.0 | null
+p.ba_1 |  | Bullone 1 | -45.2 67.7 35.7 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+p.ba_2 |  | Bullone 2 | -45.2 56.3 35.7 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+p.ba_3 |  | Bullone 3 | -45.2 56.3 24.3 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+p.ba_4 |  | Bullone 4 | -45.2 67.7 24.3 | {"a":[1,0,0],"n":4,"c":1.6,"t":"chiave_fissa","r":1.25,"e":9,"dove":[2.85,0,0],"man":[0,-0.55,0.85],"v":[0.72,0.34,0.86]}
+p.valv_a |  | Valvola in aspirazione | -70.0 62.0 30.0 | null
+p.valv_a.leva | p.valv_a | Leva della valvola | -70.0 73.2 30.0 | {"a":[0,1,0],"n":0.25,"t":"mano","r":8.4,"valvola":1}
+p.man_a |  | Manometro in aspirazione | -52.6 67.8 30.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+p.man_a.lancetta | p.man_a | Lancetta | -52.6 73.7 30.7 | null
+p.fl_m |  | Flange di mandata | -26.0 89.0 38.0 | null
+p.ritegno |  | Valvola di ritegno | 0.0 0.0 0.0 | null
+p.valv_m |  | Valvola in mandata | -26.0 140.0 38.0 | null
+p.valv_m.leva | p.valv_m | Leva della valvola | -26.0 140.0 49.2 | {"a":[0,1,0],"n":0.25,"t":"mano","r":8.4,"valvola":1}
+p.man_m |  | Manometro in mandata | -20.1 104.0 38.0 | {"a":[0,1,0],"n":4,"c":1.2,"t":"chiave_fissa","r":0.8}
+p.man_m.lancetta | p.man_m | Lancetta | -14.3 104.0 38.7 | null
+p.sfiato |  | Vite di sfiato della pompa | -26.0 79.6 28.0 | {"a":[0,1,0],"n":2,"c":0.8,"t":"chiave_fissa","r":0.9,"resta":1}
+p.quadro |  | Quadro elettrico con sezionatore | 120.0 120.0 -36.0 | null
+p.sezionatore | p.quadro | Manopola del sezionatore | 120.0 130.0 -26.6 | {"a":[0,0,1],"n":0.25,"t":"mano","r":2.6,"valvola":1}
+p.lucchetto | p.quadro | Lucchetto di blocco | 123.6 125.0 -25.4 | {"a":[0,-1,0.5],"e":9,"r":1.6,"t":"mano"}
+telo |  | Telo per i pezzi | 20.0 0.3 104.0 | null

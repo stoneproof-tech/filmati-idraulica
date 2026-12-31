@@ -1,0 +1,27 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -158.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+finestra |  | Finestra | 0.0 0.0 0.0 | null
+rad |  | Radiatore in alluminio | 0.0 0.0 0.0 | {"a":[0,0.3,1],"e":24,"r":14}
+rad.fango |  | Fanghi sul fondo | 0.0 20.0 9.6 | null
+rad.aria |  | Aria intrappolata | 0.0 61.0 12.0 | null
+valv |  | Valvola termostatica | 32.0 67.0 9.0 | null
+valv.bocch | valv | Bocchettone della valvola | 35.4 67.0 9.0 | {"a":[1,0,0],"n":3,"c":1.4,"t":"chiave_rullino","r":1.65,"resta":1}
+valv.dado_tubo | valv | Dado del tubo | 38.0 62.4 9.0 | {"a":[0,-1,0],"n":3,"c":1.2,"t":"chiave_rullino","r":1.4,"resta":1}
+valv.spillo | valv | Spillo della valvola | 41.0 67.0 9.0 | {"a":[1,0,0],"e":2,"r":0.3,"t":"mano","mano":{"tipo":"pinza"}}
+valv.testa | valv | Testa termostatica | 41.2 67.0 9.0 | {"a":[1,0,0],"e":9,"r":2.6}
+valv.ghiera | valv.testa | Ghiera della testa | 42.0 67.0 9.0 | {"a":[1,0,0],"n":2.5,"c":1,"t":"mano","r":1.9,"resta":1}
+tubo_mandata |  | Tubo di mandata | 0.0 0.0 0.0 | null
+nm.c0 |  | Tubo di mandata sotto traccia | 0.0 0.0 0.0 | null
+det |  | Detentore | 32.0 17.0 9.0 | null
+det.bocch | det | Bocchettone del detentore | 35.4 17.0 9.0 | {"a":[1,0,0],"n":3,"c":1.4,"t":"chiave_rullino","r":1.65,"resta":1}
+det.vite | det | Vite di regolazione del detentore | 40.4 17.0 9.0 | {"a":[1,0,0],"n":2,"c":0.4,"t":"brugola","r":0.6,"resta":1}
+det.cappuccio | det | Cappuccio del detentore | 40.8 17.0 9.0 | {"a":[1,0,0],"n":3,"c":1.4,"t":"mano","r":1.5}
+sfiato |  | Valvolina di sfiato | -32.0 67.0 9.0 | null
+sfiato.vite | sfiato | Vite quadra dello sfiato | -34.4 67.0 9.0 | {"a":[-1,0,0],"n":0.5,"t":"chiave_sfiato","r":0.5,"resta":1}
+tappo_rad |  | Tappo cieco | -32.0 17.0 9.0 | {"a":[-1,0,0],"n":4,"c":1.4,"t":"chiave_rullino","r":1.9}
+mensola_r0 |  | Mensola del radiatore | 0.0 0.0 0.0 | null
+mensola_r1 |  | Mensola del radiatore | 0.0 0.0 0.0 | null
+bacinella |  | Bacinella | -38.0 0.0 13.0 | null
+bacinella.acqua | bacinella | Acqua nella bacinella | -38.0 0.0 13.0 | null
+telo |  | Telo per i pezzi | 0.0 0.3 62.0 | null

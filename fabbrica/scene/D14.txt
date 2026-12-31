@@ -1,0 +1,40 @@
+muro |  | Parete | 0.0 135.0 -8.0 | null
+muro_lato |  | Parete | -158.0 135.0 89.0 | null
+pavimento |  | Pavimento | 0.0 -3.0 89.0 | null
+lavatrice |  | Lavatrice | -34.0 0.0 62.0 | null
+lav.sportello | lavatrice | Sportellino del filtro di scarico | -63.2 7.0 43.2 | {"a":[0,0,1],"e":6,"r":5}
+lav.filtro | lavatrice | Filtro della pompa di scarico | -62.7 7.4 44.5 | {"a":[0,0,1],"n":2,"c":1.6,"t":"mano","r":3.4}
+lav.sporco | lav.filtro |  | -62.7 7.4 44.5 | null
+lav.valvola | lavatrice | Elettrovalvola di carico | -39.8 78.0 95.6 | null
+lav.filtrino | lav.valvola | Filtrino dell'elettrovalvola | -39.2 78.0 97.2 | {"a":[0,0,-1],"e":5,"r":1,"t":"pappagallo","mano":{"tipo":"pinza"}}
+lav.dado | lavatrice | Dado del tubo di carico da 3/4" | -38.9 78.0 97.9 | {"a":[0,0,-1],"n":3,"c":1.6,"t":"mano","r":1.9,"resta":1}
+lav.scarico | lavatrice | Attacco dello scarico | -4.6 70.0 81.4 | null
+nm.f0 |  | Acqua fredda sotto traccia | 0.0 0.0 0.0 | null
+nm.s0 |  | Scarico sotto traccia | 0.0 0.0 0.0 | null
+nm.colonna |  | Colonna di scarico | 0.0 0.0 0.0 | null
+rub_lav |  | Rubinetto della lavatrice | 58.0 78.0 0.0 | {"a":[0,0,1],"n":4,"c":1.5,"t":"chiave_rullino","r":1.4,"e":8}
+rub_lav.comando | rub_lav | Manopola del rubinetto | 58.0 78.0 7.0 | {"a":[0,0,1],"n":1.5,"t":"mano","r":2,"valvola":1}
+rub_lav.ariete |  | Ammortizzatore di colpo d'ariete | 58.0 72.2 4.4 | {"a":[0,-1,0],"n":3,"c":1.4,"t":"mano","r":1.6}
+tubo_carico |  | Tubo di carico | 0.0 0.0 0.0 | null
+tubo_carico.dado | tubo_carico | Dado del tubo sul rubinetto | 58.0 73.2 4.4 | {"a":[0,-1,0],"n":3,"c":1.5,"t":"mano","r":1.9,"resta":1}
+tubo_carico_libero |  | Tubo di carico staccato dalla macchina | 0.0 0.0 0.0 | null
+secchio |  | Secchio | 6.4 0.0 104.0 | null
+scarico_lav |  | Scarico a muro con sifone | 80.0 0.0 0.0 | null
+tubo_scarico_lav |  | Tubo di scarico della lavatrice | 0.0 0.0 0.0 | {"a":[0,1,0],"e":14,"r":1.4}
+archetto | tubo_scarico_lav | Archetto di sostegno | 0.0 0.0 0.0 | null
+presa |  | Presa di corrente | 28.0 110.0 0.0 | null
+lav.spina | presa | Spina della lavatrice | 25.9 110.0 1.5 | {"a":[0,0,1],"e":9,"r":2,"t":"mano","mano":{"tipo":"cerchio","p":[0,0,1.7],"a":[0,0,1],"r":1.9},"m":[0,0,0,40]}
+lav.cavo |  | Cavo della lavatrice | 0.0 0.0 0.0 | null
+telo |  | Telo per i pezzi | 50.0 0.3 78.0 | null
+bacinella |  | Bacinella | 58.0 0.0 18.0 | null
+bacinella.acqua | bacinella | Acqua nella bacinella | 58.0 0.0 18.0 | null
+cas.muffa |  | Muffa | 54.0 34.0 0.1 | null
+cas.pozza |  | Acqua ferma | 44.0 0.1 30.0 | null
+cas.calzino |  | Calzino sparito nel 2019 | 40.0 0.2 14.0 | {"a":[0,1,0.5],"e":16,"r":2.4}
+cas.straccio |  | Stracci fradici | 66.0 0.2 24.0 | {"a":[0,1,0.5],"e":16,"r":2.4}
+cas.lanugine |  | Melma | 24.0 0.1 20.0 | {"a":[0,1,0.4],"e":8,"r":2}
+cas.detersivo |  | Detersivo | 88.0 0.2 26.0 | {"a":[0,0.45,1],"e":16,"r":5.6000000000000005}
+cas.scatola |  | Scatola del detersivo | 82.0 0.2 48.0 | {"a":[0,0.4,1],"e":20,"r":4}
+cas.blatta |  | Scarafaggio | 52.0 0.2 46.0 | {"a":[0,1,0.4],"e":10,"r":0.8}
+cas.polvere |  | Capelli | 30.0 0.3 9.0 | {"a":[0,1,0.3],"e":12,"r":1.4,"mano":{"tipo":"pinza"}}
+cas.corrente |  | Multipresa accesa sul bagnato | 12.0 0.2 34.0 | {"a":[0,1,0.4],"e":14,"r":2.4,"mano":{"tipo":"cerchio","p":[0,1.6,9.5],"r":2.7}}
