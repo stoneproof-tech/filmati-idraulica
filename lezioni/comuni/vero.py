@@ -57,6 +57,7 @@ def _vtipo(m,nomi):
     if ti in ('plastica','no') and any(q.startswith(('muro','parete','soffitto')) for q in nomi) and ti!='no': ti='muro'
     return ti,b
 _VCAL=(.80,.79,.745); _VPOL=(.42,.39,.33); _VNERO=(.045,.040,.034)
+_FLISC=[1.]
 _FMURO=[1.]
 def _vveste(m,ti,b,f,grande,nuovo):
     if m.get('vero'): return
@@ -70,7 +71,7 @@ def _vveste(m,ti,b,f,grande,nuovo):
     else:
         co=_vcoord(n,40. if grande else 26.,grande and ti!='cromo',f,sp); g,h,z=_vtex(n,'usura',co,not grande or ti=='cromo'); a=_vr(n,g,.45,.88); R=lambda *P: n.su('Roughness',_vm(n,'MINIMUM',(lambda x: [x:=_vm(n,'ADD',x,_vm(n,'MULTIPLY',v,k*s)) for v,k in P][-1])(r),1.))
         if ti=='cromo': n.su('Base Color',_vmix(n,_vm(n,'MULTIPLY',z,.34*s),_vmix(n,_vm(n,'MULTIPLY',a,.16*s),c,(.60,.60,.58)),(.74,.73,.69))); R((a,.09),(z,.45),(h,.16)); _vbump(n,h,.0015,.5*s)
-        elif ti=='acciaio': K=_vmix(n,_vm(n,'MULTIPLY',a,.26*s),c,_vmix(n,1.,c,(.52,.50,.46),'MULTIPLY')); e=None if grande else _vbordo(n,f,h); n.su('Base Color',K if e is None else _vmix(n,_vm(n,'MULTIPLY',e,.62*s),K,(.62,.61,.59))); R((a,.17),(h,.12),(z,.18)); _vbump(n,h,.0011,.5*s)
+        elif ti=='acciaio': K=_vmix(n,_vm(n,'MULTIPLY',a,.26*s),c,_vmix(n,1.,c,(.52,.50,.46),'MULTIPLY')); e=None if grande else _vbordo(n,f,h); n.su('Base Color',K if e is None else _vmix(n,_vm(n,'MULTIPLY',e,.62*s),K,(.62,.61,.59))); R((a,.17),(h,.12),(z,.18)); _vbump(n,h,.0011*_FLISC[0],.5*s)
         elif ti=='ottone': K=_vmix(n,_vm(n,'MULTIPLY',_vr(n,g,.36,.80),.62*s),c,_vmix(n,1.,c,(.40,.36,.30),'MULTIPLY')); e=None if grande else _vbordo(n,f,h); n.su('Base Color',K if e is None else _vmix(n,_vm(n,'MULTIPLY',e,.55*s),K,(.80,.62,.34))); R((a,.22),(h,.07),(z,.20)); _vbump(n,h,.0011,.5*s)
         elif ti=='rame': n.su('Base Color',_vmix(n,_vm(n,'MULTIPLY',_vr(n,g,.34,.78),.66*s),c,_vmix(n,1.,c,(.38,.30,.26),'MULTIPLY'))); R((a,.24),(h,.12),(z,.20)); _vbump(n,h,.002,.5*s)
         elif ti=='ceramica': n.su('Base Color',_vmix(n,_vm(n,'MULTIPLY',z,.10*s),_vmix(n,_vm(n,'MULTIPLY',a,.16*s),c,(.62,.58,.48)),_VCAL)); R((a,.07),(z,.22),(h,.10))
@@ -95,7 +96,7 @@ def superfici_vere(d,parla=False):
             ti,b=_vtipo(m,nomi)
             if ti=='no': TI.setdefault('no',[]).append(k); continue
             D_=[(max(o.dimensions),sorted(o.dimensions)[1],sum(abs(x) for x in o.matrix_world.to_scale())/3) for o in O if len(o.data.vertices)]; f=float(np.median([q[2] for q in D_]))*10. if D_ else 10.; grande=bool(D_) and max(q[1] for q in D_)>6.
-            nuovo=1. if 'nuov' in k.lower() or all('nuov' in x for x in nomi) else 0.; _FMURO[0]=.10 if any('soffitt' in x for x in nomi) else 1.; _vveste(m,ti,b,f,grande,nuovo); TI.setdefault(ti,[]).append(k)
+            nuovo=1. if 'nuov' in k.lower() or all('nuov' in x for x in nomi) else 0.; _FMURO[0]=.10 if any('soffitt' in x for x in nomi) else 1.; _FLISC[0]=.12 if any('calib' in x for x in nomi) else 1.; _vveste(m,ti,b,f,grande,nuovo); TI.setdefault(ti,[]).append(k)
         except Exception as e: print('vero, materiale',k,repr(e)[:160],flush=True)
     for o in bpy.context.scene.objects:
         try:
