@@ -4,7 +4,7 @@
 
 
 import builtins as _bi, hashlib as _ha, fcntl as _fc
-VECCHIE={'M06'}
+VECCHIE=set()
 VERO_NO={'d12_allenta','d12_svita','d12_nuovo','d12_stringe'}
 FOGLI=('ic_','ch_','tav_','o02_','o03_'); FOGLI_SI={'o02_muro'}
 FOGLI_NOMI={'a02_112','a02_dico','e10_vicino','n14_registro','n16_curva','n16_euro','n16_piano','n16_scorta','o01_giro','o01_porta','o01_telefono','o04_danno','o04_fine','o04_messaggio','o04_parla','o04_spiega','o06_elenco','o06_ordine','o06_via'}
