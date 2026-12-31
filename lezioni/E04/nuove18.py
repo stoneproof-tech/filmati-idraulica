@@ -84,7 +84,9 @@ class Mano4(Mano):
         b=lambda a,w: np.exp(-((((np.degrees(s.fi4)-a+180)%360)-180)/w)**2); e=lambda c,w: math.exp(-((q-c)/w)**2); u=lambda a,l: (lambda x: x*x*(3-2*x))(min(1.,max(0.,(q-a)/l))); return 1+.105*e(7.4,1.5)*b(128,30)+.040*e(6.4,2.4)*(b(-12,13)+.7*b(16,12))-.030*e(6.6,2.)*b(-60,22)+.115*u(9,9)*b(-78,44)+.080*u(10,9)*b(38,42)+.050*u(11,9)*b(165,42)-.045*u(9,9)*b(118,26)+.006*np.sin(5*s.fi4+q)
     def _giri4(s,c,d,q_):
         cu=s.cuff; gr=min(1.,max(0.,(13.6-cu)/9.)); ax=np.array([0,1.,0]); th=np.linspace(0,2*math.pi,len(d),endpoint=False); pel=lambda q: float(np.interp(q,(0,3,6,8,10,12.6,16.4,21.,27.),(.90,.88,.88,.905,.955,1.03,1.12,1.21,1.27)))
-        lung=list(s.ANE) if gr<=0 else [.5+(cu-.5)*k/8 for k in range(9)]; gon=list(s.ANR) if gr<=0 else [float(np.interp(q,s.ANE,s.ANR))*(1+gr*(.10*(k%2)+.05*(k>5))) for k,q in enumerate(lung)]; me=max(17.,(cu+22.5)/2) if gr<=0 else (cu+22.5)/2; lung+=[cu+(.1 if gr<=0 else .05),me,22.5,22.6,24.4,27.,80.]; gon+=[pel(lung[9]),pel(me),pel(22.5),1.37,1.47,1.41,1.75]; p_=c.copy(); u0=0.; C,D_,L=[],[],[]
+        lung=list(s.ANE) if gr<=0 else [.5+(cu-.5)*k/8 for k in range(9)]; gon=list(s.ANR) if gr<=0 else [float(np.interp(q,s.ANE,s.ANR))*(1+gr*(.10*(k%2)+.05*(k>5))) for k,q in enumerate(lung)]; me=max(17.,(cu+22.5)/2) if gr<=0 else (cu+22.5)/2; lung+=[cu+(.1 if gr<=0 else .05),me,22.5,22.6,24.4,27.,80.]; gon+=[pel(lung[9]),pel(me),pel(22.5),1.37,1.47,1.41,1.75]; 
+        if getattr(s,'corto',False): lung[-4:]=[22.6,22.8,23.,23.2]; gon[-4:]=[pel(22.6),1.15,.8,.25]
+        p_=c.copy(); u0=0.; C,D_,L=[],[],[]
         for k,(q,g) in enumerate(zip(lung,gon)):
             h=0. if q_ is None else min(1.,max(0.,(q-1.)/s.lb)); v_=ax*(1-h)+(q_*h if q_ is not None else 0); v_=v_/np.linalg.norm(v_); p_=p_+v_*(q-u0); u0=q
             if k<9: w=.012+.030*gr; on=1+w*np.sin(3*th+q*1.9)+.6*w*np.sin(5*th-q*2.7+1.)

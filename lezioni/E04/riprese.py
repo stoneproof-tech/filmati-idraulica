@@ -86,3 +86,5 @@ for _n in ('n_svita','n_avvita'): con_mano(_n)
 exec(compile(open('/home/claude/corso/lezioni/E04/nuove18.py').read(),'nuove18.py','exec'),globals())
 
 exec(compile(open('/home/claude/corso/lezioni/E04/nuove27.py').read(),'nuove27.py','exec'),globals())
+
+_U4=dict(globals()); exec(compile(open('/home/claude/corso/lezioni/E04/unico.py').read(),'unico.py','exec'),_U4)
