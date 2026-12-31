@@ -4534,26 +4534,15 @@
 ],
 "058": [
 {
-"nome": "e10_nuova",
-"lez": "E10",
-"comando": "NMAX=110 VERO=1 python3 giri.py E10 gira e10_nuova",
+"nome": "e04_versa",
+"lez": "E08",
+"comando": "NMAX=62 VERO=1 python3 giri.py E08 gira e04_versa",
 "cartelle": [
-"e10_nuova"
+"e04_versa"
 ],
-"n": 110,
-"v": "2",
-"peso": 2240
-},
-{
-"nome": "e10_pellicola",
-"lez": "E10",
-"comando": "NMAX=47 VERO=1 python3 giri.py E10 gira e10_pellicola",
-"cartelle": [
-"e10_pellicola"
-],
-"n": 47,
-"v": "2",
-"peso": 1043
+"n": 62,
+"v": "1",
+"peso": 1328
 }
 ],
 "059": [
@@ -7630,37 +7619,15 @@
 ],
 "130": [
 {
-"nome": "e10_apri",
-"lez": "E10",
-"comando": "NMAX=72 VERO=1 python3 giri.py E10 gira e10_apri",
+"nome": "e08_versa",
+"lez": "E08",
+"comando": "NMAX=62 VERO=1 python3 giri.py E08 gira e08_versa",
 "cartelle": [
-"e10_apri"
+"e08_versa"
 ],
-"n": 72,
-"v": "2",
-"peso": 1518
-},
-{
-"nome": "e11_fuga",
-"lez": "A02",
-"comando": "NMAX=71 VERO=1 python3 giri.py E11 gira e11_fuga",
-"cartelle": [
-"e11_fuga"
-],
-"n": 71,
-"v": "2",
-"peso": 1499
-},
-{
-"nome": "e10_supera",
-"lez": "E10",
-"comando": "NMAX=41 VERO=1 python3 giri.py E10 gira e10_supera",
-"cartelle": [
-"e10_supera"
-],
-"n": 41,
+"n": 62,
 "v": "3",
-"peso": 929
+"peso": 1328
 }
 ],
 "131": [
@@ -9869,6 +9836,65 @@
 "v": "2",
 "peso": 853
 }
+],
+"1093": [
+{
+"nome": "e10_nuova",
+"lez": "E10",
+"comando": "NMAX=110 VERO=1 python3 giri.py E10 gira e10_nuova",
+"cartelle": [
+"e10_nuova"
+],
+"n": 110,
+"v": "2",
+"peso": 2240
+},
+{
+"nome": "e10_pellicola",
+"lez": "E10",
+"comando": "NMAX=47 VERO=1 python3 giri.py E10 gira e10_pellicola",
+"cartelle": [
+"e10_pellicola"
+],
+"n": 47,
+"v": "2",
+"peso": 1043
+}
+],
+"1094": [
+{
+"nome": "e10_apri",
+"lez": "E10",
+"comando": "NMAX=72 VERO=1 python3 giri.py E10 gira e10_apri",
+"cartelle": [
+"e10_apri"
+],
+"n": 72,
+"v": "2",
+"peso": 1518
+},
+{
+"nome": "e11_fuga",
+"lez": "A02",
+"comando": "NMAX=71 VERO=1 python3 giri.py E11 gira e11_fuga",
+"cartelle": [
+"e11_fuga"
+],
+"n": 71,
+"v": "2",
+"peso": 1499
+},
+{
+"nome": "e10_supera",
+"lez": "E10",
+"comando": "NMAX=41 VERO=1 python3 giri.py E10 gira e10_supera",
+"cartelle": [
+"e10_supera"
+],
+"n": 41,
+"v": "3",
+"peso": 929
+}
 ]
 },
 "avvia": [
@@ -9893,6 +9919,8 @@
 "1089",
 "1090",
 "1091",
-"1092"
+"1092",
+"1093",
+"1094"
 ]
 }

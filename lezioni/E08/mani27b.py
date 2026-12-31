@@ -110,11 +110,24 @@ def mani_versa27(R,L,M,a):
     for m,q in ((R,Q),(L,specchio27(Q))):
         q=va_con27(q,X); h=q[1][:3,3]; e=(np.array(M)[:3,:3]@np.array([.12*(1 if m is R else -1),.30,.95]))*30.; e2=np.array([20.,-3.,22.]); d=e*(1-.5*k)+e2*(.5*k); mano27(m,(q[0],q[1],h+d,q[3],q[4]))
 # <<< VERSA
+def gialli27(*MA):
+    for m in MA:
+        H=m.H; H.gialla=True; n,r=len(H.S.V),len(H.orlo); a=H.mo.data.attributes
+        for nm,v in (('manica',.2),('manica_v',1.)):
+            if nm in a: A=np.empty(len(a[nm].data),np.float32); a[nm].data.foreach_get('value',A); A[n:n+10*r]=v; a[nm].data.foreach_set('value',A)
+        if getattr(H,'ph',None): H.ph['q']=12.2+(H.ph['q']-5.05)*.58
+AZZ27=(.0423,.3663,.4621)
 @ripresa
-def e08_versa():
+def e04_versa(): return e08_versa.__wrapped__(True) if hasattr(e08_versa,'__wrapped__') else e08_versa(True)
+@ripresa
+def e08_versa(lavello=False):
     D=_lez27('F04'); Z,S=D['bagno_f04']('intero',_cv27('CAM27V',repr(D['CSE9']))); w=FX.AcquaF('f04_sec',D['acqua'](sporca=.34,nome='acqua_v',tinta=(.50,.47,.35))); prima=set(bpy.data.objects); bacinella18(); bpy.context.view_layer.update(); BO=[o for o in bpy.data.objects if o not in prima and o.type=='MESH' and not o.hide_render]; C=np.concatenate([np.array([tuple(o.matrix_world@Vector(c)) for c in o.bound_box]) for o in BO]); lo,hi=C.min(0),C.max(0); T0=Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2]))
     for o in BO: o['nome']='bacinella'; o['m27']=[float(v) for r in (T0@o.matrix_world) for v in r]; o.parent=None
     IN=AcquaBac27(D['grigia']('acqua_in27',.45)); R,L=Mano27('right'),Mano27('left'); SEC,PASSO=D['SEC'],D['PASSO']; n=math.ceil(SEC/PASSO)
+    if lavello:
+        gialli27(R,L); az=mat('bac_azz27',c=AZZ27,r=.33,coat=.3)[0]
+        for o in BO:
+            for k in o.material_slots: k.link='OBJECT'; k.material=az
     def anim(f):
         i=f/1.25; w.posa(min(round(f/PASSO),n-1)); M,a=versa_dove27(i,SEC); X=Matrix(np.array(W0)@M@np.linalg.inv(np.array(W0)))
         for o in BO: v=o['m27']; o.matrix_world=X@Matrix([list(v[4*j:4*j+4]) for j in range(4)])
@@ -181,7 +194,7 @@ def e08_riapri_c(): return riapri27('c')
 def e08_riapri_f(): return riapri27('f')
 # ---------- 11. IL TUBO VECCHIO SI SPOGLIA: la sinistra lo tiene, la destra sfila la ghiera (con la gomma a cono) e poi il rosone. Dietro, il buco nel muro; i rubinetti sono chiusi
 # ---- il tubo vecchio in mano: la sinistra lo tiene, la destra sfila la ghiera con la sua gomma, poi il rosone. Il posto del tubo: x lungo il tubo (zero = metà; a sinistra il capo del muro, a destra quello del sifone)
-MS27=np.array(tra(2.5,54.,52.)@rot((0,1,0),-9)@rot((0,0,1),4))
+MSPO27=np.array(tra(2.5,54.,52.)@rot((0,1,0),-9)@rot((0,0,1),4))
 def cil27(x0,x1,r): return lambda P: (lambda u,v: np.hypot(np.maximum(u,0),np.maximum(v,0))+np.minimum(np.maximum(u,v),0))(np.hypot(P[:,1],P[:,2])-r,np.abs(P[:,0]-(x0+x1)/2)-(x1-x0)/2)
 def spoglia_dove27(i):
     g=9.6+7.2*va27(i,8.2,13.4); r=-2.2+19.*va27(i,24.4,32.6); return g,r,a27(17,-17,14)*va27(i,13.,18.2)**1.1,a27(17,-17,14)*va27(i,32.2,37.6)**1.1
@@ -191,7 +204,7 @@ def mani_spoglia27(L,R,i):
     st=lambda *f: (lambda P: np.min([h(P) for h in f],0)); tu=cil27(-30,3.9,1.6)
     Q1=presa27(R,'spoglia_gh',dict(t=q(.2,322,2.63),i=q(-.35,112,2.63),m=q(1.0,120,2.63)),w((-.38,.42,-.82)),w((-.10,-.85,-.52)),a27(2.0,1.2,5.2),st(cil27(-.95,.95,2.63),tu),W((26,36,82)),storta=.35)
     Q2=presa27(R,'spoglia_ro',dict(t=q(.05,322,3.95),i=q(.0,128,3.95),m=q(.1,100,3.95)),w((-.38,.42,-.82)),w((-.10,-.85,-.52)),a27(2.4,2.0,6.0),st(cil27(-.05,.30,3.95),cil27(.2,1.,2.6),tu),W((26,36,82)),storta=.35)
-    g,r,v1,v2=spoglia_dove27(i); mano27(L,vivo27(va_con27(QL,MS27,V(QL)),i,1.,.7)); A=i<18.6; Q,x,v=(Q1,g,v1) if A else (Q2,r,v2); d=MS27[:3,:3]@a27(x,0,0); q_=va_con27(Q,tra(*(d+v))@MS27,V(Q)+d*.6+v)
+    g,r,v1,v2=spoglia_dove27(i); mano27(L,vivo27(va_con27(QL,MSPO27,V(QL)),i,1.,.7)); A=i<18.6; Q,x,v=(Q1,g,v1) if A else (Q2,r,v2); d=MS27[:3,:3]@a27(x,0,0); q_=va_con27(Q,tra(*(d+v))@MS27,V(Q)+d*.6+v)
     if A and i<8.2: q_=entra27(R,q_,i,.9,8.,(17,-16,18),L=(.45,-.05,.89),R=5.)
     if not A and i<24.4: q_=entra27(R,q_,i,18.7,24.2,(17,-16,18),L=(.45,-.05,.89),R=5.)
     mano27(R,q_,(1.<i<18.1) or (18.8<i<37.5)); return g,r,v1,v2

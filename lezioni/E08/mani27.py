@@ -96,5 +96,5 @@ def bacinella27(R,L):
 @ripresa
 def e08_bacinella():
     Z=bagno_e01(_cv27('CAM27S','((12,65,114),(1.5,25.5,24),38,11,(0,20,24))')); [Z.mostra(k,False) for k in ('sifone.acqua',)]; R_,L_=Man10('right'),Man10('left'); posa=bacinella27(R_,L_); O=[o for o in Z.oggetti('bacinella') if not o.hide_render]
-    def anim(f): d=posa(f/1.25); Z.metti('bacinella',Matrix.Translation(tuple(d))@Z.MW['bacinella'])
+    def anim(f): d=posa(f/1.25); Z.metti('bacinella',posa_cm(.30+d[0],d[1],24.+d[2]))
     return dict(n=38,anim=anim,camp=10,lastra=44,mobili=Z.oggetti('bacinella')[:1]+O+R_.O+L_.O,mar=.03,fuori_no=('mano','bacinella'))
