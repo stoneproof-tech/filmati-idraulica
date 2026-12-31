@@ -88,3 +88,4 @@ exec(compile(open('/home/claude/corso/lezioni/E04/nuove18.py').read(),'nuove18.p
 exec(compile(open('/home/claude/corso/lezioni/E04/nuove27.py').read(),'nuove27.py','exec'),globals())
 
 _U4=dict(globals()); exec(compile(open('/home/claude/corso/lezioni/E04/unico.py').read(),'unico.py','exec'),_U4)
+exec(compile(open('/home/claude/corso/lezioni/E04/unico_sopra.py').read(),'unico_sopra.py','exec'),_U4)

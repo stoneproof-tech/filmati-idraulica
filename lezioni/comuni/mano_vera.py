@@ -78,7 +78,9 @@ def gomiti(m,g,T,S,fuori,n=72,piega=(-12.,42.),lato=(7.,21.),peso=.35,prima=None
     return best
 class Manica:
     def __init__(s,m,mat_):
-        s.m=m; m.H.corto=True; s.n=28; s.k=40; V=[(0,0,0)]*(s.n*s.k); F=[(i*s.k+j,i*s.k+(j+1)%s.k,(i+1)*s.k+(j+1)%s.k,(i+1)*s.k+j) for i in range(s.n-1) for j in range(s.k)]; import bpy as _b
+        s.m=m; m.H.corto=True; pe=getattr(m.H,'pe4',None)
+        if pe is not None: pe.visible_glossy=False; pe.visible_shadow=False; pe.visible_diffuse=False
+        s.n=28; s.k=40; V=[(0,0,0)]*(s.n*s.k); F=[(i*s.k+j,i*s.k+(j+1)%s.k,(i+1)*s.k+(j+1)%s.k,(i+1)*s.k+j) for i in range(s.n-1) for j in range(s.k)]; import bpy as _b
         me=_b.data.meshes.new('manica_v'); me.from_pydata(V,[],F); me.polygons.foreach_set('use_smooth',np.ones(len(F),bool)); me.materials.append(mat_); a=me.attributes.new('riposo4','FLOAT_VECTOR','POINT'); th=np.linspace(0,2*math.pi,s.k,endpoint=False); s.q=np.r_[20.6,20.5,20.55,20.9,21.3,21.7,21.75,22.0,np.linspace(22.8,76,s.n-10),76.6,76.8]; a.data.foreach_set('vector',np.array([(5.*math.cos(t),q,5.*math.sin(t)) for q in s.q for t in th],np.float32).ravel()*.1); s.o=_b.data.objects.new('manica_v',me); s.o['nome']='mano'; _b.context.scene.collection.objects.link(s.o); m.O.append(s.o)
     def posa(s,E,W,S):
         E,W,S=[np.array(v,float) for v in (E,W,S)]; f=(E-W)/np.linalg.norm(E-W); u=(S-E)/np.linalg.norm(S-E); a=math.acos(float(np.clip(f@u,-1,1))); la=u-f*(u@f); la=la/(np.linalg.norm(la)+1e-9) if np.linalg.norm(la)>1e-4 else np.array([0,1.,0]); k=np.cross(f,la); th=np.linspace(0,2*math.pi,s.k,endpoint=False); P=[]; p=W+f*s.q[0]; q0=s.q[0]; L0=np.linalg.norm(E-W); e=lambda x: (lambda y: y*y*(3-2*y))(min(1.,max(0.,x)))

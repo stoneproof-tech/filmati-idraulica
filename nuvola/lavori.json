@@ -10256,26 +10256,15 @@
 ],
 "1108": [
 {
-"nome": "e04_u03",
+"nome": "e04_k1",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u03 && VERO=1 python3 giri.py E04 controprova e04_u03",
+"comando": "NMAX=51 VERO=1 python3 giri.py E04 gira e04_k1 && VERO=1 python3 giri.py E04 controprova e04_k1",
 "cartelle": [
-"e04_u03"
+"e04_k1"
 ],
-"n": 37,
+"n": 51,
 "v": "1",
-"peso": 853
-},
-{
-"nome": "e04_u21",
-"lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u21 && VERO=1 python3 giri.py E04 controprova e04_u21",
-"cartelle": [
-"e04_u21"
-],
-"n": 37,
-"v": "1",
-"peso": 853
+"peso": 1119
 }
 ],
 "1109": [
@@ -10304,98 +10293,87 @@
 ],
 "1110": [
 {
-"nome": "e04_u05",
+"nome": "e04_k2a",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u05 && VERO=1 python3 giri.py E04 controprova e04_u05",
+"comando": "NMAX=49 VERO=1 python3 giri.py E04 gira e04_k2a && VERO=1 python3 giri.py E04 controprova e04_k2a",
 "cartelle": [
-"e04_u05"
+"e04_k2a"
 ],
-"n": 37,
+"n": 49,
 "v": "1",
-"peso": 853
-},
-{
-"nome": "e04_u23",
-"lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u23 && VERO=1 python3 giri.py E04 controprova e04_u23",
-"cartelle": [
-"e04_u23"
-],
-"n": 37,
-"v": "1",
-"peso": 853
+"peso": 1081
 }
 ],
 "1111": [
 {
-"nome": "e04_u06",
+"nome": "e04_k2b",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u06 && VERO=1 python3 giri.py E04 controprova e04_u06",
+"comando": "NMAX=49 VERO=1 python3 giri.py E04 gira e04_k2b && VERO=1 python3 giri.py E04 controprova e04_k2b",
 "cartelle": [
-"e04_u06"
+"e04_k2b"
 ],
-"n": 37,
+"n": 49,
 "v": "1",
-"peso": 853
-},
-{
-"nome": "e04_u24",
-"lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u24 && VERO=1 python3 giri.py E04 controprova e04_u24",
-"cartelle": [
-"e04_u24"
-],
-"n": 37,
-"v": "1",
-"peso": 853
+"peso": 1081
 }
 ],
 "1112": [
 {
-"nome": "e04_u07",
+"nome": "e04_g1a",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u07 && VERO=1 python3 giri.py E04 controprova e04_u07",
+"comando": "NOME=e04_g1a QUALE=giu1 DA=0 A=5 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u07"
+"e04_g1a"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u25",
+"nome": "e04_g2e",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u25 && VERO=1 python3 giri.py E04 controprova e04_u25",
+"comando": "NOME=e04_g2e QUALE=su DA=20 A=25 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u25"
+"e04_g2e"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
+},
+{
+"nome": "e04_g3h",
+"lez": "E04",
+"comando": "NOME=e04_g3h QUALE=giu2 DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"cartelle": [
+"e04_g3h"
+],
+"n": 5,
+"v": "1",
+"peso": 245
 }
 ],
 "1113": [
 {
-"nome": "e04_u08",
+"nome": "e04_g1b",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u08 && VERO=1 python3 giri.py E04 controprova e04_u08",
+"comando": "NOME=e04_g1b QUALE=giu1 DA=5 A=10 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u08"
+"e04_g1b"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u26",
+"nome": "e04_g2f",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u26 && VERO=1 python3 giri.py E04 controprova e04_u26",
+"comando": "NOME=e04_g2f QUALE=su DA=25 A=30 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u26"
+"e04_g2f"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1114": [
@@ -10450,196 +10428,229 @@
 ],
 "1115": [
 {
-"nome": "e04_u09",
+"nome": "e04_g1c",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u09 && VERO=1 python3 giri.py E04 controprova e04_u09",
+"comando": "NOME=e04_g1c QUALE=giu1 DA=10 A=15 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u09"
+"e04_g1c"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u27",
+"nome": "e04_g2g",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u27 && VERO=1 python3 giri.py E04 controprova e04_u27",
+"comando": "NOME=e04_g2g QUALE=su DA=30 A=35 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u27"
+"e04_g2g"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1116": [
 {
-"nome": "e04_u10",
+"nome": "e04_g1d",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u10 && VERO=1 python3 giri.py E04 controprova e04_u10",
+"comando": "NOME=e04_g1d QUALE=giu1 DA=15 A=20 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u10"
+"e04_g1d"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u28",
+"nome": "e04_g3a",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u28 && VERO=1 python3 giri.py E04 controprova e04_u28",
+"comando": "NOME=e04_g3a QUALE=giu2 DA=0 A=5 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u28"
+"e04_g3a"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1117": [
 {
-"nome": "e04_u11",
+"nome": "e04_g1e",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u11 && VERO=1 python3 giri.py E04 controprova e04_u11",
+"comando": "NOME=e04_g1e QUALE=giu1 DA=20 A=25 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u11"
+"e04_g1e"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u29",
+"nome": "e04_g3b",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u29 && VERO=1 python3 giri.py E04 controprova e04_u29",
+"comando": "NOME=e04_g3b QUALE=giu2 DA=5 A=10 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u29"
+"e04_g3b"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1118": [
 {
-"nome": "e04_u12",
+"nome": "e04_g1f",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u12 && VERO=1 python3 giri.py E04 controprova e04_u12",
+"comando": "NOME=e04_g1f QUALE=giu1 DA=25 A=30 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u12"
+"e04_g1f"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u30",
+"nome": "e04_g3c",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u30 && VERO=1 python3 giri.py E04 controprova e04_u30",
+"comando": "NOME=e04_g3c QUALE=giu2 DA=10 A=15 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u30"
+"e04_g3c"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1119": [
 {
-"nome": "e04_u13",
+"nome": "e04_g1g",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u13 && VERO=1 python3 giri.py E04 controprova e04_u13",
+"comando": "NOME=e04_g1g QUALE=giu1 DA=30 A=35 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u13"
+"e04_g1g"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u31",
+"nome": "e04_g3d",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u31 && VERO=1 python3 giri.py E04 controprova e04_u31",
+"comando": "NOME=e04_g3d QUALE=giu2 DA=15 A=20 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u31"
+"e04_g3d"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1120": [
 {
-"nome": "e04_u14",
+"nome": "e04_g2a",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u14 && VERO=1 python3 giri.py E04 controprova e04_u14",
+"comando": "NOME=e04_g2a QUALE=su DA=0 A=5 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u14"
+"e04_g2a"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u32",
+"nome": "e04_g3e",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u32 && VERO=1 python3 giri.py E04 controprova e04_u32",
+"comando": "NOME=e04_g3e QUALE=giu2 DA=20 A=25 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u32"
+"e04_g3e"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1121": [
 {
-"nome": "e04_u15",
+"nome": "e04_g2b",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u15 && VERO=1 python3 giri.py E04 controprova e04_u15",
+"comando": "NOME=e04_g2b QUALE=su DA=5 A=10 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u15"
+"e04_g2b"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 },
 {
-"nome": "e04_u33",
+"nome": "e04_g3f",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u33 && VERO=1 python3 giri.py E04 controprova e04_u33",
+"comando": "NOME=e04_g3f QUALE=giu2 DA=25 A=30 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u33"
+"e04_g3f"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
 }
 ],
 "1122": [
 {
-"nome": "e04_u16",
+"nome": "e04_g2c",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u16 && VERO=1 python3 giri.py E04 controprova e04_u16",
+"comando": "NOME=e04_g2c QUALE=su DA=10 A=15 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u16"
+"e04_g2c"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
+},
+{
+"nome": "e04_g3g",
+"lez": "E04",
+"comando": "NOME=e04_g3g QUALE=giu2 DA=30 A=35 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"cartelle": [
+"e04_g3g"
+],
+"n": 6,
+"v": "1",
+"peso": 264
 }
 ],
 "1123": [
 {
-"nome": "e04_u17",
+"nome": "e04_g2d",
 "lez": "E04",
-"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u17 && VERO=1 python3 giri.py E04 controprova e04_u17",
+"comando": "NOME=e04_g2d QUALE=su DA=15 A=20 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_u17"
+"e04_g2d"
 ],
-"n": 37,
+"n": 6,
 "v": "1",
-"peso": 853
+"peso": 264
+},
+{
+"nome": "e04_g1h",
+"lez": "E04",
+"comando": "NOME=e04_g1h QUALE=giu1 DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"cartelle": [
+"e04_g1h"
+],
+"n": 5,
+"v": "1",
+"peso": 245
+},
+{
+"nome": "e04_g2h",
+"lez": "E04",
+"comando": "NOME=e04_g2h QUALE=su DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"cartelle": [
+"e04_g2h"
+],
+"n": 5,
+"v": "1",
+"peso": 245
 }
 ],
 "1124": [
@@ -14850,26 +14861,336 @@
 "peso": 584,
 "da": "e11_cerca2.v1.tar"
 }
+],
+"1200": [
+{
+"nome": "e04_u03",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u03 && VERO=1 python3 giri.py E04 controprova e04_u03",
+"cartelle": [
+"e04_u03"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u21",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u21 && VERO=1 python3 giri.py E04 controprova e04_u21",
+"cartelle": [
+"e04_u21"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1201": [
+{
+"nome": "e04_u05",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u05 && VERO=1 python3 giri.py E04 controprova e04_u05",
+"cartelle": [
+"e04_u05"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u23",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u23 && VERO=1 python3 giri.py E04 controprova e04_u23",
+"cartelle": [
+"e04_u23"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1202": [
+{
+"nome": "e04_u06",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u06 && VERO=1 python3 giri.py E04 controprova e04_u06",
+"cartelle": [
+"e04_u06"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u24",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u24 && VERO=1 python3 giri.py E04 controprova e04_u24",
+"cartelle": [
+"e04_u24"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1203": [
+{
+"nome": "e04_u07",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u07 && VERO=1 python3 giri.py E04 controprova e04_u07",
+"cartelle": [
+"e04_u07"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u25",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u25 && VERO=1 python3 giri.py E04 controprova e04_u25",
+"cartelle": [
+"e04_u25"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1204": [
+{
+"nome": "e04_u08",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u08 && VERO=1 python3 giri.py E04 controprova e04_u08",
+"cartelle": [
+"e04_u08"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u26",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u26 && VERO=1 python3 giri.py E04 controprova e04_u26",
+"cartelle": [
+"e04_u26"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1205": [
+{
+"nome": "e04_u09",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u09 && VERO=1 python3 giri.py E04 controprova e04_u09",
+"cartelle": [
+"e04_u09"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u27",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u27 && VERO=1 python3 giri.py E04 controprova e04_u27",
+"cartelle": [
+"e04_u27"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1206": [
+{
+"nome": "e04_u10",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u10 && VERO=1 python3 giri.py E04 controprova e04_u10",
+"cartelle": [
+"e04_u10"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u28",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u28 && VERO=1 python3 giri.py E04 controprova e04_u28",
+"cartelle": [
+"e04_u28"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1207": [
+{
+"nome": "e04_u11",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u11 && VERO=1 python3 giri.py E04 controprova e04_u11",
+"cartelle": [
+"e04_u11"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u29",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u29 && VERO=1 python3 giri.py E04 controprova e04_u29",
+"cartelle": [
+"e04_u29"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1208": [
+{
+"nome": "e04_u12",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u12 && VERO=1 python3 giri.py E04 controprova e04_u12",
+"cartelle": [
+"e04_u12"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u30",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u30 && VERO=1 python3 giri.py E04 controprova e04_u30",
+"cartelle": [
+"e04_u30"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1209": [
+{
+"nome": "e04_u13",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u13 && VERO=1 python3 giri.py E04 controprova e04_u13",
+"cartelle": [
+"e04_u13"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u31",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u31 && VERO=1 python3 giri.py E04 controprova e04_u31",
+"cartelle": [
+"e04_u31"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1210": [
+{
+"nome": "e04_u14",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u14 && VERO=1 python3 giri.py E04 controprova e04_u14",
+"cartelle": [
+"e04_u14"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u32",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u32 && VERO=1 python3 giri.py E04 controprova e04_u32",
+"cartelle": [
+"e04_u32"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1211": [
+{
+"nome": "e04_u15",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u15 && VERO=1 python3 giri.py E04 controprova e04_u15",
+"cartelle": [
+"e04_u15"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+},
+{
+"nome": "e04_u33",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u33 && VERO=1 python3 giri.py E04 controprova e04_u33",
+"cartelle": [
+"e04_u33"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1212": [
+{
+"nome": "e04_u16",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u16 && VERO=1 python3 giri.py E04 controprova e04_u16",
+"cartelle": [
+"e04_u16"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
+],
+"1213": [
+{
+"nome": "e04_u17",
+"lez": "E04",
+"comando": "NMAX=37 VERO=1 python3 giri.py E04 gira e04_u17 && VERO=1 python3 giri.py E04 controprova e04_u17",
+"cartelle": [
+"e04_u17"
+],
+"n": 37,
+"v": "1",
+"peso": 853
+}
 ]
 },
 "avvia": [
-"1182",
-"1183",
-"1184",
-"1185",
-"1186",
-"1187",
-"1188",
-"1189",
-"1190",
-"1191",
-"1192",
-"1193",
-"1194",
-"1195",
-"1196",
-"1197",
-"1198",
-"1199"
+"1200",
+"1201",
+"1202",
+"1203",
+"1204",
+"1205",
+"1206",
+"1207",
+"1208",
+"1209",
+"1210",
+"1211",
+"1212",
+"1213"
 ]
 }
