@@ -115,3 +115,6 @@ def e08_griglia(): bagno8(((72,104,50),(34,91.5,2),50,9,(37,94,0))); return dict
 exec(compile(open('/home/claude/corso/lezioni/E08/nuove8.py').read(),'/home/claude/corso/lezioni/E08/nuove8.py','exec'),globals())
 exec(compile(open('/home/claude/corso/lezioni/E08/nuove9.py').read(),'/home/claude/corso/lezioni/E08/nuove9.py','exec'),globals())
 exec(compile(open('/home/claude/corso/lezioni/E08/nuove18.py').read(),'/home/claude/corso/lezioni/E08/nuove18.py','exec'),globals())
+exec(compile(open('/home/claude/corso/lezioni/E08/taglio27.py').read(),'/home/claude/corso/lezioni/E08/taglio27.py','exec'),globals())
+exec(compile(open('/home/claude/corso/lezioni/E08/mani27.py').read(),'/home/claude/corso/lezioni/E08/mani27.py','exec'),globals())
+exec(compile(open('/home/claude/corso/lezioni/E08/mani27b.py').read(),'/home/claude/corso/lezioni/E08/mani27b.py','exec'),globals())
