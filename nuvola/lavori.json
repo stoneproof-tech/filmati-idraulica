@@ -10378,40 +10378,37 @@
 ],
 "1114": [
 {
-"nome": "e10_prova3",
-"lez": "E10",
-"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E10 controprova e10_prova3",
-"cartelle": [
-"e10_prova3"
-],
-"n": 61,
-"v": "2",
-"peso": 629,
-"da": "e10_prova3.v1.tar"
-},
-{
-"nome": "e04_grasso",
+"nome": "e04_g2d",
 "lez": "E04",
-"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E04 controprova e04_grasso",
+"comando": "NOME=e04_g2d QUALE=su DA=15 A=20 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e04_grasso"
+"e04_g2d"
 ],
-"n": 109,
-"v": "3",
-"peso": 1061,
-"da": "e04_grasso.v2.tar"
+"n": 6,
+"v": "1",
+"peso": 264
 },
 {
-"nome": "e11_luce",
-"lez": "E11",
-"comando": "VERO=1 python3 giri.py E11 controprova e11_luce",
+"nome": "e04_g1h",
+"lez": "E04",
+"comando": "NOME=e04_g1h QUALE=giu1 DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
 "cartelle": [
-"e11_luce"
+"e04_g1h"
 ],
-"n": 72,
-"v": "2",
-"peso": 728,
-"da": "e11_luce.v1.tar"
+"n": 5,
+"v": "1",
+"peso": 245
+},
+{
+"nome": "e04_g2h",
+"lez": "E04",
+"comando": "NOME=e04_g2h QUALE=su DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"cartelle": [
+"e04_g2h"
+],
+"n": 5,
+"v": "1",
+"peso": 245
 }
 ],
 "1115": [
@@ -10608,37 +10605,40 @@
 ],
 "1123": [
 {
-"nome": "e04_g2d",
-"lez": "E04",
-"comando": "NOME=e04_g2d QUALE=su DA=15 A=20 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"nome": "e10_prova3",
+"lez": "E10",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E10 controprova e10_prova3",
 "cartelle": [
-"e04_g2d"
+"e10_prova3"
 ],
-"n": 6,
-"v": "1",
-"peso": 264
+"n": 61,
+"v": "2",
+"peso": 629,
+"da": "e10_prova3.v1.tar"
 },
 {
-"nome": "e04_g1h",
+"nome": "e04_grasso",
 "lez": "E04",
-"comando": "NOME=e04_g1h QUALE=giu1 DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"comando": "VERO_VECCHIO=1 VERO=1 python3 giri.py E04 controprova e04_grasso",
 "cartelle": [
-"e04_g1h"
+"e04_grasso"
 ],
-"n": 5,
-"v": "1",
-"peso": 245
+"n": 109,
+"v": "3",
+"peso": 1061,
+"da": "e04_grasso.v2.tar"
 },
 {
-"nome": "e04_g2h",
-"lez": "E04",
-"comando": "NOME=e04_g2h QUALE=su DA=35 A=39 CONSEGNATA=1 VERO=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/gru.py",
+"nome": "e11_luce",
+"lez": "E11",
+"comando": "VERO=1 python3 giri.py E11 controprova e11_luce",
 "cartelle": [
-"e04_g2h"
+"e11_luce"
 ],
-"n": 5,
-"v": "1",
-"peso": 245
+"n": 72,
+"v": "2",
+"peso": 728,
+"da": "e11_luce.v1.tar"
 }
 ],
 "1124": [
