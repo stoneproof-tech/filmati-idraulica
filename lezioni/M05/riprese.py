@@ -60,3 +60,4 @@ exec(compile(open('/home/claude/corso/lezioni/M05/valvola_film.py').read(),'valv
 exec(compile(open('/home/claude/corso/lezioni/M05/nuove18.py').read(),'/home/claude/corso/lezioni/M05/nuove18.py','exec'),globals())
 exec(compile(open('/home/claude/corso/lezioni/M05/mani_tavolo.py').read(),'mani_tavolo.py','exec'),globals())
 exec(compile(open('/home/claude/corso/lezioni/M05/vero5.py').read(),'vero5.py','exec'),globals())
+exec(compile(open('/home/claude/corso/lezioni/M05/nuove31.py').read(),'nuove31.py','exec'),globals())

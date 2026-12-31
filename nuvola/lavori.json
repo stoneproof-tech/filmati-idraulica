@@ -4784,15 +4784,15 @@
 ],
 "064": [
 {
-"nome": "e04_versa",
-"lez": "E08",
-"comando": "NMAX=62 VERO=1 python3 giri.py E08 gira e04_versa",
+"nome": "m05_scola",
+"lez": "M05",
+"comando": "NMAX=72 VERO=1 python3 giri.py M05 gira m05_scola",
 "cartelle": [
-"e04_versa"
+"m05_scola"
 ],
-"n": 62,
-"v": "2",
-"peso": 1328
+"n": 72,
+"v": "1",
+"peso": 1518
 }
 ],
 "065": [
@@ -7909,59 +7909,15 @@
 ],
 "142": [
 {
-"nome": "e08_infila",
-"lez": "E08",
-"comando": "NMAX=76 VERO=1 python3 giri.py E08 gira e08_infila",
+"nome": "m05_avvolge",
+"lez": "M05",
+"comando": "NMAX=50 VERO=1 python3 giri.py M05 gira m05_avvolge",
 "cartelle": [
-"e08_infila"
+"m05_avvolge"
 ],
-"n": 76,
-"v": "2",
-"peso": 1594
-},
-{
-"nome": "e07_lava",
-"lez": "E07",
-"comando": "NMAX=68 VERO=1 python3 giri.py E07 gira e07_lava",
-"cartelle": [
-"e07_lava"
-],
-"n": 68,
-"v": "2",
-"peso": 1442
-},
-{
-"nome": "f04_manovella",
-"lez": "F04",
-"comando": "NMAX=52 VERO=1 python3 giri.py F04 gira f04_manovella",
-"cartelle": [
-"f04_manovella"
-],
-"n": 52,
-"v": "2",
-"peso": 1138
-},
-{
-"nome": "e08_bacinella",
-"lez": "E08",
-"comando": "NMAX=32 VERO=1 python3 giri.py E08 gira e08_bacinella",
-"cartelle": [
-"e08_bacinella"
-],
-"n": 32,
-"v": "2",
-"peso": 758
-},
-{
-"nome": "e01_sifone",
-"lez": "E05",
-"comando": "NMAX=2 VERO=1 python3 giri.py E01 gira e01_sifone",
-"cartelle": [
-"e01_sifone"
-],
-"n": 2,
-"v": "2",
-"peso": 188
+"n": 50,
+"v": "1",
+"peso": 1100
 }
 ],
 "143": [
@@ -10381,6 +10337,76 @@
 "v": "1",
 "peso": 188
 }
+],
+"1106": [
+{
+"nome": "e04_versa",
+"lez": "E08",
+"comando": "NMAX=62 VERO=1 python3 giri.py E08 gira e04_versa",
+"cartelle": [
+"e04_versa"
+],
+"n": 62,
+"v": "2",
+"peso": 1328
+}
+],
+"1107": [
+{
+"nome": "e08_infila",
+"lez": "E08",
+"comando": "NMAX=76 VERO=1 python3 giri.py E08 gira e08_infila",
+"cartelle": [
+"e08_infila"
+],
+"n": 76,
+"v": "2",
+"peso": 1594
+},
+{
+"nome": "e07_lava",
+"lez": "E07",
+"comando": "NMAX=68 VERO=1 python3 giri.py E07 gira e07_lava",
+"cartelle": [
+"e07_lava"
+],
+"n": 68,
+"v": "2",
+"peso": 1442
+},
+{
+"nome": "f04_manovella",
+"lez": "F04",
+"comando": "NMAX=52 VERO=1 python3 giri.py F04 gira f04_manovella",
+"cartelle": [
+"f04_manovella"
+],
+"n": 52,
+"v": "2",
+"peso": 1138
+},
+{
+"nome": "e08_bacinella",
+"lez": "E08",
+"comando": "NMAX=32 VERO=1 python3 giri.py E08 gira e08_bacinella",
+"cartelle": [
+"e08_bacinella"
+],
+"n": 32,
+"v": "2",
+"peso": 758
+},
+{
+"nome": "e01_sifone",
+"lez": "E05",
+"comando": "NMAX=2 VERO=1 python3 giri.py E01 gira e01_sifone",
+"cartelle": [
+"e01_sifone"
+],
+"n": 2,
+"v": "2",
+"peso": 188
+}
 ]
 },
 "avvia": [
@@ -10402,6 +10428,8 @@
 "1102",
 "1103",
 "1104",
-"1105"
+"1105",
+"1106",
+"1107"
 ]
 }
