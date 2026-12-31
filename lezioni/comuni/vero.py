@@ -305,12 +305,17 @@ def vero(d,nome,parla=False):
     return d
 def vero_acceso(lez): return (lez not in VECCHIE or os.environ.get('VERO')=='2') and not os.environ.get('SENZA_VERO')
 def prepara_vero(lez): globals().__setitem__('SPORCO',PULITE.get(lez,1.)); setattr(_bi,'VESTI_MANO',_vmano if vero_acceso(lez) else None)
+_DENTRO=[0]
 def avvolgi_vero(R,lez):
     if not vero_acceso(lez): return
     for k,f in list(R.items()):
         if getattr(f,'vera',0): continue
         def g_(f=f,k=k):
-            S=bpy.context.scene; S['tagliato']=0; d=f()
+            if _DENTRO[0]: return f()
+            _DENTRO[0]=1; S=bpy.context.scene; S['tagliato']=0
+            try: d=f()
+            finally: _DENTRO[0]=0
+
             if bpy.context.scene.get('tagliato') and isinstance(d,dict) and not d.get('vero'): d['vero']='superfici'
             return vero(d,k)
         g_.avvolta=1; g_.vera=1; g_.__wrapped__=f; R[k]=g_
