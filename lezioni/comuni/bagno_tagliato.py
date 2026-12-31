@@ -99,4 +99,4 @@ def cavedio(x0=12.1,x1=42.,y0=-40.,y1=92.,z=-26.):
 def colonna_vera(P,xc,rami,y0=-40.,y1=92.,r=5.32,m=None,giunti=((44.,50.),)):
     m=m or mat('pvc_ar',c=(.72,.26,.07),r=.38)[0]
     for a,b in giunti: torn_s('colonna',[(r+.01,a),(r+.55,a),(r+.75,a+.3),(r+.75,b-.6),(r+.95,b-.45),(r+.95,b),(r+.01,b)],m,(xc,0,0),0.,math.pi,64)
-def luce_tagliato(): luce_stanza('apartment',330,.55,[('finestra',(-13,-22,17),(-1,0,3),(8,8),2500,(1,.985,.95)),('riempi',(14,-22,8),(2,0,2),(9,9),1150,(.95,.975,1)),('dietro',(-4,-3,12),(-1,3,3),(6,3),420,(1,1,1))])
+def luce_tagliato(): bpy.context.scene['tagliato']=1; luce_stanza('apartment',330,.55,[('finestra',(-13,-22,17),(-1,0,3),(8,8),2500,(1,.985,.95)),('riempi',(14,-22,8),(2,0,2),(9,9),1150,(.95,.975,1)),('dietro',(-4,-3,12),(-1,3,3),(6,3),420,(1,1,1))])

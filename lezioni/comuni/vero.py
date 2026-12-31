@@ -180,6 +180,20 @@ def luce_vera(d,nome,parla=False,a0=None):
     for x,v in L0: x.data.energy=v*k
     for x,v in W0_:
         n=x.id_data.nodes; w=n.new('ShaderNodeLightPath'); m_=n.new('ShaderNodeMath'); m_.operation='MAXIMUM'; g=n.new('ShaderNodeMix'); g.data_type='FLOAT'; g.inputs[2].default_value=v*k*.85; g.inputs[3].default_value=v*min(1.,k*1.9); x.id_data.links.new(w.outputs['Is Glossy Ray'],m_.inputs[0]); x.id_data.links.new(w.outputs['Is Camera Ray'],m_.inputs[1]); x.id_data.links.new(m_.outputs[0],g.inputs[0]); x.id_data.links.new(g.outputs[0],x.inputs[1])
+    kt='t'+_vchiave(S,[(x,v) for x,v in L0],[(x,v) for x,v in W0_],())
+    if len(_vscritte().get(kt,()))<7 and not d.get('vero_luce'):
+        try:
+            e_=e
+            for _ in range(2):
+                p99=float(np.percentile(_vmisura(S),99))
+                if p99<=2.6: break
+                li.energy*=max(.35,2.5/p99); e=li.energy
+            f=open(QV+'vero_luci.json.l','w'); _fc.flock(f,_fc.LOCK_EX); G_=_vscritte(); G_[ch]=round(e,1)
+            if kt in G_: G_[kt]=G_[kt][:5]+[round(float(e),1),1]
+            if 1:
+                open(QV+'vero_luci.json.n','w').write(json.dumps(G_)); os.replace(QV+'vero_luci.json.n',QV+'vero_luci.json'); f.close()
+            if e!=e_: print(nome,f'vero: torcia abbassata, da {e_:.0f} a {e:.0f} (bianco bruciato)',flush=True)
+        except Exception as ex: print(nome,'vero, bianchi:',repr(ex)[:150],flush=True)
     if callable(d.get('anim')):
         a0_,cam=d['anim'],S.camera; M0=np.array(cam.matrix_world); TO=np.array(Matrix.LocRotScale(o.location,o.rotation_euler.to_quaternion(),(1,1,1))); IM0=np.linalg.inv(M0); U_={x.name:v*k for x,v in L0}; mosso=[False]
         def anim(f):
@@ -292,5 +306,8 @@ def avvolgi_vero(R,lez):
     if not vero_acceso(lez): return
     for k,f in list(R.items()):
         if getattr(f,'vera',0): continue
-        def g_(f=f,k=k): return vero(f(),k)
+        def g_(f=f,k=k):
+            S=bpy.context.scene; S['tagliato']=0; d=f()
+            if bpy.context.scene.get('tagliato') and isinstance(d,dict) and not d.get('vero'): d['vero']='superfici'
+            return vero(d,k)
         g_.avvolta=1; g_.vera=1; g_.__wrapped__=f; R[k]=g_
