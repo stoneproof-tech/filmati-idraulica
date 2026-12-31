@@ -218,3 +218,4 @@ def e01_muro():
     return dict(n=1,anim=lambda f:None,camp=12,lastra=80,mobili=[])
 exec(compile(open('/home/claude/corso/lezioni/E01/nuove9.py').read(),'/home/claude/corso/lezioni/E01/nuove9.py','exec'),globals())
 exec(compile(open('/home/claude/corso/lezioni/E01/nuove18.py').read(),'/home/claude/corso/lezioni/E01/nuove18.py','exec'),globals())
+_M31=dict(globals()); exec(compile(open('/home/claude/corso/lezioni/E01/mani31.py').read(),'/home/claude/corso/lezioni/E01/mani31.py','exec'),_M31)

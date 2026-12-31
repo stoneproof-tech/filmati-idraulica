@@ -57,11 +57,12 @@ def _vtipo(m,nomi):
     if ti in ('plastica','no') and any(q.startswith(('muro','parete','soffitto')) for q in nomi) and ti!='no': ti='muro'
     return ti,b
 _VCAL=(.80,.79,.745); _VPOL=(.42,.39,.33); _VNERO=(.045,.040,.034)
+_FMURO=[1.]
 def _vveste(m,ti,b,f,grande,nuovo):
     if m.get('vero'): return
     m['vero']=ti; n=N(m); n.b=b; s=SPORCO*(1-.88*nuovo); c,r=_vsrc(n,'Base Color'),_vsrc(n,'Roughness'); se=(int(_ha.md5(m.name.encode()).hexdigest()[:6],16)%997)/997.; sp=(se,(se*7.3)%1,(se*3.1)%1)
     if ti=='muro':
-        h,g,k=_vtex(n,'muro',_vcoord(n,120.,True,sposta=sp),False); c=_vmix(n,s,c,_vmix(n,g,(.895,.885,.865),(1.04,1.04,1.035)),'MULTIPLY'); c=_vmix(n,_vm(n,'MULTIPLY',k,.62*s),c,_VNERO); an=_vangoli(n); c=_vmix(n,_vm(n,'MULTIPLY',an,_vr(n,g,.25,.75,.62*s,.22*s)),c,(.20,.175,.135)) if _vs(an) else c; n.su('Base Color',c); n.su('Roughness',_vm(n,'MAXIMUM',r,.72)); _vbump(n,h,.20,.58*s)
+        h,g,k=_vtex(n,'muro',_vcoord(n,120.,True,sposta=sp),False); c=_vmix(n,s,c,_vmix(n,g,(.895,.885,.865),(1.04,1.04,1.035)),'MULTIPLY'); c=_vmix(n,_vm(n,'MULTIPLY',k,.62*s),c,_VNERO); an=_vangoli(n); c=_vmix(n,_vm(n,'MULTIPLY',an,_vr(n,g,.25,.75,.62*s,.22*s)),c,(.20,.175,.135)) if _vs(an) else c; n.su('Base Color',c); n.su('Roughness',_vm(n,'MAXIMUM',r,.72)); _vbump(n,h,.20,.58*s*_FMURO[0])
     elif ti in ('piastrella','fuga'):
         K_,g,z=_vtex(n,'colate',_vcoord(n,90.,True,sposta=sp),False); a=_vr(n,g,.42,.86); K_=_vm(n,'MULTIPLY',K_,_vm(n,'LESS_THAN',_vm(n,'ABSOLUTE',n('ShaderNodeSeparateXYZ',{0:n('ShaderNodeNewGeometry').outputs['True Normal']}).outputs[2]),.7))
         if ti=='fuga': c=_vmix(n,_vm(n,'MULTIPLY',_vr(n,g,.30,.70,.35,1.),.55*s),c,(.13,.115,.09)); n.su('Base Color',c); return
@@ -76,6 +77,12 @@ def _vveste(m,ti,b,f,grande,nuovo):
         elif ti=='gomma': n.su('Base Color',_vmix(n,_vm(n,'MULTIPLY',_vm(n,'MAXIMUM',_vm(n,'MULTIPLY',a,.55),z),.20*s),c,_VPOL)); R((a,.12),(z,.12))
         elif ti=='legno': n.su('Base Color',_vmix(n,_vm(n,'MULTIPLY',h,.30*s),_vmix(n,_vm(n,'MULTIPLY',a,.30*s),c,_vmix(n,1.,c,(.50,.44,.38),'MULTIPLY')),_vmix(n,1.,c,(1.6,1.55,1.45),'MULTIPLY'))); R((a,.14),(h,.22)); _vbump(n,h,-.004,.6*s)
         else: n.su('Base Color',_vmix(n,_vm(n,'MULTIPLY',z,.14*s),_vmix(n,_vm(n,'MULTIPLY',a,.075*s),c,_VPOL),_VPOL)); R((a,.14),(h,.20),(z,.18)); _vbump(n,h,-.0025,.5*s)
+def _vvelo(m):
+    if not m.use_nodes: return False
+    for q in m.node_tree.nodes:
+        if q.type=='BSDF_TRANSPARENT' and q.outputs[0].links: return True
+        if q.type=='BSDF_PRINCIPLED' and (q.inputs['Alpha'].links or q.inputs['Alpha'].default_value<.97): return True
+    return False
 def superfici_vere(d,parla=False):
     U={}; TI={}
     for o in bpy.context.scene.objects:
@@ -88,8 +95,12 @@ def superfici_vere(d,parla=False):
             ti,b=_vtipo(m,nomi)
             if ti=='no': TI.setdefault('no',[]).append(k); continue
             D_=[(max(o.dimensions),sorted(o.dimensions)[1],sum(abs(x) for x in o.matrix_world.to_scale())/3) for o in O if len(o.data.vertices)]; f=float(np.median([q[2] for q in D_]))*10. if D_ else 10.; grande=bool(D_) and max(q[1] for q in D_)>6.
-            nuovo=1. if 'nuov' in k.lower() or all('nuov' in x for x in nomi) else 0.; _vveste(m,ti,b,f,grande,nuovo); TI.setdefault(ti,[]).append(k)
+            nuovo=1. if 'nuov' in k.lower() or all('nuov' in x for x in nomi) else 0.; _FMURO[0]=.38 if any('soffitt' in x for x in nomi) else 1.; _vveste(m,ti,b,f,grande,nuovo); TI.setdefault(ti,[]).append(k)
         except Exception as e: print('vero, materiale',k,repr(e)[:160],flush=True)
+    for o in bpy.context.scene.objects:
+        try:
+            if o.type=='MESH' and len(o.data.vertices) and o.material_slots and all(sl.material and _vvelo(sl.material) for sl in o.material_slots) and min(o.dimensions)<.03: o.visible_shadow=False
+        except Exception: pass
     if parla: print('superfici:',' · '.join(f"{t}: {', '.join(sorted(L)[:14])}{'…' if len(L)>14 else ''}" for t,L in sorted(TI.items())),flush=True)
 def chi_si_vede(S):
     cam,C,R_,U_,F_,hw=_vcam(S); dg=bpy.context.evaluated_depsgraph_get(); G={}; to=0.
