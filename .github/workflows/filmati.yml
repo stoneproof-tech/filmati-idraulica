@@ -1,0 +1,32 @@
+name: filmati
+on:
+  push:
+    branches: [main]
+    paths: ['nuvola/lavori.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  conta:
+    runs-on: ubuntu-latest
+    outputs:
+      lista: ${{ steps.a.outputs.lista }}
+    steps:
+      - run: git clone --depth 1 "https://github.com/$GITHUB_REPOSITORY" .
+      - id: a
+        run: echo "lista=$(python3 nuvola/conta.py)" >> "$GITHUB_OUTPUT"
+  gira:
+    needs: conta
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        lavoro: ${{ fromJSON(needs.conta.outputs.lista) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      LAVORO: ${{ matrix.lavoro }}
+    steps:
+      - run: git clone --depth 1 "https://github.com/$GITHUB_REPOSITORY" .
+      - run: bash nuvola/lavora.sh
