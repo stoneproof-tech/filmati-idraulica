@@ -33,6 +33,7 @@ def rot4(ax,g):
 DITA={'index-finger':(.86,.76,.68),'middle-finger':(.90,.80,.70),'ring-finger':(.86,.76,.66),'pinky-finger':(.76,.66,.60)}
 class Mano:
     def __init__(s,lato='right',k=.1,colore=(.020,.021,.023),dorso=(.105,.110,.118),manica=(.040,.072,.140),liv=2,nome='mano'):
+        import builtins as _b; _b.__dict__.setdefault('MANI_TUTTE',[]).append(s)
         s.S=Scheletro(lato); s.k=k; s.dx=lato=='right'; s.P=np.array([-1.,0,0]) if s.dx else np.array([1.,0,0]); s.D=np.array([0,-1.,0]); s.A=np.array([0,0,1.])
         S=s.S; M=S.posa({}); J={n:m[:3,3]*100 for n,m in zip(S.nomi,M)}; s.J=J; V=S.V*100; z=V@s.A; y=V[:,1]; q=(np.abs(z-1.4)<1.2)&(y>-2.)&(y<1.5); s.palmo=float((V[q]@s.P).max())+.10; s.mcp=float(np.mean([J[f+'-phalanx-proximal'][1] for f in DITA])); s.zc=float(np.mean([J[f+'-phalanx-proximal'][2] for f in DITA]))
         s.mo=s._oggetto(colore,dorso,manica,liv,nome); s.O=[s.mo]

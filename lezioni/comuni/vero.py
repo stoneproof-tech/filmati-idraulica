@@ -264,6 +264,9 @@ def _vmano(Base,ns=None):
             h=s.ph; Lu=np.array(s.LUN); r=np.clip(np.searchsorted(Lu,h['q'],side='right')-1,0,len(Lu)-2); w=((h['q']-Lu[r])/(Lu[r+1]-Lu[r]))[:,None]; m=D_.shape[1]; i0=np.floor(h['i']).astype(int)%m; i1=(i0+1)%m; v=(h['i']-np.floor(h['i']))[:,None]; X=C[:,None]+D_; P0=(X[r,i0]*(1-v)+X[r,i1]*v)*(1-w)+(X[r+1,i0]*(1-v)+X[r+1,i1]*v)*w; ax=C[r+1]-C[r]; ax/=np.linalg.norm(ax,axis=1)[:,None]; tg=(X[r,i1]-X[r,i0])*(1-w)+(X[r+1,i1]-X[r+1,i0])*w; tg-=ax*(tg*ax).sum(1)[:,None]; tg/=np.linalg.norm(tg,axis=1)[:,None]; no=np.cross(tg,ax); ce=C[r]*(1-w)+C[r+1]*w; no*=np.sign((no*(P0-ce)).sum(1))[:,None]; ul=tg*np.sign((tg@s.A))[:,None]; a=-ax+ul*h['lat'][:,None]; a/=np.linalg.norm(a,axis=1)[:,None]; bi=np.cross(no,a)
             t=np.linspace(0,1,5)[None,:,None]; l,el=h['l'][:,None,None],h['el'][:,None,None]; Q=P0[:,None]-no[:,None]*.03+a[:,None]*l*np.cos(el)*t+no[:,None]*l*np.sin(el)*(t-.62*t*t)+bi[:,None]*l*h['cur'][:,None,None]*t*t; rr=(h['r'][:,None]*np.array([1.,1.,.9,.65,.25])[None])[:,:,None,None]; an=np.arange(3)*2*math.pi/3; U=bi[:,None,None]*np.cos(an)[None,None,:,None]+no[:,None,None]*np.sin(an)[None,None,:,None]; Z=(Q[:,:,None]+U*rr).reshape(-1,3); Z=(np.c_[Z,np.ones(len(Z))]@Tm.T)[:,:3]; s.pe.data.vertices.foreach_set('co',Z.astype(np.float32).ravel()); s.pe.data.update()
     ManoVera.__name__='Mano'; return ManoVera
+def _vgomma(d):
+    if os.environ.get('SENZA_GOMMA'): return
+    import sys as _sy; '/home/claude/corso/lezioni/comuni' in _sy.path or _sy.path.append('/home/claude/corso/lezioni/comuni'); import gomma_vera; L=getattr(_bi,'MANI_TUTTE',[]); gomma_vera.metti_gomma(d,list(L)); L.clear()
 def _vmani_a_posto(d):
     L=[]
     for s in MANI_V:
@@ -296,7 +299,7 @@ def vero(d,nome,parla=False):
             d['anim'](0) if callable(d.get('anim')) else None; bpy.context.view_layer.update(); L_=[(o,o.data.energy) for o in _vluci(S)]; W_=[(x,x.inputs[1].default_value) for x in S.world.node_tree.nodes if x.type=='BACKGROUND' and not x.inputs[1].links] if S.world and S.world.node_tree else []; A0['posto']=torcia_vera(S)
             if (L_ or W_) and _vchiave(S,L_,W_,A0['posto'][0]) not in _vscritte(): A0['chiaro']=_vprima(d,S)
         except Exception as e: print(nome,'vero, misura:',repr(e)[:200],flush=True); A0={}
-    for q,f in (('mani',lambda: _vmani_a_posto(d)),('acqua',lambda: acqua_vera(S)),('superfici',lambda: superfici_vere(d,parla)),('luce',lambda: d.get('vero')!='superfici' and luce_vera(d,nome,parla,A0 or None))):
+    for q,f in (('gomma',lambda: _vgomma(d)),('mani',lambda: _vmani_a_posto(d)),('acqua',lambda: acqua_vera(S)),('superfici',lambda: superfici_vere(d,parla)),('luce',lambda: d.get('vero')!='superfici' and luce_vera(d,nome,parla,A0 or None))):
         try: f()
         except Exception as e: import traceback; print(nome,'vero,',q,'non riuscito:',traceback.format_exc()[-600:],flush=True)
     return d

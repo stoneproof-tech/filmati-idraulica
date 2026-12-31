@@ -36,7 +36,7 @@ def palla_sb(H,r,u0=.6,w0=0.,apre=(9.,2.,-5.,-12.),pol=None,giri=5):
     H.misura=(mp,m); return c,Q
 APERTA_SB={'index-finger':(6,12,14,8),'middle-finger':(1,10,14,8),'ring-finger':(-5,12,16,9),'pinky-finger':(-11,14,18,10),'thumb':(0,-6,0,6,6)}
 def mano_sb(lato,gomma=None):
-    H=Mano(lato,**(dict(colore=gomma,dorso=gomma) if gomma else {}));
+    H=Mano(lato,**(dict(colore=gomma,dorso=gomma) if gomma else {})); H.gialla=bool(gomma);
     if gomma: at=H.mo.data.attributes['manica']; A_=np.empty(len(at.data),np.float32); at.data.foreach_get('value',A_); m=len(H.orlo); A_[len(H.S.V):len(H.S.V)+10*m]=.2; at.data.foreach_set('value',A_)
     H.piega_braccio=None; H.scrivi({},np.diag([H.k,H.k,H.k,1.])); me=H.mo.data; V=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',V); at=me.attributes.new('riposo5','FLOAT_VECTOR','POINT'); at.data.foreach_set('vector',V); H.gia=None
     for m in me.materials:

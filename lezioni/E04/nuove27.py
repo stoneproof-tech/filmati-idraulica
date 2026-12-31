@@ -250,14 +250,14 @@ def e04_guarn():
 def in27(o): return W0i27@np.array(o.matrix_world)@W0N27
 def specchio27(g,T): g=np.array(g,float).copy(); g[[0,4,8,12,16,18]]*=-1; X=np.diag([-1.,1,1,1]); return g,X@T@X
 class Attacca27:
-    def __init__(s,lato,o,g,T,p,go,d,segue=(1.,1.,1.)): s.m=man27(lato); s.o,s.g,s.T,s.p,s.go,s.d,s.q=o,np.array(g,float),np.array(T,float),np.array(p,float),np.array(go,float),np.array(d,float),np.array(segue,float); s.p0=None; s.gof=None
+    def __init__(s,lato,o,g,T,p,go,d,segue=(1.,1.,1.)): s.m=man27(lato); s.o,s.g,s.T,s.p,s.go,s.d,s.q=o,np.array(g,float),np.array(T,float),np.array(p,float),np.array(go,float),np.array(d,float),np.array(segue,float); s.p0=None; s.gir=None; s.gof=None
     def posa(s,via=0.):
-        bpy.context.view_layer.update(); F=in27(s.o); q=(F@np.r_[s.p,1])[:3]; s.p0=q if s.p0 is None else s.p0; v=sm(via); s.m.posa(s.g+_N27['APRE10']*.6*min(1.,via*3),spost27(F@s.T,s.d*v),s.p0+(q-s.p0)*s.q+(s.go if s.gof is None else np.array(s.gof(q[1]),float))+s.d*v); s.m.mo.hide_render=bool(via>.995)
+        bpy.context.view_layer.update(); F=in27(s.o); q=(F@np.r_[s.p,1])[:3]; s.p0=q if s.p0 is None else s.p0; v=sm(via); s.m.posa(s.g+_N27['APRE10']*.6*min(1.,via*3),spost27(F@(s.T if s.gir is None else _N27['rot']((1,0,0),s.gir(q[1]),s.p)@s.T),s.d*v),s.p0+(q-s.p0)*s.q+(s.go if s.gof is None else np.array(s.gof(q[1]),float))+s.d*v); s.m.mo.hide_render=bool(via>.995)
 def pomello27(m):
     p=np.array([0,1.65,0]); go=np.array([17.,33.,14.]); g0=piega27((-3,34,40,18),(-7,58,62,34),(-6,64,66,38),(-8,68,68,40),(30,26,-18,24,30)); T0=punta27(m,g0,(-.34,-.91,-.24),(-.66,.02,-.75),'i',p+np.array([-.2,0,-.9])); n1,n2=np.array([.42,0,.90]),np.array([-.30,.10,-.95]); g,T=m.prendi({'t':(p+n1*.86,-n1),'i':(p+n2*.86,-n2)},T0,_N27['tronco_'](p,(0,1,0),.84,-14.,.35),p+go,g0=g0); return g,T,p,go
 def mani_cesti27(B):
-    q=man27('right'); g,T,p,go=pomello27(q); [bpy.data.objects.remove(o_) for o_ in q.O]; gs,Ts=specchio27(g,T); M=[Attacca27('right',B.cesti[0],g,T,p,go,(16.,16.,14.)),Attacca27('left',B.cesti[1],gs,Ts,p,go*np.array([-1,1,1]),(-16.,16.,14.))]
-    for h,v in zip(M,(1,-1)): h.gof=lambda y,v=v: (16.*v,tappa27(y,(-17.,30.),(0.,24.),(9.,12.)),tappa27(y,(-17.,22.),(0.,30.),(9.,34.)))
+    q=man27('right'); g,T,p,go=pomello27(q); [bpy.data.objects.remove(o_) for o_ in q.O]; gs,Ts=specchio27(g,T); M=[Attacca27('right',B.cesti[0],g,T,p,go,(5.,12.,30.)),Attacca27('left',B.cesti[1],gs,Ts,p,go*np.array([-1,1,1]),(-5.,12.,30.))]
+    for h,v in zip(M,(1,-1)): h.gir=lambda y: tappa27(y,(-15.,0.),(-6.,16.),(3.,30.)); h.gof=lambda y,v=v: (tappa27(y,(-17.,11.),(-6.,7.),(9.,5.))*v,tappa27(y,(-17.,35.),(-8.,22.),(0.,15.),(9.,9.)),tappa27(y,(-17.,24.),(-8.,33.),(0.,38.),(9.,41.)))
     return M
 @ripresa
 def e04_cesti():

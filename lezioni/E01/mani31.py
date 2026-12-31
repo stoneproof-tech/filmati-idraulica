@@ -5,6 +5,13 @@
 
 
 
+
+
+
+
+
+
+
 import json as _js31
 G31=globals(); K31='/home/claude/corso/lezioni/'
 exec(compile(open(K31+'comuni/dita.py').read(),'dita.py','exec'),G31)
@@ -33,7 +40,7 @@ C_CAP31=((-15,126,85),(-.5,80.8,25.5),56,6,(0,74,26))
 @ripresa
 def e01_capelli():
     Z=bagno_e01(_cv27('CAM31',repr(C_CAP31))); Z.mostra('piletta.capelli',False); T=Torcia27(30,.07); P=Pinza31(); L=Man10('left'); R=Pugno18('right',2.0); H_,_=ciocca9(); M_=melma_vera()
-    G=[zolla(rx,ry,rz,40+i,sudd=4) for i,(rx,ry,rz) in enumerate(((.040,.060,.036),(.052,.085,.045),(.036,.055,.034),(.046,.075,.040),(.030,.060,.028)))]; PZ=[(.05,-2.3,.05),(-.12,-4.6,.10),(.12,-7.0,-.06),(-.05,-9.4,.08),(.06,-11.8,0)]; [o.__setitem__('nome','piletta.capelli') for o in G]
+    G=[zolla(rx,ry,rz,40+i,sudd=4) for i,(rx,ry,rz) in enumerate(((.040,.060,.036),(.052,.085,.045),(.036,.055,.034),(.046,.075,.040),(.030,.060,.028)))]; PZ=[(.05,-2.3,.05),(-.12,-4.6,.10),(.12,-7.0,-.06),(-.05,-9.4,.08),(.06,-11.8,0)]; [o.__setitem__('nome','piletta.capelli') for q in G for o in (q,*q.children)]
     Q1=Matrix.Rotation(math.radians(-11),4,'Z')@Matrix.Rotation(math.radians(14),4,'X')@Matrix.Rotation(math.radians(78),4,'Y'); k=lambda *p: Q1.to_3x3()@Vector(p)
     su=fila31((0,0),(20,0),(26,1.6),(38,7.8),(50,18.),(56,28.),(62,52.),(64,58.)); GI=Vector((-.33,70.9,26.73))
     def anim(f):
@@ -41,15 +48,18 @@ def e01_capelli():
         pc=Vector((.1+.5*math.sin(min(s,1)*7)*min(s,1),73.75+h+.85*(1-va27(i,16.2,20.5)),26.2+s*7)); d=(Vector((0,72.4,26.))-pc).normalized().lerp(Vector((.05*math.sin(i*.5),-1,.10)),va27(h,12.,20.)) if h>2 else Vector((0,-1,0)).lerp((Vector((0,72.4,26.))-pc).normalized(),va27(h,.8,2.)); H_.matrix_world=W0@Matrix.Translation(pc)@Vector((0,-1,0)).rotation_difference(d).to_matrix().to_4x4()@W9i; H_.hide_render=bool(i>62.4)
         for o,(x_,y_,z_) in zip(G,PZ): o.matrix_world=H_.matrix_world@Matrix.Translation((x_*.1,-z_*.1,y_*.1)); o.hide_render=bool(pc.y+y_<73.0 or i>62.4)
         po=GI+k(0,(1-va27(i,9.,16.))*7.,0)+Vector(((1-g)*15,(1-g)*19,(1-g)*4))+Vector((pc.x-.1,h,s*7)); P.posa(Matrix.Translation(po)@Q1,2.6*(1-ch)*va27(i,10.,15.)); R.tiene(po+k(0,12.8,0),k(0,1,0),(0,-.1,-1),(.84,.60,.42),lungo=120.); vede31(P.O+[R.H.mo],3.9<i<62.4)
-        v=1-va27(i,.6,8.)+va27(i,56.5,62.6); t=.25*math.sin(i*.27)*va27(i,8.,14.); c,as_=T.posa((-11.-17*v+t,86.+6*v,31.+9*v),(.1+.3*t-6*v,72.4,26.5),18.*va27(i,2.,8.)*(1-va27(i,57.,61.))); vede31(T.O,.7<i<62.5); mano_torcia31(L,tuple(c-as_*2.4),tuple(as_),.7<i<62.5)
+        v=1-va27(i,.6,8.)+va27(i,56.5,62.6); t=.25*math.sin(i*.27)*va27(i,8.,14.); c,as_=T.posa((-11.-17*v+t,86.+6*v,31.+9*v),(.1+.3*t-6*v,72.4,26.5),(260. if getattr(__import__('builtins'),'VESTI_MANO',None) else 40.)*va27(i,2.,8.)*(1-va27(i,57.,61.))); vede31(T.O,.7<i<62.5); mano_torcia31(L,tuple(c-as_*2.4),tuple(as_),.7<i<62.5)
     return dict(n=80,anim=anim,camp=10,lastra=48,mobili=P.O+[H_]+G+T.O+[R.H.mo]+L.O,mar=.03,fuori_no=('mano','pinza','torcia'))
 # ---------- A3. IL PANNO CON L'ACETO: due mani lo portano, la sinistra tiene un capo contro il metallo, la destra lo gira intorno alla riga e lo stringe
 class Panno31:
-    def __init__(s,R=3.84,T0=168.,giro=356.,H=6.4,y=44.7,c=(.035,.165,.36)):
-        s.R,s.T0,s.L,s.y=R,T0,R*math.radians(giro),y; s.f=Fascia(R=R,L=s.L,H=H,nome='panno',ns=132,nh=28,seme=5); s.o=s.f.o; m,n=mat('panno31',c=c,r=.56,coat=.18); g=n('ShaderNodeTexCoord').outputs['UV']; t=n('ShaderNodeTexNoise',{'Vector':g,'Scale':34.,'Detail':5.}); w=n('ShaderNodeTexWave',{'Vector':g,'Scale':26.,'Distortion':1.2}); b1=n('ShaderNodeBump',{'Height':t.outputs[0],'Strength':.35,'Distance':.012}); b=n('ShaderNodeBump',{'Height':w.outputs[0],'Strength':.16,'Distance':.006,'Normal':b1.outputs[0]}); n.su('Normal',b.outputs[0]); s.o.data.materials.clear(); s.o.data.materials.append(m); q=s.o.modifiers['s']; q.thickness=.30*K; q.offset=1.
+    def __init__(s,R=3.84,T0=168.,giro=356.,H=6.6,y=44.7,c=(.011,.060,.150)):
+        s.R,s.T0,s.L,s.y=R,T0,R*math.radians(giro),y; s.f=f=Fascia(R=R,L=s.L,H=H,nome='panno',ns=190,nh=54,seme=5); s.o=f.o; m,n=mat('panno31',c=c,r=.50,coat=.10); g=n('ShaderNodeTexCoord').outputs['UV']; v1=n('ShaderNodeTexVoronoi',{'Vector':g,'Scale':150.}); t=n('ShaderNodeTexNoise',{'Vector':g,'Scale':16.,'Detail':6.}); b1=n('ShaderNodeBump',{'Height':t.outputs[0],'Strength':.30,'Distance':.020}); b=n('ShaderNodeBump',{'Height':v1.outputs[0],'Strength':.55,'Distance':.007,'Normal':b1.outputs[0]}); n.su('Normal',b.outputs[0]); s.o.data.materials.clear(); s.o.data.materials.append(m); q=s.o.modifiers['s']; q.thickness=.26*K; q.offset=1.
+        S=np.linspace(0,s.L,f.ns); cre=lambda N,w: (1-np.abs(N)/w).clip(0,1)**1.4; A1,A2,A3=[np.array([[g_(x,z) for z in f.Q] for x in S]) for g_ in (lambda x,z: rum(x*.10+3.1,z*.34+.045*x,1.7,2),lambda x,z: rum(x*.19-z*.22+9.,z*.40+x*.06,4.4,2),lambda x,z: rum(x*.9,z*1.1,7.7,3))]
+        s.pie=.30*cre(A1,.24)+.20*cre(A2,.17)+.05*np.abs(A3)
+        s.bo=np.array([[.30*rum(x*.32+5*k,k*3.3,2.2,3)+.10*rum(x*1.1,k*7.1,5.,2) for k in (0,1)] for x in S])
     def posa(s,tc,ro,d=(0,0,0),stretto=0.):
         f=s.f; q=np.linspace(0,s.L,f.ns); R=s.R-.10*stretto; a0,ac=math.radians(s.T0),math.radians(tc); sc=R*(a0-ac); lib=q>sc; an=np.where(lib,ac-(q-sc)/ro,a0-q/R); r=np.where(lib,ro,R); cx=np.where(lib,(R-ro)*math.cos(ac),0.); cz=np.where(lib,(R-ro)*math.sin(ac),0.); u=np.clip((q-sc)/s.L,0,1)
-        g=(.40+.45*u+.25*stretto)[:,None]*np.abs(f.B)+(.16*(1-np.abs(f.P1)/.16).clip(0,1)**1.5+.13*(1-np.abs(f.P2)/.13).clip(0,1)**1.5)*(1+.5*stretto); X=cx[:,None]+(r[:,None]+g)*np.cos(an)[:,None]; Z_=cz[:,None]+(r[:,None]+g)*np.sin(an)[:,None]; Y=s.y+f.Q[None]*(1+.05*np.sin(q*.9)[:,None])+.16*np.sin(q*.55+1.)[:,None]-1.1*(u**1.5)[:,None]
+        g=s.pie*(1.+.25*stretto-.35*u[:,None]); X=cx[:,None]+(r[:,None]+g)*np.cos(an)[:,None]; Z_=cz[:,None]+(r[:,None]+g)*np.sin(an)[:,None]; w=(f.Q/f.H+.5)[None]; Y=s.y+f.Q[None]*(1-.05*stretto)+s.bo[:,:1]*(1-w)+s.bo[:,1:]*w-1.1*(u**1.5)[:,None]
         C=np.stack([X+d[0],-(Z_+26+d[2]),Y+d[1]],2)*K; f.o.data.vertices.foreach_set('co',C.reshape(-1,3).astype(np.float32).ravel()); f.o.data.update()
 class Gocce31:
     def __init__(s,L,nome='goccia'): s.L=L; s.o=[goccia_mesh(nome) for _ in L]
@@ -152,17 +162,130 @@ def _monta_dito31(nome,fermi):
     return dict(n=d['n'],anim=anim,camp=10,lastra=64,mobili=R_.O,mar=.03,fuori_no=tuple(p.nome for p in P)+tuple(dict.fromkeys(NO))+('mano',))
 class Sacco31:
     NU,NV=260,62
-    def __init__(s,r=7.6,h=17.,seme=14,nome='sacchetto',c=(.16,.25,.33)):
-        s.r,s.h=r,h; m,n=mat('sacchetto31',c=c,r=.26,spec=.55,coat=.25); g=n('ShaderNodeTexCoord').outputs['Object']; u=n('ShaderNodeTexNoise',{'Vector':g,'Scale':7.,'Detail':5.,'Distortion':1.3}); b=n('ShaderNodeBump',{'Height':u.outputs[0],'Strength':.42,'Distance':.04}); n.su('Normal',b.outputs[0]); rg=np.random.default_rng(seme); nu,nv=s.NU,s.NV
-        s.a=np.linspace(0,2*math.pi,nu,endpoint=False); s.t=np.r_[0,.004,np.linspace(.012,1,nv-2)]; s.fa=rg.uniform(0,6.28,12); s.c0=np.sort(rg.uniform(0,2*math.pi,15)); s.la=rg.uniform(.04,.13,15); s.pr=rg.uniform(.20,.95,15); s.da=rg.uniform(-.2,.45,15); s.st=rg.uniform(-.35,.35,15)
+    def __init__(s,r=7.6,h=17.,seme=14,nome='sacchetto',c=(.40,.57,.70)):
+        s.r,s.h=r,h; m,n=mat('sacchetto31',c=c,r=.19,spec=.55); g=n('ShaderNodeTexCoord').outputs['Object']; u=n('ShaderNodeTexNoise',{'Vector':g,'Scale':7.,'Detail':5.,'Distortion':1.3}); b=n('ShaderNodeBump',{'Height':u.outputs[0],'Strength':.60,'Distance':.05}); n.su('Normal',b.outputs[0]); w=n('ShaderNodeLayerWeight',{0:.35}).outputs['Facing']; k=n('ShaderNodeMapRange',{'Value':w,'From Min':.10,'From Max':.90,'To Min':.40,'To Max':.95}); n.su('Alpha',k.outputs[0]); rg=np.random.default_rng(seme); nu,nv=s.NU,s.NV
+        s.a=np.linspace(0,2*math.pi,nu,endpoint=False); s.t=np.r_[0,.004,np.linspace(.012,1,nv-2)]; s.fa=rg.uniform(0,6.28,12); s.c0=np.sort(rg.uniform(0,2*math.pi,24)); s.la=rg.uniform(.03,.11,24); s.pr=rg.uniform(.25,1.25,24); s.da=rg.uniform(-.35,.5,24); s.st=rg.uniform(-.5,.5,24); s.amm=np.array([[.75*rum(1.3*math.cos(x),1.3*math.sin(x),q*1.6+seme,2)+.34*rum(3.1*math.cos(x),3.1*math.sin(x),q*4.2+seme,2) for x in s.a] for q in s.t])
         s.o=oggetto(nome,[(0,0,0)]*(nu*nv),[(j*nu+i,j*nu+(i+1)%nu,(j+1)*nu+(i+1)%nu,(j+1)*nu+i) for j in range(nv-1) for i in range(nu)],m); s.o['nome']=nome; q=s.o.modifiers.new('s','SOLIDIFY'); q.thickness=.006; q.offset=0.; s.posa((0,0,0))
     def punti(s,k=0.,giro=0.):
         t,a,r,h,f=s.t[:,None],s.a[None],s.r,s.h,s.fa; to=np.sqrt(np.maximum(0.,1-(1-np.minimum(1.,t/.05))**2)); sm_=lambda x: (lambda q: q*q*(3-2*q))(np.clip(x,0,1))
-        ra=r*(.88+.20*t+.05*np.sin(3.2*t+.4))*to*(1+.045*np.cos(2*a+.5+.4*t)+.03*np.cos(3*a+2.1-.7*t)); ra=ra+1.5*sm_((t-.86)/.14)
+        ra=r*(.88+.20*t+.05*np.sin(3.2*t+.4))*to*(1+.045*np.cos(2*a+.5+.4*t)+.03*np.cos(3*a+2.1-.7*t)); ra=ra+1.3*sm_((t-.86)/.14)+to*s.amm*(.45+.75*t)
         for c,l,p,d,q in zip(s.c0,s.la,s.pr,s.da,s.st): e=(a-c-q*t+math.pi)%(2*math.pi)-math.pi; ra=ra-to*p*np.exp(-np.abs(e/l)**1.35)*sm_((t-d)/.7)
         ya=h*t+(.5*np.sin(2*a+f[0])+.34*np.sin(5*a+f[1])+.2*np.sin(9*a+f[2]))*t**3
         rc=np.interp(s.t,(0,.05,.16,.30,.44,.55,.62,.68,.80,1.),(1.,1.,1.06,1.02,.74,.34,.13,.15,.27,.36))[:,None]*r*to; yc=np.interp(s.t,(0,.05,.30,.44,.55,.62,.68,1.),(0,.15,.27,.385,.49,.56,.625,.86))[:,None]*h; w=sm_((t-.26)/.30); pi=.55*np.sin(15*a+f[3]+1.2*np.sin(3*a+f[4]))+.30*np.sin(26*a+f[5])+.2*np.sin(9*a+f[6]); rc=rc*(1+w*.30*pi)+.12*np.sin(7*a+9*t+f[7])*to; yc=yc+w*.35*np.sin(4*a+f[8])*sm_((t-.7)/.3)
         q=ra*(1-k)+rc*k; y=ya*(1-k)+yc*k; an=a+math.radians(giro)*sm_((t-.40)/.28)*np.ones_like(q); return np.stack([q*np.cos(an),y,q*np.sin(an)*(1-.05*(1-k))],2)
     def posa(s,p,k=0.,giro=0.): Q=s.punti(k,giro).reshape(-1,3)+np.array(p,float); s.o.data.vertices.foreach_set('co',(np.c_[Q[:,0],-Q[:,2],Q[:,1]]*K).astype(np.float32).ravel()); s.o.data.update()
-fila_dito31('e01_attrezzi',['guanti','occhiali',('bacinella',bacinella18,dict(dritto=True)),_GR27('secchio_brocca',('secchio',lambda: secchio('#2f6fb0'),dict(dritto=True)),('brocca',None,dict(dritto=True))),'straccio','torcia','pinza_becchi','scovolino',('spazzolino',spazzolino18),('detersivo',_in_piedi_fila(detersivo18_cm),dict(dritto=True)),
-    _GR27('carta_sacchetto','carta',('sacchetto',lambda: Sacco31(6.4,14.) and None,dict(dritto=True)),'pennarello'),_GR27('se_serve',('aceto',_in_piedi_fila(aceto5_cm),dict(dritto=True)),'panno','ventosa',('chiave_nastro',chiave18,dict(lato='y',gira=90)))],fermi=(0,2,4,7,10,11))
+_disponi31=disponi_fila
+def disponi_fila(P,aria=3.6,fra=4.5,rapporto=1.50):
+    if len(P)!=12: return _disponi31(P,aria,fra,rapporto)
+    RR=[[P[k] for k in q] for q in ((2,3,9,11),(0,1,4,5,6,7,8,10))]; fra=5.5; W=max(sum(p.w for p in r)+aria*(len(r)-1) for r in RR); D=sum(max(p.d for p in r) for r in RR)+fra; z=-D/2
+    for r in RR:
+        d=max(p.d for p in r); w=sum(p.w for p in r); a=(W-w)/(len(r)-1); x=-W/2
+        for p in r: p.x=x+p.w/2; p.z=z+(d-p.d if r is RR[0] and p.h<9.5 else d/2-p.d/2)+p.d/2; p.y=.20; x+=p.w+a
+        z+=d+fra
+    return W,D
+_F31=dict(tilt=0); _FD31=dict(tilt=0,dritto=True)
+def guanti31():
+    if not getattr(__import__('builtins'),'VESTI_MANO',None): return fila_guanti()
+    g=_dpi_fila('guanto_dpi')
+    for s,x,a in ((1,-.95,.10),(-1,.95,-.10)): e=g((.017,.017,.019),(.60,.59,.56),s); e.matrix_world=Matrix.Translation((x,0,0))@Matrix.Rotation(a,4,'Z')@Matrix.Scale(.86,4)
+fila_dito31('e01_attrezzi',[('guanti',guanti31,_FD31),('occhiali',None,_F31),('bacinella',bacinella18,_FD31),_GR27('secchio_brocca',('secchio',lambda: secchio('#2f6fb0'),_FD31),('brocca',None,_FD31),tilt=0),('straccio',None,_F31),('torcia',None,_F31),('pinza_becchi',None,_F31),('scovolino',None,_F31),('spazzolino',spazzolino18,_F31),('detersivo',_in_piedi_fila(detersivo18_cm),_FD31),
+    _GR27('carta_sacchetto','carta',('sacchetto',lambda: Sacco31(6.4,14.) and None,dict(dritto=True)),'pennarello',tilt=0),_GR27('se_serve',('aceto',_in_piedi_fila(aceto5_cm),dict(dritto=True)),'panno',('ventosa',None,dict(dritto=True)),('chiave_nastro',chiave18,dict(lato='y',gira=90)),tilt=0)],fermi=(0,2,4,7,10,11))
+# ---------- B3. LA GOCCIA: nasce in alto, sotto la ghiera sopra il corpo, scende lungo il metallo e pende sotto la tazza. Solo acqua, niente mani
+class Riga31:
+    def __init__(s,prof,gradi,m,cz=26.,nl=300,na=41,largo=.95,seme=4):
+        P=np.array(prof,float); l=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]; q=np.linspace(0,l[-1],nl); g=np.exp(-.5*(np.arange(-9,10)/2.2)**2); g/=g.sum(); li=lambda y: np.convolve(np.pad(y,9,mode='edge'),g,'valid'); s.L,s.lu=q,l[-1]; s.R,s.Y=li(np.interp(q,l,P[:,0])),li(np.interp(q,l,P[:,1])); dR,dY=np.gradient(s.R,q),np.gradient(s.Y,q); k=np.hypot(dR,dY)+1e-9; s.nr,s.ny=-dY/k,dR/k; s.v=np.linspace(-largo,largo,na); s.a0,s.cz=math.radians(gradi),cz
+        s.c=np.array([.20*rum(x*.33+seme,seme,.5,3)+.05*rum(x*1.3+seme,seme*2,.5,2) for x in q]); s.w=np.array([1+.32*rum(x*.9+seme*3,1.7,seme,3) for x in q]); rg=np.random.default_rng(seme); s.g=[(x,rg.uniform(.10,.20),rg.uniform(.10,.17)) for x in np.sort(rg.uniform(1.2,l[-1]-1.,9))]
+        s.o=oggetto('riga_acqua',[(0,0,0)]*(nl*na),[(i*na+j,(i+1)*na+j,(i+1)*na+j+1,i*na+j+1) for i in range(nl-1) for j in range(na-1)],m); s.o['nome']='goccia'; s.n=(nl,na)
+    def posto(s,x): i=lambda y: float(np.interp(x,s.L,y)); a=s.a0+i(s.c)/i(s.R); r=i(s.R); return a27(r*math.cos(a),i(s.Y),s.cz+r*math.sin(a))
+    def posa(s,testa,alta=1.,coda=1.):
+        L,v=s.L[:,None],s.v[None]; w=.24*s.w[:,None]*(.75+.25*coda); fr=np.clip((testa-L)/.5,0,1)**.5; h=.085*coda*np.sqrt(np.clip(1-(v/w)**2,0,1))*fr
+        for x,r,z in s.g: h=np.maximum(h,(z*coda*(testa>x+.6))*np.sqrt(np.clip(1-((L-x)/(r*1.5))**2-(v/r)**2,0,1)))
+        d=np.where(L>testa,(L-testa)/.50,(testa-L)/1.25); h=np.maximum(h,.34*alta*np.sqrt(np.clip(1-d**2-(v/(.50*(.6+.4*alta)))**2,0,1))); h=np.where(h>.004,h,-.40); a=s.a0+(s.c[:,None]+v)/np.maximum(s.R,1.)[:,None]; r=s.R[:,None]+h*s.nr[:,None]; y=s.Y[:,None]+h*s.ny[:,None]; C=np.stack([r*np.cos(a),-(s.cz+r*np.sin(a)),y],2)*K; s.o.data.vertices.foreach_set('co',C.reshape(-1,3).astype(np.float32).ravel()); s.o.data.update()
+C_GOC31=((62,48.5,88),(-2.2,48.0,21.5),72,11,(0,50,26))
+@ripresa
+def e01_goccia():
+    Z=bagno_e01(_cv27('GOC31',repr(C_GOC31)),tub=TUB); G=[goccia_mesh() for _ in range(3)]; m=G[0].data.materials[0]; g_=80.
+    S=Riga31([(2.56,55.95),(2.60,55.60),(3.15,55.50),(3.58,55.40),(3.60,55.05),(3.42,54.80),(3.40,54.4),(3.40,45.75),(3.60,45.45),(3.60,45.10),(3.56,44.8),(3.60,44.5),(3.60,41.25),(3.36,40.82),(2.98,40.44),(2.62,40.24)],g_,m)
+    corre=fila31((14,.55),(17,1.3),(23,5.2),(29,9.4),(31.5,10.6),(34,11.7),(40,S.lu-.55)); B=S.posto(S.lu-.25)
+    def goc(o,p,r,al=1.): o.hide_render=bool(r<.03); o.location=v3(*p); o.scale=(r*K,r*K,r*K*al)
+    a_=math.radians(g_-1.); NA=a27(math.cos(a_),0,math.sin(a_))
+    def anim(f):
+        i=f/1.25; p=va27(i,2.,13.); te=corre(i); S.posa(te if i>=14 else .9,va27(i,12.,15.)*(1-va27(i,38.,42.5)),va27(i,14.,20.)); S.o.hide_render=bool(i<12.2)
+        r=.52*p**.6*(1-va27(i,14.2,18.)); goc(G[2],NA*(2.62+.62*r/.52)+a27(0,55.62+.55*r-.35*va27(i,12.,14.5)*p,26.),r if i>2 else 0.,.9)
+        k=.12+.44*va27(i,39.6,51.) if i>=39.6 else 0.; w=max(0.,(i-52.)*1.25/24.); y=B[1]-k*(.75+.35*va27(i,44.,52.))-490*w*w; goc(G[0],(B[0],y,B[2]),k if y>8 else 0.,1.05+.18*va27(i,46.,52.)-.2*min(1.,w*8))
+        q=.08+.42*va27(i,54.,63.) if i>53.5 else 0.; goc(G[1],(B[0],B[1]-q*.9,B[2]),q,1.08)
+    return dict(n=81,anim=anim,camp=12,lastra=60,mobili=[S.o]+G,mar=.03,via_mappa=('schiuma','bolla_aria'))
+# ---------- B1. IL FOGLIO ASCIUTTO SOTTO IL SIFONE, FINO A DOMANI: la destra lo porta, lo posa e lo stende con il palmo
+class Foglio31:
+    def __init__(s,c=(-.6,0,27.),w=27.,d=23.,gira=-5.,y=.10,seme=6,nome='carta'):
+        nu,nv=76,66; s.y=y; s.u,s.v=[q.ravel() for q in np.meshgrid(np.linspace(-w/2,w/2,nu),np.linspace(-d/2,d/2,nv))]; s.R=rot((0,1,0),gira)[:3,:3]; s.P0=np.c_[s.u,0*s.u,s.v]@s.R.T+a27(c[0],0,c[2]); s.h0=a27(5.2,0,d/2-1.4)@s.R.T+a27(c[0],y,c[2]); s.E,s.LA=a27(0,0,-1)@s.R.T,a27(1,0,0)@s.R.T
+        s.on=np.array([.55*rum(a*.13+seme,b*.11,seme,3)+.16*rum(a*.40,b*.37+seme,seme*2,2) for a,b in zip(s.u,s.v)]); s.on=np.abs(s.on); co=np.clip((np.abs(s.u)/(w/2)+np.abs(s.v)/(d/2)-1.55)/.45,0,1)**2; s.on=s.on*.9+co*np.where(s.u*s.v<0,.9,.35)
+        s.o=oggetto('foglio31',[(0,0,0)]*(nu*nv),[(j*nu+i,j*nu+i+1,(j+1)*nu+i+1,(j+1)*nu+i) for j in range(nv-1) for i in range(nu-1)],carta_mat_v()); s.o['nome']=nome; uv=s.o.data.uv_layers.new(name='UV'); L=np.empty(len(s.o.data.loops),int); s.o.data.loops.foreach_get('vertex_index',L); uv.data.foreach_set('uv',np.c_[s.u/22.,s.v/22.][L].ravel()); q=s.o.modifiers.new('s','SOLIDIFY'); q.thickness=.0035; q.offset=0
+    def posa(s,h,g=0.,cala=0.,liscio=1.,storto=0.):
+        Q=s.P0-s.h0*a27(1,0,1); a,t=Q@s.E,Q@s.LA; q=np.linspace(0,1,12)[None]*a[:,None]; f=np.radians(g-cala*np.abs(q)); X=np.trapezoid(np.cos(f),q,axis=1); Y=np.trapezoid(np.sin(f),q,axis=1); al=max(0.,h[1]-s.y); W=a27(*h)[None]+s.E[None]*X[:,None]+s.LA[None]*t[:,None]; W[:,1]+=Y-(.0062*t*t+storto*t)*min(1.,al/5.)
+        fo=s.y+s.on*(1-.72*liscio); m=(W[:,1]-fo-.8*(1-min(1.,al/1.4)))/.25; W[:,1]=fo+.25*np.logaddexp(0.,m)
+        s.o.data.vertices.foreach_set('co',(np.c_[W[:,0],-W[:,2],W[:,1]]*K).astype(np.float32).ravel()); s.o.data.update()
+C_FOG31=((12,86,104),(1.2,21.9,27),38,11,(0,20,26))
+@ripresa
+def e01_foglio():
+    Z=bagno_e01(_cv27('FOG31',repr(C_FOG31))); Z.mostra('bacinella',False); F=Foglio31(); R_=Man10('right'); h0=F.h0; piano=lambda P: P[:,1]-.16
+    Qa=presa27(R_,'foglio_porta',dict(t=(h0+a27(.1,-.10,.2),(0,1,0)),i=(h0+a27(-.9,.08,-.5),(0,-1,0)),m=(h0+a27(1.2,.08,-.7),(0,-1,0))),(-.36,-.30,-.88),(-.10,-.90,.42),h0+a27(2.6,3.6,6.4),scatola27(h0+a27(-5.,0,-9.),(14.,.03,10.4)),h0+a27(15,18,38),storta=.25)
+    Qb=presa27(R_,'foglio_liscia',{k:(a27(x,.16,z),(0,-1,0)) for k,x,z in (('i',-5.3,20.6),('m',-2.7,19.6),('a',-.2,20.3),('p',2.3,22.4))},(-.26,-.05,-.96),(0,-1,-.02),(1.6,1.6,29.),piano,(17,17,66),storta=.3,g0=np.array([-3,10,8,4, 0,8,8,4, 3,10,8,4, 6,12,10,5, 10,-6,0,6,6],float))
+    def anim(f):
+        i=f/1.25; v=1-va27(i,.4,12.5); s=va27(i,12.,16.6); d=a27(27.,11.,32.)*v**1.1+a27(0,7.5*(1-s)+1.2*math.sin(i*.7)*v,3.*(1-s)); h=h0+d; F.posa(h,(9.-3*math.sin(i*.8)*v)*(1-va27(i,11.5,14.))-13.*va27(i,11.5,14.)*(1-va27(i,14.6,16.8)),1.15*(1-va27(i,13.,16.6)),va27(i,17.6,20.6)); F.o.hide_render=bool(i<.6)
+        A=va_con27(Qa,tra(*d),Qa[2]+d); st=va27(i,18.,20.8); B=va_con27(Qb,tra(-2.5+8.5*st,0,1.+3.*st),Qb[2]+a27(-1+5*st,0,2*st)); vi=.6<i<29.6
+        if i<=16.6: q=A
+        elif i<18.: k=va27(i,16.6,18.); o=math.sin(math.pi*min(1.,k*1.15)*.87); q=(A[0]*(1-k)+B[0]*k+APRE10*.8*o,slerpT(A[1],B[1],k),A[2]*(1-k)+B[2]*k,A[3],A[4]); q[1][:3,3]+=a27(.6,1.5,1.4)*math.sin(math.pi*k)
+        elif i<=20.8: q=B
+        else: k=va27(i,20.8,29.6); q=(B[0]+(G_MOLLE-B[0])*min(1.,k*2),B[1].copy(),B[2]+a27(26,14,34)*k**1.2,B[3],B[4]); q[1][:3,3]+=a27(30,15,36)*k**1.2+a27(0,2.6,0)*math.sin(math.pi*min(1.,k*2)*.5)
+        mano27(R_,q,vi)
+    return dict(n=41,anim=anim,camp=10,lastra=48,mobili=[F.o]+R_.O,mar=.03,fuori_no=('mano','carta'))
+# ---------- B2. LA MELMA NEL SACCHETTO: la sinistra tiene aperto il sacchetto, la destra raccoglie la melma con la carta e la lascia cadere dentro; poi tutte e due lo chiudono con un giro. Il sacchetto sta a sinistra: così le braccia non si incrociano
+C_SAC31=((6,57,97),(-12.,11.1,31),43.5,8,(-6,8,31)); XB31,ZB31=-27.,33.
+class Pallina31:
+    def __init__(s,r=3.1): s.o=carta_stropicciata(r*K,9,64); s.o['nome']='carta'
+    def posa(s,p,g=0.,b=1.): s.o.matrix_world=W0@Matrix.Translation(tuple(p))@Matrix.Rotation(math.radians(g),4,'Y')@Matrix.Rotation(math.radians(.6*g),4,'X')@Matrix.Diagonal((1.06,b,1.06,1))@W9i
+def carta_dove31(i):
+    x=fila_s31(i,((0,31),(8,8.6),(12.6,-3.),(14.6,1.5),(16.,5.5),(20.,-9.6),(22.4,-10.2),(29,XB31+.8),(60,XB31+.8))); y=fila_s31(i,((0,21),(6.4,7.),(8,2.75),(12.6,2.7),(14.3,4.6),(16.,2.75),(20.,2.95),(24.6,22.4),(29,22.6),(60,22.6))); z=fila_s31(i,((0,50),(8,34.6),(12.6,32.2),(14.3,29.),(16.,26.6),(20.,29.2),(24,30.),(29,ZB31),(60,ZB31))); return a27(x,y,z)
+def fila_s31(i,P):
+    for (a,x),(b,y) in zip(P,P[1:]):
+        if i<=b: return x+(y-x)*va27(i,a,b)
+    return P[-1][1]
+@ripresa
+def e01_sacco():
+    Z=bagno_e01(_cv27('SAC31',repr(C_SAC31)),tub=(0,0,30)); Z.mostra('sifone.acqua',False); B=Sacco31(); C=Pallina31(); R_,L_=Man10('right'),Man10('left'); b0=a27(XB31,0,ZB31); O=[zolla(rx,ry,rz,seme,peli=5 if k<3 else 2) for k,(x,h,z,rx,ry,rz,*_,seme,yf) in enumerate(ZOLLE)]; [c.__setitem__('nome','melma') for o in O for c in o.children]; P0=[]
+    for k in range(8): m=zolla_posa(k,75.); p=m.to_translation(); P0.append((a27(p.x,.62+ZOLLE[k][4]*10*.72,p.z),m.to_3x3().to_4x4()))
+    OF=[a27(*q) for q in ((-1.6,-1.35,.5),(-2.3,-1.0,-1.3),(.4,-1.5,.9),(-.9,-1.6,1.9),(-2.6,-.6,1.2),(.9,-1.5,-1.2),(-1.1,-1.5,-2.),(-2.9,-.9,0.))]
+    rg=np.random.default_rng(8); ma=[]
+    for k in range(34): x,z=rg.normal(-.5,5.),30+rg.normal(-.5,3.6); r=rg.uniform(.35,1.25); o=zolla(r*K,.010,r*K*rg.uniform(.5,.9),60+k,peli=0,sudd=4); o['nome']='melma'; o.matrix_world=W0@Matrix.Translation((max(-9,min(9,x)),.56+.0008*x*x,max(23.5,min(36.5,z))))@Matrix.Rotation(rg.uniform(0,6),4,'Y')@W9i; ma.append((o,max(-9,min(9,x)),max(23.5,min(36.5,z)),r))
+    ti=np.arange(8.,20.2,.2); V=np.array([carta_dove31(q) for q in ti]); quando=lambda x,z,r: next((float(q) for q,w in zip(ti,V) if w[1]<3.6 and math.hypot(w[0]-x,w[2]-z)<r),99.); tz=[quando(p[0]+1.2,p[2],3.4+ZOLLE[k][3]*5) for k,(p,_) in enumerate(P0)]; tz=[min(q,19.) for q in tz]; tm=[quando(x,z,2.9) for _,x,z,_ in ma]
+
+    pa=lambda P: np.linalg.norm(P,axis=1)-2.75; QC=presa27(R_,'sacco_carta',{k:(a27(*p)*2.78/np.linalg.norm(p),-a27(*p)) for k,p in (('t',(-1.5,-.2,2.2)),('i',(-2.3,-.6,-.7)),('m',(-1.3,-.6,-2.2)),('a',(.7,-.4,-2.5)))},(-.62,-.62,-.48),(-.45,-.80,.40),(2.2,3.6,2.4),pa,(20,20,22),storta=.3)
+    pb=unione_(lambda P: np.abs(np.hypot(P[:,0],P[:,2])-9.1)+np.maximum(0,P[:,1]-16.2)-.10); QB=presa27(L_,'sacco_bordo',dict(t=(a27(-8.95,14.9,1.4),(-1,0,.1)),i=(a27(-8.75,14.7,-3.3),(.93,0,.36)),m=(a27(-8.8,12.7,-3.1),(.93,0,.34)),a=(a27(-8.9,10.8,-2.6),(.95,0,.3))),(.18,.16,-.97),(.98,-.05,.18),(-10.6,12.4,3.6),pb,(-26,4,34),storta=.3)
+    pc=unione_(tronco_((0,0,0),(0,1,0),1.55,8.,16.5),lambda P: np.linalg.norm(P*a27(1,1.1,1)-a27(0,5.2,0),axis=1)-7.3); QN=presa27(L_,'sacco_collo3',dict(t=(a27(-.5,12.4,1.5),(.3,0,-.95)),i=(a27(-.5,12.9,-1.5),(.3,0,.95)),m=(a27(-1.3,12.2,-1.1),(.75,0,.65))),(.93,-.12,-.30),(.10,-.99,.05),(-6.4,14.2,1.2),pc,(-31,19,9),storta=.3)
+    def anim(f):
+        i=f/1.25; w=carta_dove31(i); ca=max(0.,(i-30.)*1.25/24.); y=w[1]-490*ca*ca; giu=y<=3.3; p=a27(w[0],max(3.3,y),w[2]); gi=22*math.sin(i*.9)*(8<i<20)+(140*min(1.,ca/.2)); pr=1-.18*va27(i,7.5,8.6)*(1-va27(i,20.,21.5)); C.posa(p,gi,pr); C.o.hide_render=bool(i<.6 or i>38.)
+        for k,o in enumerate(O):
+            a=va27(i,tz[k],tz[k]+1.7); q0,M0_=P0[k]; st=1-.22*va27(i,19.,20.5); q=q0*(1-a)+(p+OF[k]*st)*a; q[1]=max(q[1],(.62+ZOLLE[k][4]*10*.6) if not giu or a<1 else 1.1); o.matrix_world=W0@Matrix.Translation(tuple(q))@Matrix.Rotation(2.*a+2.5*min(1.,ca/.2)+k,4,Vector((.3,1,.2)))@M0_@W9i; o.hide_render=bool(i>38.); [setattr(c_,'hide_render',o.hide_render) for c_ in o.children]
+        for (o,x,z,r),t in zip(ma,tm): o.hide_render=bool(i>t)
+        k=va27(i,35.2,39.2); gr=va27(i,39.,43.2); B.posa(tuple(b0),k,150*gr)
+
+        vi=.8<i<49.6; T=tra(*b0); e=max(1-va27(i,.8,7.4),0.); n=va27(i,36.6,39.); d=a27(6.6*k,-1.6*k,0.); QB_=va_con27(QB,tra(*(b0+d)),QB[2]+b0+d); gl=rot((0,1,0),-26+46*gr); QN_=(QN[0],tra(*b0)@tra(0,-1.1,0)@gl@QN[1],b0+gl[:3,:3]@QN[2],QN[3],tra(*b0)@tra(0,-1.1,0)@gl@QN[4]); q=misto27(QB_,QN_,n)
+        if i<8: q=entra27(L_,q,i,.8,7.8,(-20,-4,26),L=(-.8,.3,.5),R=3.)
+        if i>43.4: q=esce27(L_,q,i,43.4,49.6,(-24,6,24),L=(-.95,.15,.25),R=5.)
+        mano27(L_,q,vi)
+
+        MB,MN=specchio27(QB),specchio27(QN); MB_=va_con27(MB,tra(*(b0+a27(-6.6*k,-1.6*k,0.))),MB[2]+b0-a27(6.6*k,1.6*k,0)); g2=rot((0,1,0),-20+48*gr); MN_=(MN[0],tra(*b0)@tra(0,1.2,0)@g2@MN[1],b0+g2[:3,:3]@MN[2],MN[3],tra(*b0)@tra(0,1.2,0)@g2@MN[4])
+        if i<=31.2: o_=va27(i,29.4,30.4); q=va_con27(QC,tra(*w),QC[2]+w*a27(.75,.6,.8)+a27(2,0,4)); q=(q[0]*(1-o_)+q[3]*o_+APRE10*.5*o_,slerpT(q[1],q[4],o_),q[2],q[3],q[4])
+        else:
+            wa=carta_dove31(31.2); A=va_con27(QC,tra(*wa),QC[2]+wa*a27(.75,.6,.8)+a27(2,0,4)); g_,T_,e_=passa10(fra(i,31.2,35.2),(A[3]+APRE10*.5,A[4],A[2]),(MB_[0],MB_[1],MB_[2]),arco=(7.,2.5,3.),da=-.2); q=(g_,T_,e_,A[3],A[4]) if i<35.2 else misto27(MB_,MN_,n)
+        if i>43.4: q=esce27(R_,q,i,43.4,49.6,(30,10,26),L=(.95,.25,.2),R=5.)
+        mano27(R_,q,vi)
+    return dict(n=64,anim=anim,camp=10,lastra=52,mobili=[C.o,B.o]+O+[c for o in O for c in o.children]+[q[0] for q in ma]+R_.O+L_.O,mar=.03,fuori_no=('mano','sacchetto','carta','melma'))
+# ---------- C1. IL LAVABO PIENO, CON IL SUO TAPPO: come prima (stessi numeri), ma sullo scarico c'è il tappo, alzato di mezzo centimetro: è il primo sospetto
+@ripresa
+def e01_piano():
+    Z=bagno_e01(C_ALTO,acqua_=True); S=schiuma_lavabo(); T=Tappo9(Z); T.posa(.5,35)
+    for o in Z.oggetti('lavabo.acqua'): o.material_slots[0].material=acqua(sporca=.52,nome='acqua_l',tinta=(.46,.47,.43))
+    def anim(f): lavabo_livello(Z,.98-.13*f/70,S)
+    return dict(n=62,anim=anim,camp=8,lastra=40,mobili=Z.oggetti('lavabo.acqua')+[q[0] for q in S],mar=.03)
