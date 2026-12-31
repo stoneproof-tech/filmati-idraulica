@@ -60,7 +60,7 @@ def e08_ottavo(): d=con_rubinetti27(_mette27); tubetto27(); an=d['anim']; return
 @ripresa
 def e08_gomma(): return e05_gomma()
 
-
+# >>> MANI ---------- gli aiuti per le mani (gli stessi del riduttore, D12/cambio12_b.py). Una presa Q = (pieghe, dove sta la mano, dove sta il gomito, pieghe da aperta, dove sta da aperta). Tutto in cm: x a destra, y in alto, z verso chi guarda
 import json as _js27
 if 'Man10' not in globals(): exec(compile(open('/home/claude/corso/lezioni/comuni/dita.py').read(),'dita.py','exec'),globals())
 PRE27=__import__('os').environ.get('PRE27','/home/claude/corso/lezioni/E08/prese27.json'); a27=lambda *v: np.array(v,float)
@@ -92,7 +92,7 @@ def bacinella27(R,L):
         for m,q,s in ((R,Q,1.),(L,QL,-1.)): q=va_con27(q,M,q[2]+d); q=q if i<18.4 else esce27(m,q,i,18.4,27.,(9*s,16,52),L=(.80*s,.55,.2),R=4.5); mano27(m,q,.4<i<26.9)
         return d
     return posa
-
+# <<< MANI
 @ripresa
 def e08_bacinella():
     Z=bagno_e01(_cv27('CAM27S','((12,65,114),(1.5,25.5,24),38,11,(0,20,24))')); [Z.mostra(k,False) for k in ('sifone.acqua',)]; R_,L_=Man10('right'),Man10('left'); posa=bacinella27(R_,L_); O=[o for o in Z.oggetti('bacinella') if not o.hide_render]

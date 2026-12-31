@@ -85,7 +85,7 @@ def mani_bagna27(L,R,i):
     QR=presa27(R,'bagna_des',dict(i=(a27(1.75,-3.15,0),a27(0,1,0))),w((-.60,.55,-.58)),w((-.15,-.80,-.58)),a27(1.75,-3.15,0)+w((5.2,-5.0,5.0)),valvola_sdf27,W((25,34,76)),storta=.3,g0=CHIUSE27)
     g=QR[0].copy(); g[4:16]=CHIUSE27[4:16]; k=va27(i,9.,34.5); t=math.radians(-60+350*k); d=V[:3,:3]@a27(1.32*math.cos(t)-1.75,.42,1.32*math.sin(t)); e=1-va27(i,1.,8.4)+va27(i,34.5,41.); v=a27(20,-9,22)*e**1.1+V[:3,:3]@a27(0,-1.5,0)*(1-va27(i,7.4,9.4)+va27(i,34.2,35.8)); T=tra(*(d+v))@V; mano27(R,(g,T@QR[1],(V@np.r_[QR[2],1])[:3]+d*.5+v,g,T@QR[1]),.9<i<40.8)
     Q=va_con27(QL,V,(V@np.r_[QL[2],1])[:3]); mano27(L,vivo27(Q,i,1.,.6))
-
+# <<< BAGNA
 @ripresa
 def e08_bagna():
     V,B=fermo_mette27(CB27); L,R=Mano27('left'),Mano27('right'); I=(W0@MV27@W9i).inverted(); A=np.radians(np.linspace(-52,298,120)); rg=np.random.default_rng(3); r=rg.uniform(1.98,2.28,120); S=Schiuma27(np.c_[r*np.cos(A),-3.19+0*A,r*np.sin(A)],np.tile((0,-1.,0),(120,1)))
@@ -109,7 +109,7 @@ def mani_versa27(R,L,M,a):
     bacinella27(R,L); Q=presa27(R,'bacinella',{},(0,0,1),(1,0,0),(0,0,0),None,(25,24,66)); Q=va_con27(Q,tra(1.0,.05,0),Q[2]); X=np.array(M)@np.array(tra(0,0,-24)); k=a/90.
     for m,q in ((R,Q),(L,specchio27(Q))):
         q=va_con27(q,X); h=q[1][:3,3]; e=(np.array(M)[:3,:3]@np.array([.12*(1 if m is R else -1),.30,.95]))*30.; e2=np.array([20.,-3.,22.]); d=e*(1-.5*k)+e2*(.5*k); mano27(m,(q[0],q[1],h+d,q[3],q[4]))
-
+# <<< VERSA
 @ripresa
 def e08_versa():
     D=_lez27('F04'); Z,S=D['bagno_f04']('intero',_cv27('CAM27V',repr(D['CSE9']))); w=FX.AcquaF('f04_sec',D['acqua'](sporca=.34,nome='acqua_v',tinta=(.50,.47,.35))); prima=set(bpy.data.objects); bacinella18(); bpy.context.view_layer.update(); BO=[o for o in bpy.data.objects if o not in prima and o.type=='MESH' and not o.hide_render]; C=np.concatenate([np.array([tuple(o.matrix_world@Vector(c)) for c in o.bound_box]) for o in BO]); lo,hi=C.min(0),C.max(0); T0=Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2]))
@@ -195,7 +195,7 @@ def mani_spoglia27(L,R,i):
     if A and i<8.2: q_=entra27(R,q_,i,.9,8.,(17,-16,18),L=(.45,-.05,.89),R=5.)
     if not A and i<24.4: q_=entra27(R,q_,i,18.7,24.2,(17,-16,18),L=(.45,-.05,.89),R=5.)
     mano27(R,q_,(1.<i<18.1) or (18.8<i<37.5)); return g,r,v1,v2
-
+# <<< SPOGLIA
 CS27=_cv27('CAM27P','((14,74,122),(4.2,54.4,50),66,9,(2.5,54,52))')
 @ripresa
 def e08_spoglia():
@@ -223,7 +223,7 @@ def dito_dove27(i,T,fermi,fondo):
 def mano_dito27(R,p,vede=True):
     Q=presa27(R,'indica',dict(i=(a27(0,0,0),a27(0,-1,0))),a27(-.10,-.27,-.957),a27(0,-.962,.27),a27(1.5,3.6,9.2),lambda P: P[:,1],(13,17,36),storta=.4,g0=PUNTA27)
     g=Q[0].copy(); g[4:]=PUNTA27[4:]; r=rot((0,1,0),float(np.clip(-p[0]*.42,-24,24))); M=tra(*p)@r; mano27(R,(g,M@Q[1],p+(r@np.r_[Q[2],1])[:3]*a27(1.,1.,1.)),vede)
-
+# <<< DITO
 def gruppo27(*L,aria=2.4):
     def f():
         P=[Pezzo_fila(a) for a in L]; x=-(sum(p.w for p in P)+aria*(len(P)-1))/2
@@ -269,7 +269,7 @@ def mani_infila27(L,R,i):
     if 46.6<i<73.8: mano27(R,mano(R,Q3,M3@RY27(180),a27(22,10,32),46.6,54.6,67.4,74.,(20,3,22),(.45,.45,.77)))
     else: mano27(R,None,False)
     return M1,M2,M3
-
+# <<< INFILA
 @ripresa
 def e08_infila():
     d=tubo_intero27(_taglia27()); d['anim'](66*1.25); [setattr(o,'hide_render',True) for o in bpy.data.objects if o.get('nome')=='mano']; P=lambda n: [o for o in bpy.data.objects if o.get('nome')==n and o.type=='MESH' and not o.hide_render][0]; gh,gc,ro=P('sifone.ghiera_tubo'),P('gomma_cono8'),P('rosone'); L,R=Mano27('left'),Mano27('right')
