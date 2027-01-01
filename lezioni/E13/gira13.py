@@ -3,6 +3,8 @@ exec(compile(open('/home/claude/corso/lezioni/E13/mh13.py').read(),'mh13.py','ex
 import time
 S_=sorted({int(x) for x in os.environ['SOLI'].split(',')}); NM=os.environ.get('NOME','s13_prova'); CA=int(os.environ.get('CAMPI','64')); W_,H_=[int(x) for x in os.environ.get('RIS','1280x720').split('x')]; D_=OUT+NM+'/'; os.makedirs(D_,exist_ok=True); png=bool(os.environ.get('PNG'))
 pulisci(); d=prendi('e13_mh'); S=bpy.context.scene; motore_clip(W_,H_,CA); S.cycles.seed=7; t0=time.time()
+if os.environ.get('ZOOM'):                                 # un pezzo del quadro più grande e più nitido: ZOOM=cx,cy,quanto (cx,cy da 0 a 1, y dall'alto)
+    cx_,cy_,z_=[float(x) for x in os.environ['ZOOM'].split(',')]; r_=S.render; r_.resolution_x,r_.resolution_y=int(round(W_*z_)),int(round(H_*z_)); r_.use_border=r_.use_crop_to_border=True; r_.border_min_x,r_.border_max_x,r_.border_min_y,r_.border_max_y=cx_-.5/z_,cx_+.5/z_,1-cy_-.5/z_,1-cy_+.5/z_
 for i,k in enumerate(S_):
     q=D_+(f'{k:04d}' if os.environ.get('NUMERI') else f'{i:04d}'); q+='.png' if png else '.jpg'
     if os.path.exists(q) and not os.environ.get('RIFAI'): continue
