@@ -49,6 +49,6 @@ def e13_mh():
             Q_=RCM.copy(); q_=np.hypot(Q_[:,0],Q_[:,2]); th_=np.arctan2(Q_[:,2],Q_[:,0])*av; Q_[:,0]=q_*np.cos(th_); Q_[:,2]=q_*np.sin(th_); z_=(c_[1]-.10+q_-4.56)/q_ if j is not None else np.ones(len(q_)); Q_[:,0]*=z_; Q_[:,2]*=z_; Q_[:,1]*=.86 if j is not None else 1.; cm_.data.vertices.foreach_set('co',Q_.astype(np.float32).ravel()); cm_.data.update(); cm_.matrix_world=cmM(c_[0])
         carta_mano.macchia((.55*passo_u(j,C2_+4,C3_)+.45*passo_u(j,C4_+2,C5_-4)) if j is not None else .30*passo_u(i,CA2_+6,CA3_-4))
         mel(1. if t<=G13.POSi else (1-.55*passo_u(j,C2_+4,C3_)-.45*passo_u(j,C4_+2,C5_-4) if j<C5_-3 else 0.) if j is not None else 0.)
-        fg.hide_render=bool(i<FO0_-2); u=1-passo_u(i,FO0_,FO1_); fg.matrix_world=cmM(mat4(np.eye(3),(1.5+3.*u,-72.55,1.5+50.*u))); chi(passo_u(i,TR0_,TR1_)); k2=int(round((i-AP0_)*2)); w2.posa(min(max(0,k2),NB-1)) if i>=TR0_-1 else setattr(w2.o,'hide_render',True); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
+        fg.hide_render=bool(i<FO0_-2); u=1-passo_u(i,FO0_,FO1_); fg.matrix_world=cmM(mat4(np.eye(3),(1.5+3.*u,-72.55,1.5+50.*u))); chi(passo_u(i,TR0_,TR1_)); k2=int(round((i-AP0_)*2)); w2.posa(min(max(0,k2),NB-1)) if i>=TR0_-1 and os.environ.get('ACQUA2') else setattr(w2.o,'hide_render',True); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
     anim.G=G; return dict(n=NF13,anim=anim,camp=8)
 R['e13_mh']=e13_mh
