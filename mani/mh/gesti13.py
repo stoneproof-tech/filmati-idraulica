@@ -19,8 +19,9 @@ def con(M4,g): return M4[:3,:3]@g[0],M4[:3,:3]@g[1]+M4[:3,3],g[2]
 def girad(g,a,c=(0,0,0),asse=(0,1,0)): R=rot(asse,a) if abs(a)>1e-9 else np.eye(3); c=np.array(c,float); return R@g[0],R@(g[1]-c)+c,g[2]
 def su_di(g,d): return g[0],g[1]+np.array(d,float),g[2]
 def scosta(g,d,apre=1.): R,W,v=g; return R,W+R@np.array([0,0,d]),v+APRE*apre                # la mano aperta un poco lontana dal pezzo, dalla parte del dorso
-def mezzo(a,b,k,arco=(0,0,0),apre=.8):
-    k=min(1.,max(0.,k)); e=liscio(k); o=min(1.,k/.18)*min(1.,(1-k)/.22); R=TP.slerpR(a[0],b[0],e); W=a[1]*(1-e)+b[1]*e+np.array(arco,float)*math.sin(math.pi*k); return R,W,a[2]*(1-e)+b[2]*e+APRE*.8*apre*o
+_bu=lambda k: liscio(min(1.,k/.45))*(1-liscio(max(0.,(k-.5)/.5)))      # quanto la mano sta staccata: prima si allontana dal percorso dritto, poi arriva sul pezzo dalla parte del palmo
+def mezzo(a,b,k,arco=(0,0,0),apre=.8,arr=0.,via=0.):        # dalla presa a alla presa b. arr: di quanti cm la mano arriva staccata, dalla parte del dorso; via: lo stesso quando lascia
+    k=min(1.,max(0.,k)); e=liscio(k); o=min(1.,k/.18)*min(1.,(1-k)/.22); R=TP.slerpR(a[0],b[0],e); g1,g2=_bu(k)*(arr>0),_bu(1-k)*(via>0); W=a[1]*(1-e)+b[1]*e+np.array(arco,float)*math.sin(math.pi*k)+b[0]@np.array([0,0,arr*g1])+a[0]@np.array([0,0,via*g2]); return R,W,a[2]*(1-e)+b[2]*e+APRE*min(1.15,.8*apre*o+.55*g1+.55*g2)
 def asse_y(D,P,giro=0.,su=(0,0,1.)):
     y=nz(D); x=nz(np.cross(y,su)); z=np.cross(x,y); M=np.eye(4); M[:3,:3]=np.c_[x,y,z]; M[:3,3]=P
     if giro: M[:3,:3]=M[:3,:3]@rot((0,1,0),giro)
@@ -79,16 +80,16 @@ class Gesti13:
         if i<BAC0:
             if i<=GU1: return mezzo(s.via,s.mostra,fra1(i,GU0,GU1),(1,2,0),0.)
             if i<=GU2: return s.vivo(s.mostra,i)
-            return mezzo(s.vivo(s.mostra,GU2),s.orlo(BAC0),fra1(i,GU2,GU2+26),(3,1,2),.5)
+            return mezzo(s.vivo(s.mostra,GU2),s.orlo(BAC0),fra1(i,GU2,GU2+26),(3,1,2),.5,arr=2.)
         if i<LAS-6: return s.orlo(i)
-        if i<PRE: return mezzo(s.orlo(LAS),s.sulbic(PRE),fra1(i,LAS-6,PRE-3),(4,3,7))
+        if i<PRE: return mezzo(s.orlo(LAS),s.sulbic(PRE),fra1(i,LAS-6,PRE-3),(3,2,4),arr=4.5,via=2.)
         if i<=CA0: return B
         FC=(s.via[0],np.array([17.,-79.,64.]),s.ca[2])       # la mano torna con la carta già dentro
-        if i<=CA1: return mezzo(s.sulbic(CA0),FC,fra1(i,CA0,CA1-1),(3,-1,4))
-        if i<=CA2: return mezzo(FC,s.carta(CA2),fra1(i,CA1,CA2),(2,2,2),0.)
+        if i<=CA1: return mezzo(s.sulbic(CA0),FC,fra1(i,CA0,CA1-1),(3,-1,2),via=4.)
+        if i<=CA2: return mezzo(FC,s.carta(CA2),fra1(i,CA1,CA2),(2,2,2),0.,arr=5.)
         if i<=CA3: return s.carta(i)
-        if i<=VB0: return mezzo(s.carta(CA3),FC,fra1(i,CA3,VB0),(2,2,2),0.)
-        if i<=VB1: return mezzo(FC,s.orlo(VB1),fra1(i,VB0+1,VB1),(3,4,2))
+        if i<=VB0: return mezzo(s.carta(CA3),FC,fra1(i,CA3,VB0),(2,2,2),0.,via=5.)
+        if i<=VB1: return mezzo(FC,s.orlo(VB1),fra1(i,VB0+1,VB1),(1,4,2),arr=2.5)
         if i<=VB3: return s.orlo(i)
         fg=lambda k: (lambda u: su_di(s.fo,(3.*(1-u),50.*(1-u)*0+ (0 if k<=FO1 else 7.*liscio(fra1(k,FO1,FO2)))*.5,50.*(1-u)+(0 if k<=FO1 else 7.*liscio(fra1(k,FO1,FO2))))))(passo_u(k,FO0,FO1))
         if i<=FO0: return mezzo(s.orlo(VB3),fg(FO0),fra1(i,VB3,FO0),(0,2,2),.3)
@@ -99,25 +100,25 @@ class Gesti13:
         if i<BAC0:
             if i<=GU1: return mezzo(s.via,s.mostra,fra1(i,GU0,GU1),(1,2,0),0.)
             if i<=GU2: return s.vivo(s.mostra,i)
-            if i<=SC0: return mezzo(s.vivo(s.mostra,GU2),s.manico(SC0,s.h1),fra1(i,GU2,SC0),(3,-2,2),.3)
+            if i<=SC0: return mezzo(s.vivo(s.mostra,GU2),s.manico(SC0,s.h1),fra1(i,GU2,SC0),(3,-2,2),.3,arr=2.)
             if i<=SC2: return s.manico(i,s.h1)
             g=s.manico(SC2,s.h1); ap=(g[0],g[1]+np.array([0,1.2,.6]),g[2]+APRE)
             if i<=SC2+7: u=liscio(fra1(i,SC2,SC2+6)); return g[0],g[1]*(1-u)+ap[1]*u,g[2]*(1-u)+ap[2]*u
             return mezzo(ap,s.orlo(BAC0),fra1(i,SC2+7,BAC0),(1,7,4),0.)
         if i<LAS-6: return s.orlo(i)
-        if i<PRE-2: return mezzo(s.orlo(LAS),P1,fra1(i,LAS-6,PRE-4),(4,3,7))
+        if i<PRE-2: return mezzo(s.orlo(LAS),P1,fra1(i,LAS-6,PRE-4),(3,2,4),arr=4.5,via=2.)
         if i<=LIB+8: return P1
         gT=s.orlo(LIB+34,3.)
-        if i<=LIB+34: return mezzo(P1,gT,fra1(i,LIB+8,LIB+34),(5,3,7))
+        if i<=LIB+34: return mezzo(P1,gT,fra1(i,LIB+8,LIB+34),(3,2,4),via=4.,arr=2.5)
         if i<=SCO-4: return gT
-        if i<=PRO-6: return mezzo(gT,s.manico(PRO-6,s.rollio(PRO-6,s.h2)),fra1(i,SCO-4,PRO-6),(2,5,3))
+        if i<=PRO-6: return mezzo(gT,s.manico(PRO-6,s.rollio(PRO-6,s.h2)),fra1(i,SCO-4,PRO-6),(2,4,3),arr=3.,via=2.)
         if i<=POS: return s.manico(i,s.rollio(i,s.h2))
         if i<GUA: return mezzo(s.manico(POS,s.rollio(POS,s.h2)),s.dito(GUA),fra1(i,POS,GUA),(3,3,3))
         if i<=FGU: return s.dito(i)
-        if i<=AVV0-2: return mezzo(s.dito(FGU),P1,fra1(i,FGU,AVV0-3),(6,0,9))
+        if i<=AVV0-2: return mezzo(s.dito(FGU),P1,fra1(i,FGU,AVV0-3),(4,1,6),arr=4.5)
         if i<=CA3: return P1
-        if i<=VB0+2: return mezzo(P1,s.via,fra1(i,CA3,VB0+2),(3,-1,4))
-        if i<=VB1: return mezzo(s.via,s.orlo(VB1),fra1(i,VB0+2,VB1),(3,4,2))
+        if i<=VB0+2: return mezzo(P1,s.via,fra1(i,CA3,VB0+2),(3,-1,3),via=4.)
+        if i<=VB1: return mezzo(s.via,s.orlo(VB1),fra1(i,VB0+2,VB1),(1,4,2),arr=2.5)
         if i<=VB3: return s.orlo(i)
         return mezzo(s.orlo(VB3),s.via,fra1(i,VB3,VB3+18),(0,0,0),.5)
     # ---------- IL PEZZO IN MEZZO: dopo la spazzola e prima del dito, la sinistra prende la carta e pulisce il filetto e il tubo di mezzo; la destra tiene fermo il bicchiere. j = da 0 a CT
@@ -125,10 +126,10 @@ class Gesti13:
         u=liscio(fra1(j,C3,C4)); t0=fra1(j,C2+1,C3-1)*4 if j<=C3 else fra1(j,C4+1,C5-1)*4; k=min(3,int(t0)); w=liscio(t0-k); a0,a1=(20.,-26.) if k%2==0 else (-26.,20.); a=a0+(a1-a0)*w; y=-(.7*math.sin(math.pi*min(1,t0/4))**2 if j<=C3 else 1.0*t0/4); A=su_di(girad(s.fil,a),(0,y,0)); B=su_di(girad(s.pes,a),(0,y,0)); g=A if u<=0 else B if u>=1 else mezzo(A,B,fra1(j,C3,C4),(1.5,0,1.),.5); return g,a,-43.9*(1-u)-48.9*u+y,4.02*(1-u)+2.32*u
     def inserto(s,j):
         A=s.manico(POS,s.rollio(POS,s.h2)); F=s.via; FC=(s.via[0],s.via[1]+np.array([0,2.,0]),s.fil[2])
-        if j<=C1: return mezzo(A,FC,fra1(j,1,C1),(4,4,3),.8)
-        if j<=C2: return mezzo(FC,s.stro(C2)[0],fra1(j,C1,C2),(3,2,3),0.)
+        if j<=C1: return mezzo(A,FC,fra1(j,1,C1),(2,3,3),.8,via=3.)
+        if j<=C2: return mezzo(FC,s.stro(C2)[0],fra1(j,C1,C2),(3,1,3),0.,arr=5.)
         if j<=C5: return s.stro(j)[0]
-        if j<=C6: return mezzo(s.stro(C5)[0],(s.via[0],s.via[1],s.pes[2]),fra1(j,C5,C6),(4,-2,3),0.)
+        if j<=C6: return mezzo(s.stro(C5)[0],(s.via[0],s.via[1],s.pes[2]),fra1(j,C5,C6),(4,-2,3),0.,via=5.)
         return mezzo((s.via[0],s.via[1],s.pes[2]),s.dito(GUA),fra1(j,C6,CT),(4,4,4),.8)
     # il tempo del filmato intero: t = i fino a POS, poi CT passi di inserto, poi si riprende da POS
     def D(s,t): return s.destra(tempo(t)[0])

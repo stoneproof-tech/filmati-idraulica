@@ -33,7 +33,8 @@ def e13_mh():
         t=k/2.; R,W=PO['R'][h][k],PO['W'][h][k]; v=PO['v'][h][k]; che,sdf=G.che(('right','left')[h],t); q=dict(R=R,W=W,p=_ang13(v,PO['po'][h][k]),E=PO['E'][h][k],Sp=PO['Sp'][h][k]); m=None
         if os.environ.get('SENZA_MANICA'): m=False
         else: m=ST[h].dai(k,W)
-        H[h].metti(q,sdf,m)
+        H[h].metti(q,sdf,m); P=np.c_[H[h].P2[::5,0],-H[h].P2[::5,2],H[h].P2[::5,1]]*.1; cv=bpy.context.scene.camera; Mi=np.array(cv.matrix_world.inverted()); Q_=P@Mi[:3,:3].T+Mi[:3,3]; f_=cv.data.lens/18.; de=-Q_[:,2]; dentro=((de>.1)&(np.abs(Q_[:,0]/de*f_)<1.03)&(np.abs(Q_[:,1]/de*f_*16/9)<1.03)).any()
+        if not dentro: H[h].togli()                        # la mano è fuori dal quadro: il suo braccio non si mostra
         if os.environ.get('MISURE'): print('MANO',k,('destra','sinistra')[h],che,H[h].mis if sdf else '','polso',np.round(PO['po'][h][k]).tolist(),flush=True)
     def anim(k):
         k=int(round(k)); t=k/2.; i,j=_tempo13(t); i=float(i); j=None if j is None else float(j); g,I,_,_=G13.cop(i); S.bic.matrix_world=inB(I)@Matrix.Rotation(-2*math.pi*g,4,'Z')@T4; q=G13.bacinella(i); [setattr(o,'matrix_world',Matrix.Translation((0,-q*.1,0) if i>BAC0_-1 else (0,-9.,-3.))@M) for o,M in zip(bacO,B0)]; sc.matrix_world=cmM(G13.scov(i)@np.diag([1.,G13.CORTO,1.,1.])); pul(fra1(i,PUL_+8,FPU_-6))

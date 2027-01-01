@@ -26,8 +26,8 @@ def res(x,tutto=False):
         for h in (0,1): a,te,li,E,Sp=uno(h,k,L[h][k],y,z,(gr,gl)[h],sposta=dx); fuori=1. if L[h][k][1][2]<58 else .3; e[k,h]=[max(0,te-.95)*60+max(0,(.62 if fuori==1. else .74)-te)*14,a[0]/40*.5*fuori,(a[1]-1)/22*.6*fuori,(max(0,abs(a[0])-32)/5+max(0,abs(a[1]-1)-13)/3.5)*fuori,li*2.2,max(0,y-BORDO(z))*.5+(.35*vede(L[h][k][1],E,Sp) if fuori<1 else 0.),0]; I.append((h,TK[k],a,te,li,E,Sp)) if tutto else None
         e[k,0,6]=(y+46)/14*.2+((gr-85)/40*1.2 if LAT+4<tempo(TK[k])[0]<SCO+4 else 0);       # mentre versa il gomito sta in fuori: il braccio non copre il bicchiere
         e[k,1,6]=dx/8*.4
-    D=(X[2:]-2*X[1:-1]+X[:-2])/SM; V=np.maximum(0,np.abs(np.diff(X[:,2:4],axis=0))-50)/12; r=np.r_[e.ravel(),D.ravel(),V.ravel()]; return (r,I) if tutto else r
-SC=np.array([5.,5.,20.,20.,3.]); SM=np.array([3.,3.5,28.,28.,2.])
+    D=(X[2:]-2*X[1:-1]+X[:-2])/SM; V=np.maximum(0,np.abs(np.diff(X[:,2:4],axis=0))-36)/12; r=np.r_[e.ravel(),D.ravel(),V.ravel()]; return (r,I) if tutto else r
+SC=np.array([5.,5.,20.,20.,3.]); SM=np.array([2.2,2.6,13.,13.,1.5])
 def sparso():
     m=n*14+(n-2)*5+(n-1)*2; S=lil_matrix((m,n*5),dtype=int)
     for k in range(n): S[k*14:(k+1)*14,k*5:(k+1)*5]=1

@@ -24,8 +24,8 @@ class ManoPezzo(ManoVera):
         def giro_f(F): F=np.asarray(F); return np.array([[i for i in f if i>=0][::-1]+[-1]*int((f<0).sum()) for f in F]) if s.sx else F
         gi,fo,pe,st=s.materiali(); n=len(G.R); pal=np.clip(-GU.normali(G.R,G.F)[:,2]*1.6-.15,0,1); pal=np.r_[pal,np.zeros(len(P)-n)]; g=np.c_[rip[:,2],rip[:,0],rip[:,1]]; S1,F2=s.sudd(F,len(P)); P2=S1@P
         if sdf:
-            for _ in range(3): D_,G_=G.pom(P2); P2=P2+np.maximum(0,.002-D_)[:,None]*G_
-            P2=GU.fuori(P2,F2,G.pom)
+            for _ in range(3): D_,G_=G.pom(P2); P2=P2+np.clip(.002-D_,0,.12)[:,None]*G_
+            Pf=GU.fuori(P2,F2,G.pom); dq=Pf-P2; nq=np.linalg.norm(dq,axis=1,keepdims=True); P2=P2+dq*np.minimum(1.,.28/np.maximum(nq,1e-9))      # mai più di 3 mm: se la mano sta ancora arrivando, la gomma non si deforma
         s.P2=w(P2); s.O=[_ogg('mh_guanto',w(P2),giro_f(F2),gi,[('rip_gv','FLOAT_VECTOR',S1@g),('solco_gv','FLOAT',np.zeros(len(P2))),('palmo_gv','FLOAT',S1@pal)])]
         bo,bf=G.bordo_g; br=np.c_[np.tile(rip[G.idx[-1],2],12),np.tile(rip[G.idx[-1],0],12),np.tile(rip[G.idx[-1],1],12)]; s.O.append(_ogg('mh_orlo',w(bo),giro_f(bf),gi,[('rip_gv','FLOAT_VECTOR',br),('solco_gv','FLOAT',np.zeros(len(bo))),('palmo_gv','FLOAT',np.zeros(len(bo)))],sub=1)); de,df=G.dentro; s.O.append(_ogg('mh_fodera',w(de),giro_f(df),fo,sub=1))
         u=M.R@M.fa; f_=[f for f in M.F if u[f].min()>3.0 and u[f].max()<16.0]; us=np.unique(f_); nu=np.full(len(M.R),-1); nu[us]=np.arange(len(us)); rp=np.c_[M.R[us,1],u[us],M.R[us,2]]*.1; an=np.abs(np.arctan2(M.R[us,1],-M.R[us,2]))/math.pi; x_=np.clip((u[us]-13.2)/1.9,0,1); x_=x_*x_*(3-2*x_); fx=G.fr[-1]@G.u0; c_=np.outer(G.PE[us]@fx,fx); ce=(G.PE[us]-c_).mean(0); PB=c_+ce+(G.PE[us]-c_-ce)*(1-.17*x_)[:,None]
