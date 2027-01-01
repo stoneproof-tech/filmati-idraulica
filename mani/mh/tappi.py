@@ -24,7 +24,7 @@ def dita_(q):                                              # q=0 presa, q=1 mano
 def dove(lato,t):                                          # -> dizionario: K, pom (cima del pomello, o dove sarebbe), aperta, fa, sp, tieni, acqua
     c=CHI[lato]; t=t-RIT[lato]; X=np.array([c['x'],0,0]); lat=.7*math.sin(t*1.7+(1. if lato=='left' else 0.))*.35
     if t<T['tira']:                                        # arriva: da sotto il quadro, sopra la vasca, giù dritta sul pomello
-        A=np.array([5.,9.,64.]); B=np.array([.6,5.5,7.]); u=s5(fr_(t,T['entra'],T['sopra']+.55)); v=s5(fr_(t,T['sopra']-.15,T['giu']))
+        A=np.array([5.,9.,60.]); B=np.array([.6,5.5,7.]); u=s5(fr_(t,T['entra'],T['sopra']+.55)); v=s5(fr_(t,T['sopra']-.15,T['giu']))
         pom=A*(1-u)+B*u; pom=pom*(1-v)+P0*v if v>0 else pom; pom[1]+=2.2*math.sin(math.pi*u)*(1-v); kh=ss((pom[1]+17.2)/22.); K=slerpR(c['K0'],slerpR(c['Km'],KY(0,8,-6),.5),kh); q=1-ss(fr_(t,T['chiude0'],T['chiude'])); g=ss(kh*1.02); tieni=False
         fa=slv(c['f0'],c['fm'],g); sp=slv(c['s0'],c['sm'],g)
     elif t<T['porta']:                                     # il tappo si stacca piano, poi sale dritto
@@ -41,8 +41,17 @@ def tappo(lato,t):                                         # il tappo: fermo nel
     if tt<T['tira']: return CHI[lato]['K0'],P0+np.array([CHI[lato]['x'],0,0])
     if tt<T['apre0']: return d['K'],d['pom']
     return CHI[lato]['K1'],P1+np.array([CHI[lato]['x'],0,0])
+# IL CORPO (ordine dell'1/1/2027, 15:17: «le braccia nascono da un corpo»): un busto solo, due spalle a distanza vera, braccio e avambraccio sempre lunghi uguali. Il busto si china per arrivare in fondo alla vasca, poi si raddrizza.
+SPALLE,OMERO,AVAMB=37.,33.,26.2; MEZZO=-18.5               # cm: fra una spalla e l'altra; dalla spalla al gomito; dal gomito al polso. MEZZO: dove sta il petto (x), in mezzo alle due vasche
+BUSTO=[(0.0, 33.91, 156.32, 143.13, 142.15), (0.6, 37.09, 123.7, 141.82, 152.81), (1.0, 38.42, 102.03, 138.7, 160.42), (1.25, 38.44, 86.51, 133.68, 159.6), (1.5, 34.07, 71.84, 95.66, 159.57), (1.75, 28.38, 62.26, 57.0, 119.61), (2.0, 22.62, 56.25, 18.83, 62.27), (2.25, 14.81, 53.58, 26.82, 22.79), (3.1, 11.96, 52.5, 26.52, 22.79), (3.45, 13.06, 53.63, 27.13, 23.03), (3.8, 13.12, 57.41, 24.94, 23.88), (4.15, 13.75, 63.67, 77.36, 76.9), (4.5, 18.61, 65.88, 131.0, 130.99), (5.0, 26.25, 66.19, 130.87, 149.2), (5.4, 27.13, 64.99, 139.23, 144.41), (6.0, 32.7, 71.48, 140.17, 151.26), (6.6, 37.32, 81.93, 131.57, 133.21), (7.2, 37.09, 85.31, 129.48, 131.08), (7.8, 39.01, 83.17, 131.53, 137.49), (8.2, 43.37, 90.66, 146.3, 132.76), (8.6, 42.49, 113.89, 155.07, 144.96), (9.1, 39.68, 135.41, 155.34, 155.13)]      # secondi, altezza delle spalle, distanza (z), da che parte va il gomito destro e il sinistro (0 = in su, 90 = in fuori, 180 = in giù). Trovato da busto.py
+from scipy.interpolate import PchipInterpolator as _P
+_B=_P([b[0] for b in BUSTO],np.array([b[1:] for b in BUSTO]))
+def spalla(lato,t): y,z,gd,gs=_B(min(max(t,0.),BUSTO[-1][0])); g=gd if lato=='right' else gs; return np.array([MEZZO+SPALLE/2 if lato=='right' else -(MEZZO-SPALLE/2),y,z]),g      # la sinistra è allo specchio: x cambiata di segno
+def gomito(W,Sp,g):                                        # due ossa di lunghezza fissa: dove sta il gomito
+    v=Sp-W; d=min(np.linalg.norm(v),OMERO+AVAMB-.15); l=nz(v); a=(AVAMB**2-OMERO**2+d*d)/(2*d); h=math.sqrt(max(0.,AVAMB**2-a*a)); su=np.array([0,1.,0]); su=nz(su-l*(su@l)); fu=np.array([1.,0,0]); fu=nz(fu-l*(fu@l)-su*(fu@su)); q=math.radians(g); return W+l*a+h*(math.cos(q)*su+math.sin(q)*fu),np.linalg.norm(v)
 def braccio(M,lato,t,x0=(0,0)):                            # il polso, il gomito, la spalla. W=polso; E=gomito; S=verso la spalla; do=dorso
-    d=dove(lato,t); R=d['K']@RG; fl,de=polso_da(M,R.T@d['fa'],x0); W=d['K']@TG+d['pom']; p=dita_(d['aperta']); p['polso']=(float(fl),float(de),0.); RT=M.matrici(p); j=M.oss.index('lowerarm02'); fv=R@(RT[0][j]@M.fa); d.update(R=R,p=p,W=W,E=W+fv*26.2,S=W+fv*26.2+d['sp']*50.,do=R@(RT[0][j]@np.array([0,0,1.])),polso=(fl,de)); return d
+    d=dove(lato,t); R=d['K']@RG; W=d['K']@TG+d['pom']; Sp,g=spalla(lato,t); E,di=gomito(W,Sp,g); fa=nz(E-W); fl,de=polso_da(M,R.T@fa,x0); p=dita_(d['aperta']); p['polso']=(float(fl),float(de),0.); RT=M.matrici(p); j=M.oss.index('lowerarm02'); fv=R@(RT[0][j]@M.fa)
+    d.update(R=R,p=p,W=W,E=W+fv*AVAMB,S=E+nz(Sp-E)*50.,Sp=Sp,tende=di/(OMERO+AVAMB),do=R@(RT[0][j]@np.array([0,0,1.])),polso=(fl,de)); return d
 def tempi(): return np.arange(0,T['fine'],1/FPS_)
 if __name__=='__main__':
     M=Mano(1); np.set_printoptions(precision=1,suppress=True); BORDO=np.array([20.2,.3])

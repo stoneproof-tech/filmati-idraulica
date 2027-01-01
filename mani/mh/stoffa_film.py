@@ -1,6 +1,6 @@
 # LA MANICA DI UN BRACCIO PER TUTTO IL FILMATO: una simulazione sola, così le pieghe si muovono davvero.   python3 stoffa_film.py right|left ESCE.npz [passi massimi]
 # prima la manica viene tirata su (fuori dal quadro), poi il braccio fa tutti i suoi movimenti e la stoffa lo segue
-import sys,time,struct; sys.path.insert(0,'/home/claude/corso/mani/mh'); from tappi import *; import bpy
+import sys,time,struct,os; sys.path.insert(0,'/home/claude/corso/mani/mh'); from tappi import *; import bpy
 LATO,ESCE=sys.argv[1],sys.argv[2]; MAXP=int(sys.argv[3]) if len(sys.argv)>3 else 10**6
 SU,LUNG,NT,PAS,GIU,PRE,MUOVI=15.4,50.,100,.36,9.5,40,26; seme=7 if LATO=='right' else 11
 def strada(W,E,S,su,lung,passo):
@@ -23,6 +23,9 @@ N=min(len(D),MAXP); A=[];B=[]
 for k in range(PRE): g=GIU*(1-ss((k-1)/(MUOVI-1))); B.append(sta(*D[0],g)); A.append(braccio_t(*D[0]))
 for k in range(N): B.append(sta(*D[k],0.)); A.append(braccio_t(*D[k]))
 B[0]=B[0]+rg.normal(0,.03,B[0].shape)
+if os.environ.get('SOLO_BASE'):                          # senza simulazione: serve solo per guardare in fretta dove stanno le braccia
+    OUT=np.array([b.reshape(-1,3) for b in B[PRE:]],np.float32); m_=n; ix=np.arange(m_*NT).reshape(m_,NT); j2=np.roll(np.arange(NT),-1); F=np.stack([ix[:-1],ix[1:],ix[1:][:,j2],ix[:-1][:,j2]],-1).reshape(-1,4); x=np.arange(n)*PAS; rip=np.stack([np.repeat((5*np.cos(th))[None],n,0),np.repeat(x[:,None],NT,1),np.repeat((5*np.sin(th))[None],n,0)],-1).reshape(-1,3)
+    mi=OUT.min((0,1)); ma=OUT.max((0,1)); I=np.round((OUT-mi)/(ma-mi)*65535).astype(np.uint16); dI=I.copy(); dI[1:]=I[1:]-I[:-1]; np.savez_compressed(ESCE,I=dI,mi=mi,ma=ma,F=F,rip=rip,n=n,nt=NT,t=np.array(TT[:N]),W=np.array([a[0] for a in D[:N]])); print('base fatta'); sys.exit()
 bb=lambda P: np.c_[P.reshape(-1,3)[:,0],-P.reshape(-1,3)[:,2],P.reshape(-1,3)[:,1]]*.1
 def pc2(file,L):
     with open(file,'wb') as f:
@@ -35,12 +38,16 @@ def ob(nome,V,nt):
 def segue(o,file): m=o.modifiers.new('p','MESH_CACHE'); m.cache_format='PC2'; m.filepath=file; m.frame_start=1.; m.play_mode='SCENE'; m.deform_mode='OVERWRITE'; m.forward_axis='POS_Y'; m.up_axis='POS_Z'; m.interpolation='LINEAR'
 br,_,_=ob('braccio',A[0],44); segue(br,FA); br.modifiers.new('c','COLLISION'); br.collision.thickness_outer=.010; br.collision.cloth_friction=2.; br.collision.use_culling=False; br.collision.damping=.4
 o,ix,F=ob('manica',B[0],NT); segue(o,FB); vg=o.vertex_groups.new(name='fermi'); vg.add(ix[-3:].ravel().tolist(),1.,'REPLACE'); vg.add(ix[0].tolist(),1.,'REPLACE'); vg.add(ix[1].tolist(),.6,'REPLACE')
-m=o.modifiers.new('s','CLOTH'); q=m.settings; q.quality=8; q.mass=.12; q.air_damping=1.5; q.tension_stiffness=q.compression_stiffness=36.; q.shear_stiffness=9.; q.bending_stiffness=.35; q.tension_damping=q.compression_damping=5.; q.shear_damping=4.; q.bending_damping=.5; q.vertex_group_mass='fermi'; q.pin_stiffness=1.
-c=m.collision_settings; c.use_collision=True; c.distance_min=.011; c.collision_quality=3; c.use_self_collision=True; c.self_distance_min=.012; m.point_cache.frame_start=1; m.point_cache.frame_end=PRE+N
+m=o.modifiers.new('s','CLOTH'); q=m.settings; q.quality=14; q.mass=.12; q.air_damping=1.5; q.tension_stiffness=q.compression_stiffness=36.; q.shear_stiffness=9.; q.bending_stiffness=.35; q.tension_damping=q.compression_damping=5.; q.shear_damping=4.; q.bending_damping=.5; q.vertex_group_mass='fermi'; q.pin_stiffness=1.
+c=m.collision_settings; c.use_collision=True; c.distance_min=.011; c.collision_quality=5; c.use_self_collision=True; c.self_distance_min=.012; m.point_cache.frame_start=1; m.point_cache.frame_end=PRE+N
 t=time.time(); OUT=[]
 for k in range(1,PRE+N+1):
     C.frame_set(k)
     if k>PRE: dg=bpy.context.evaluated_depsgraph_get(); ev=o.evaluated_get(dg); me=ev.to_mesh(); V=np.empty(len(me.vertices)*3,np.float32); me.vertices.foreach_get('co',V); V=V.reshape(-1,3); OUT.append(np.c_[V[:,0],V[:,2],-V[:,1]]*10.); ev.to_mesh_clear()
     if k%20==0: print(LATO,k,'/',PRE+N,round(time.time()-t),'s',flush=True)
-OUT=np.array(OUT,np.float32); x=np.arange(n)*PAS; rm=5.; rip=np.stack([np.repeat((rm*np.cos(th))[None],n,0),np.repeat(x[:,None],NT,1),np.repeat((rm*np.sin(th))[None],n,0)],-1).reshape(-1,3)
-mi=OUT.min((0,1)); ma=OUT.max((0,1)); I=np.round((OUT-mi)/(ma-mi)*65535).astype(np.uint16); dI=I.copy(); dI[1:]=I[1:]-I[:-1]; np.savez_compressed(ESCE,I=dI,mi=mi,ma=ma,F=F,rip=rip,n=n,nt=NT,t=np.array(TT[:N])); import os; [os.remove(x) for x in (FA,FB)]; print(LATO,'fatto',round(time.time()-t),'s',I.shape,round(os.path.getsize(ESCE)/1e6,1),'MB')
+OUT=np.array(OUT,np.float32)
+for k in range(0,len(OUT),3):                              # la stoffa è ancora tutta fuori dal braccio?
+    f,Q_,ce,fr=strada(D[k][0],D[k][1],D[k][2],0.,SU+LUNG+6,.7); b=rb(Q_); dd=np.linalg.norm(OUT[k][::7,None]-ce[None],axis=-1); j=dd.argmin(1); m=(dd[np.arange(len(j)),j]-b[j]); dentro=int((m<-.35).sum())
+    if dentro>3: print(LATO,'DENTRO IL BRACCIO al fotogramma',k,dentro,'punti, il peggiore',round(float(m.min()),2),'cm',flush=True)
+x=np.arange(n)*PAS; rm=5.; rip=np.stack([np.repeat((rm*np.cos(th))[None],n,0),np.repeat(x[:,None],NT,1),np.repeat((rm*np.sin(th))[None],n,0)],-1).reshape(-1,3)
+mi=OUT.min((0,1)); ma=OUT.max((0,1)); I=np.round((OUT-mi)/(ma-mi)*65535).astype(np.uint16); dI=I.copy(); dI[1:]=I[1:]-I[:-1]; np.savez_compressed(ESCE,I=dI,mi=mi,ma=ma,F=F,rip=rip,n=n,nt=NT,t=np.array(TT[:N]),W=np.array([a[0] for a in D[:N]])); [os.remove(x) for x in (FA,FB)]; print(LATO,'fatto',round(time.time()-t),'s',I.shape,round(os.path.getsize(ESCE)/1e6,1),'MB')
