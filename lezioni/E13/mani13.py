@@ -4,9 +4,17 @@ def pom_gen(sdf,R,t):                                      # il pezzo visto dall
     def f(X): Y=np.asarray(X)@R.T+t; D=sdf(Y); G=PG.grad(sdf,Y); return D,G@R
     return f
 _th=np.linspace(0,2*math.pi,100,endpoint=False)
-def manica_base(W,E,S,do,su=15.4,lung=50.,passo=.36,giu=9.5,nt=100):      # la manica ferma, senza simulazione (per le prove)
-    f=_nz(E-W); g=_nz(S-E); L=np.linalg.norm(E-W); Q=np.arange(0,lung,passo); an=math.acos(np.clip(f@g,-1,1)); ax=_nz(np.cross(f,g)) if an>1e-3 else _nz(np.cross(f,[.3,.5,.8])); e=np.array([TP.ss((su+q-L+5.)/10.) for q in Q]); fr=[_rot(ax,math.degrees(an)*x) for x in e]; ce=[W+f*su]
-    for k in range(1,len(Q)): ce.append(ce[-1]+(fr[k]@f+fr[k-1]@f)/2*passo)
+PETTO=_nz((-.62,-.30,.72))                                 # dalla spalla verso il petto (come mano destra): la manica non finisce nel vuoto
+def strada3(W,E,Sp,su,lung,passo):                         # polso -> gomito -> spalla -> petto, con le curve morbide
+    f,g=_nz(E-W),_nz(Sp-E); L1=np.linalg.norm(E-W); L2=np.linalg.norm(Sp-E); Q=np.arange(0,lung,passo); fr=[]; d=[]
+    def gira(a,b): an=math.acos(np.clip(a@b,-1,1)); ax=_nz(np.cross(a,b)) if 1e-3<an<math.pi-1e-3 else _nz(np.cross(a,[.3,.5,.8])); return lambda x: _rot(ax,math.degrees(an)*x) if x>1e-6 else np.eye(3)
+    r1,r2=gira(f,g),gira(g,PETTO)
+    for q in Q: a=TP.ss((su+q-L1+5.)/10.); b=TP.ss((su+q-L1-L2+4.)/9.); M=r2(b)@r1(a); fr.append(M); d.append(M@f)
+    ce=[W+f*su]
+    for k in range(1,len(Q)): ce.append(ce[-1]+(d[k]+d[k-1])/2*passo)
+    return f,Q,np.array(ce),fr
+def manica_base(W,E,Sp,do,su=15.4,lung=56.,passo=.36,giu=9.5,nt=100):      # la manica ferma, senza simulazione (per le prove)
+    f,Q,ce,fr=strada3(W,E,Sp,su,lung,passo)
     ce=np.array(ce); n=int(round((lung+giu)/passo)); kf=np.minimum(np.round(np.linspace(0,len(Q)-1,n)).astype(int),len(Q)-1); kf[:7]=np.arange(7); rr=np.interp(su+Q,[6,10,14,17,22,26,30,40,60],[4.2,4.35,4.6,4.95,5.4,5.55,5.55,5.7,6.1]); z0=_nz(do-f*(do@f)); y0=np.cross(z0,f)
     V=np.array([ce[k]+np.outer(np.cos(_th)*rr[k],fr[k]@y0)+np.outer(np.sin(_th)*rr[k],fr[k]@z0) for k in kf]); ix=np.arange(n*nt).reshape(n,nt); j2=np.roll(np.arange(nt),-1); F=np.stack([ix[:-1],ix[1:],ix[1:][:,j2],ix[:-1][:,j2]],-1).reshape(-1,4); x=np.arange(n)*passo; rip=np.stack([np.repeat((5*np.cos(_th))[None],n,0),np.repeat(x[:,None],nt,1),np.repeat((5*np.sin(_th))[None],n,0)],-1).reshape(-1,3); return V.reshape(-1,3),F,rip,n,nt
 class ManoPezzo(ManoVera):
