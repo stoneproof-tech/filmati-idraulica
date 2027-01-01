@@ -10851,25 +10851,219 @@
 "n": 1,
 "peso": 560
 }
+],
+"1540": [
+{
+"nome": "s13g00",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 NOME=s13g00 SOLI=0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g00"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1541": [
+{
+"nome": "s13g01",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 NOME=s13g01 SOLI=9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g01"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1542": [
+{
+"nome": "s13g02",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 NOME=s13g02 SOLI=18,18.5,19,19.5,20,20.5,21,21.5,22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g02"
+],
+"n": 19,
+"peso": 380
+}
+],
+"1543": [
+{
+"nome": "s13g03",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 NOME=s13g03 SOLI=27.5,28,28.5,29,29.5,30,30.5,31,31.5,32,32.5,33,33.5,34,34.5,35,35.5,36 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g03"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1544": [
+{
+"nome": "s13g04",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 NOME=s13g04 SOLI=36.5,37,37.5,38,38.5,39,39.5,40,40.5,41,41.5,42,42.5,43,43.5,44,44.5,45 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g04"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1545": [
+{
+"nome": "s13g10",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su NOME=s13g10 SOLI=0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g10"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1546": [
+{
+"nome": "s13g11",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su NOME=s13g11 SOLI=9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g11"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1547": [
+{
+"nome": "s13g12",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su NOME=s13g12 SOLI=18,18.5,19,19.5,20,20.5,21,21.5,22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g12"
+],
+"n": 19,
+"peso": 380
+}
+],
+"1548": [
+{
+"nome": "s13g13",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su NOME=s13g13 SOLI=27.5,28,28.5,29,29.5,30,30.5,31,31.5,32,32.5,33,33.5,34,34.5,35,35.5,36 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g13"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1549": [
+{
+"nome": "s13g14",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su NOME=s13g14 SOLI=36.5,37,37.5,38,38.5,39,39.5,40,40.5,41,41.5,42,42.5,43,43.5,44,44.5,45 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g14"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1550": [
+{
+"nome": "s13g20",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu NOME=s13g20 SOLI=0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g20"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1551": [
+{
+"nome": "s13g21",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu NOME=s13g21 SOLI=9,9.5,10,10.5,11,11.5,12,12.5,13,13.5,14,14.5,15,15.5,16,16.5,17,17.5 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g21"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1552": [
+{
+"nome": "s13g22",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu NOME=s13g22 SOLI=18,18.5,19,19.5,20,20.5,21,21.5,22,22.5,23,23.5,24,24.5,25,25.5,26,26.5,27 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g22"
+],
+"n": 19,
+"peso": 380
+}
+],
+"1553": [
+{
+"nome": "s13g23",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu NOME=s13g23 SOLI=27.5,28,28.5,29,29.5,30,30.5,31,31.5,32,32.5,33,33.5,34,34.5,35,35.5,36 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g23"
+],
+"n": 18,
+"peso": 360
+}
+],
+"1554": [
+{
+"nome": "s13g24",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu NOME=s13g24 SOLI=36.5,37,37.5,38,38.5,39,39.5,40,40.5,41,41.5,42,42.5,43,43.5,44,44.5,45 RIS=1280x720 CAMPI=40 CONSEGNATA=1 VERO=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E13/gru13.py",
+"cartelle": [
+"s13g24"
+],
+"n": 18,
+"peso": 360
+}
 ]
 },
 "avvia": [
-"1500",
-"1501",
-"1502",
-"1503",
-"1504",
-"1505",
-"1506",
-"1507",
-"1508",
-"1509",
-"1510",
-"1511",
-"1512",
-"1513",
-"1514",
-"1515"
+"1540",
+"1541",
+"1542",
+"1543",
+"1544",
+"1545",
+"1546",
+"1547",
+"1548",
+"1549",
+"1550",
+"1551",
+"1552",
+"1553",
+"1554"
 ],
 "giro": 1
 }
