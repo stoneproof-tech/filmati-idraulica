@@ -45,15 +45,18 @@ def orlo(M,Sp,zc=(4.,8.),inc=(25,38),parla='orlo',vol=(0.,)):
                 xh=np.array([0.,-math.sin(math.radians(i_)),-math.cos(math.radians(i_))]); R=rot((0,1,0),v)@np.c_[xh,np.cross((1.,0,0),xh),(1.,0,0)]; T=np.array([18.2,-65.,z-4.])-R@np.array([15.5,0,0]); T=appoggia_palmo(M,ORLO,R,T+[3.5,0,0],(-1.,0,0),fin=7.)+np.array([.9,0,0]); b=braccio_a(M,R,T,Sp); p=chiudi(M,ORLO,R,T,AP,dita='imagp'); p['polso']=(float(np.clip(b[2][0],-35,35)),float(np.clip(b[2][1],-16,16)),0.)
                 co,R1,T1,p1,x=M.risolvi_g(ORLO,R,T,vettore(p),NO,dita='pimag',palmo=0.,opp=1.2,giri=40,evita=PAV,fa=b[3],kfa=1.5,knat=.9,kn=.3); b1=braccio_a(M,R1,T1,Sp); q=M.controlla(ORLO,R1,T1,p1); O.append((co+b1[0],(i_,z),R1,T1,p1,q,b1,0)); print(parla,i_,z,'costo',round(co,2),'braccio',round(b1[0],2),q,'polso',b1[2],'gomito',b1[1],'W',T1,{k:np.array(w) for k,w in p1.items() if k in 'pimag'},flush=True)
     O.sort(key=lambda o:o[0]); return O
+SOTTO=giri([(0,-40.45),(9.5,-40.45),(9.5,-33.),(0,-33.)])      # zona vietata alla mano che gira il bicchiere: il dado e il tubo d'uscita stanno subito sopra
+TUBO=cilindro(1.96,-48.6,-40.)                            # il tubo di mezzo vero
+CARTAL=giri([(0,-5.2),(4.55,-5.2),(4.95,-4.),(4.95,4.),(4.5,5.2),(4.5,5.55),(9.5,5.55),(9.5,12.),(0,12.)])      # la carta, e sopra la carta la ghiera e l'uscita
 FILETTO=giri([(0,-48.),(4.02,-48.),(4.02,-39.),(0,-39.)])   # la carta attorno al filetto in fondo al corpo, e poi attorno al tubo di mezzo
 PESCA=giri([(0,-53.),(2.32,-53.),(2.32,-44.5),(0,-44.5)])
 if __name__=='__main__':
     import os; np.set_printoptions(precision=1,suppress=True); M=PresaG(1); F='/home/claude/corso/mani/mh/prese13.pkl'; G=pickle.load(open(F,'rb')) if os.path.exists(F) else {}; che=sys.argv[1:]
-    if 'bic' in che: G['bic']=presa(M,BIC,(0,-46.4,0),np.array([18.5,-41.,58.]),evita=CORPO,parla='bic'); pickle.dump(G,open(F,'wb'))
+    if 'bic' in che: G['bic']=sum([presa(M,BIC,(0,y,0),np.array([18.5,-41.,58.]),evita=unione(CORPO,SOTTO),parla=f'bic {y}',ya=(0,20,40)) for y in (-46.9,-47.9)],[]); G['bic'].sort(key=lambda o:o[0]+12*max(0,.1-o[7])); pickle.dump(G,open(F,'wb'))
     if 'corpo' in che: G['corpo']=presa(M,CORPO,(0,-37.6,0),np.array([18.5,-41.,58.]),evita=unione(USC,SOPRA,BIC),parla='corpo'); pickle.dump(G,open(F,'wb'))
     if 'scov' in che: G['scov']=presa(M,MANICO,(0,0,0),np.array([18.5,-41.,58.])-np.array([0,-46,0]),nat=NS,dz=7.4,ya=(20,40),r=1.,parla='scov',palmo=.8); pickle.dump(G,open(F,'wb'))
-    if 'carta' in che: G['carta']=presa(M,CARTA,(0,0,0),np.array([18.5,5.,58.]),parla='carta',ya=(0,20,40)); pickle.dump(G,open(F,'wb'))
+    if 'carta' in che: G['carta']=sum([presa(M,CARTA,(0,y,0),np.array([18.5,5.,58.]),evita=CARTAL,parla=f'carta {y}',ya=(0,20,40)) for y in (-.6,-1.6)],[]); G['carta'].sort(key=lambda o:o[0]+12*max(0,.1-o[7])); pickle.dump(G,open(F,'wb'))
     if 'orlo' in che: G['orlo']=orlo(M,np.array([18.5,-42.,68.])); pickle.dump(G,open(F,'wb'))
     if 'foglio' in che: G['foglio']=foglio(M,np.array([18.5,-46.,66.])); pickle.dump(G,open(F,'wb'))
     if 'filetto' in che: G['filetto']=presa(M,FILETTO,(0,-43.9,0),np.array([18.5,-44.,58.]),evita=unione(USC,CORPO),parla='filetto',ya=(0,20,40)); pickle.dump(G,open(F,'wb'))
-    if 'pesca' in che: G['pesca']=presa(M,PESCA,(0,-48.9,0),np.array([18.5,-44.,58.]),evita=CORPO,parla='pesca',ya=(0,20,40)); pickle.dump(G,open(F,'wb'))
+    if 'pesca' in che: G['pesca']=presa(M,PESCA,(0,-49.4,0),np.array([18.5,-44.,58.]),evita=unione(CORPO,cilindro(2.05,-53.,-40.)),parla='pesca',ya=(0,20,40),inc=float(os.environ.get('INC','0'))); G['pesca'].sort(key=lambda o:o[0]+12*max(0,.1-o[7])); pickle.dump(G,open(F,'wb'))

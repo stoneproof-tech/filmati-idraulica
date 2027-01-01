@@ -4,14 +4,18 @@ import gesti13 as G13
 from gesti13 import ang_ as _ang13, tempo as _tempo13
 POSE13='/home/claude/corso/mani/mh/pose13.npz'
 NF13=int(round((TOT_-1+G13.CT-(G13.GUAi-G13.POSi))*2))+1    # quanti fotogrammi ha tutta la ripresa
-class Tratti13:                                            # le maniche calcolate a tratti (mani/mh/stoffa13.py): manica13_right_0288.npz …
-    def __init__(s,lato): import glob; s.f=sorted(glob.glob(f'/home/claude/corso/lezioni/E13/manica13_{lato}_*.npz')); s.k=[int(x[-8:-4]) for x in s.f]; s.n=None
+class Tratti13:                                            # le maniche calcolate a tratti (mani/mh/stoffa13.py): manica13_right_0288.npz … Dove due tratti si sovrappongono si passa dall'uno all'altro piano piano
+    def __init__(s,lato): import glob; s.f=sorted(glob.glob(f'/home/claude/corso/lezioni/E13/manica13_{lato}_*.npz')); s.k=[int(x[-8:-4]) for x in s.f]; s.c={}; s.N=[int(np.load(f)['nf']) if 'nf' in np.load(f).files else len(np.load(f)['I']) for f in s.f]
+    def _v(s,j,k):
+        if j not in s.c: Z=np.load(s.f[j]); [s.c.pop(q) for q in list(s.c)[:-1]]; s.c[j]=(np.cumsum(Z['I'].astype(np.int64),axis=0)%65536).astype(np.uint16),{q:Z[q] for q in ('mi','ma','F','rip','n','nt')}
+        I,Z=s.c[j]; return I[k-s.k[j]]/65535.*(Z['ma']-Z['mi'])+Z['mi'],Z
     def dai(s,k,W):
-        j=max([i for i,a in enumerate(s.k) if a<=k],default=None)
-        if j is None: return None
-        if s.n!=j: Z=np.load(s.f[j]); s.I=np.cumsum(Z['I'].astype(np.int64),axis=0)%65536; s.Z={q:Z[q] for q in ('mi','ma','F','rip','n','nt')}; s.n=j
-        if k-s.k[j]>=len(s.I): return None
-        return s.I[k-s.k[j]]/65535.*(s.Z['ma']-s.Z['mi'])+s.Z['mi']+np.asarray(W),s.Z['F'],s.Z['rip'],int(s.Z['n']),int(s.Z['nt'])
+        L=[j for j,a in enumerate(s.k) if a<=k<a+s.N[j]]
+        if not L: return None
+        V,Z=s._v(L[-1],k)
+        if len(L)>1:
+            a=s.k[L[-1]]; b=s.k[L[-2]]+s.N[L[-2]]; e=min(1.,max(0.,(k-a-10)/max(1.,b-a-11))); e=e*e*(3-2*e); V=V*e+s._v(L[-2],k)[0]*(1-e)      # i primi 10 fotogrammi la stoffa nuova si assesta
+        return V+np.asarray(W),Z['F'],Z['rip'],int(Z['n']),int(Z['nt'])
 class AcquaQ(FX.AcquaF):                                    # l'acqua a 24 fotogrammi al secondo, schiacciata (acqua/flussi/*q)
     def posa(s,k):
         q=FX.D+f'{s.n}/p{int(k):04d}.npz'; o=s.o

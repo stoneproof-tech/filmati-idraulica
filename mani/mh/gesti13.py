@@ -57,6 +57,7 @@ class Gesti13:
         if os.path.exists(F): s.__dict__.update(pickle.load(open(F,'rb')))
         else:
             s.h2=s.scegli_roll(); s.h1=(0,s.h2[0]); s.psiC=s.scegli_carta(); s.dit=s.cerca_dito(); pickle.dump(dict(h1=s.h1,h2=s.h2,psiC=s.psiC,dit=s.dit),open(F,'wb'))
+        F='/home/claude/corso/mani/mh/passa13.pkl'; s.PAS=pickle.load(open(F,'rb')) if os.path.exists(F) else {}
         if parla: print('scovolino porta',s.h1[:2],'pulisce',s.h2[:2],'carta',s.psiC,'dito',s.dit[3:])
     def manico(s,i,h):                                     # la mano sinistra sul manico dello scovolino
         fl,a=h[:2]; A=spe(scov(i)); c=A[:3,:3]@np.array([0,MAN,0])+A[:3,3]; g=s.sc if not fl else girad(s.sc,180,(0,0,0),(1,0,0)); g=girad(g,a); return A[:3,:3]@g[0],A[:3,:3]@g[1]+c,g[2]
@@ -132,8 +133,12 @@ class Gesti13:
         if j<=C6: return mezzo(s.stro(C5)[0],(s.via[0],s.via[1],s.pes[2]),fra1(j,C5,C6),(4,-2,3),0.,via=5.)
         return mezzo((s.via[0],s.via[1],s.pes[2]),s.dito(GUA),fra1(j,C6,CT),(4,4,4),.8)
     # il tempo del filmato intero: t = i fino a POS, poi CT passi di inserto, poi si riprende da POS
-    def D(s,t): return s.destra(tempo(t)[0])
-    def S(s,t): i,j=tempo(t); return s.inserto(j) if j is not None else s.sinistra(i)
+    def devia(s,lato,t,g):                                 # la deviazione calcolata da passa13.py: la mano gira attorno ai pezzi invece di attraversarli
+        for a,b,C in s.PAS.get(lato,()):
+            if a<t<b: k=(t-a)/(b-a); f=lambda p,c,d: liscio((k-p)/(c-p)) if k<c else liscio((d-k)/(d-c)); return g[0],g[1]+np.array([f(0,.22,.5),f(.15,.5,.85),f(.5,.78,1.)])@C,g[2]
+        return g
+    def D(s,t): return s.devia('right',t,s.destra(tempo(t)[0]))
+    def S(s,t): i,j=tempo(t); return s.devia('left',t,s.inserto(j) if j is not None else s.sinistra(i))
     def carta_dove(s,t):                                   # il tampone di carta: matrice (scena vera), raggio; None = non c'è
         i,j=tempo(t)
         if j is not None:

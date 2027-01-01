@@ -10610,25 +10610,266 @@
 "n": 21,
 "peso": 210
 }
+],
+"1500": [
+{
+"nome": "man13_left_1592",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_1592 && python3 /home/claude/corso/mani/mh/stoffa13.py left 1592 1941 $PWD/fot/man13_left_1592/m.npz && touch fot/man13_left_1592/0000.jpg",
+"cartelle": [
+"man13_left_1592"
+],
+"n": 1,
+"peso": 3490
+}
+],
+"1501": [
+{
+"nome": "man13_right_0569",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_0569 && python3 /home/claude/corso/mani/mh/stoffa13.py right 569 903 $PWD/fot/man13_right_0569/m.npz && touch fot/man13_right_0569/0000.jpg",
+"cartelle": [
+"man13_right_0569"
+],
+"n": 1,
+"peso": 3340
+}
+],
+"1502": [
+{
+"nome": "man13_right_1449",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_1449 && python3 /home/claude/corso/mani/mh/stoffa13.py right 1449 1783 $PWD/fot/man13_right_1449/m.npz && touch fot/man13_right_1449/0000.jpg",
+"cartelle": [
+"man13_right_1449"
+],
+"n": 1,
+"peso": 3340
+}
+],
+"1503": [
+{
+"nome": "man13_right_0276",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_0276 && python3 /home/claude/corso/mani/mh/stoffa13.py right 276 609 $PWD/fot/man13_right_0276/m.npz && touch fot/man13_right_0276/0000.jpg",
+"cartelle": [
+"man13_right_0276"
+],
+"n": 1,
+"peso": 3330
+}
+],
+"1504": [
+{
+"nome": "man13_right_0863",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_0863 && python3 /home/claude/corso/mani/mh/stoffa13.py right 863 1196 $PWD/fot/man13_right_0863/m.npz && touch fot/man13_right_0863/0000.jpg",
+"cartelle": [
+"man13_right_0863"
+],
+"n": 1,
+"peso": 3330
+}
+],
+"1505": [
+{
+"nome": "man13_right_1156",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_1156 && python3 /home/claude/corso/mani/mh/stoffa13.py right 1156 1489 $PWD/fot/man13_right_1156/m.npz && touch fot/man13_right_1156/0000.jpg",
+"cartelle": [
+"man13_right_1156"
+],
+"n": 1,
+"peso": 3330
+}
+],
+"1506": [
+{
+"nome": "man13_left_0559",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_0559 && python3 /home/claude/corso/mani/mh/stoffa13.py left 559 887 $PWD/fot/man13_left_0559/m.npz && touch fot/man13_left_0559/0000.jpg",
+"cartelle": [
+"man13_left_0559"
+],
+"n": 1,
+"peso": 3280
+}
+],
+"1507": [
+{
+"nome": "man13_left_0272",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_0272 && python3 /home/claude/corso/mani/mh/stoffa13.py left 272 599 $PWD/fot/man13_left_0272/m.npz && touch fot/man13_left_0272/0000.jpg",
+"cartelle": [
+"man13_left_0272"
+],
+"n": 1,
+"peso": 3270
+}
+],
+"1508": [
+{
+"nome": "man13_left_1138",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_1138 && python3 /home/claude/corso/mani/mh/stoffa13.py left 1138 1462 $PWD/fot/man13_left_1138/m.npz && touch fot/man13_left_1138/0000.jpg",
+"cartelle": [
+"man13_left_1138"
+],
+"n": 1,
+"peso": 3240
+}
+],
+"1509": [
+{
+"nome": "man13_left_1901",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_1901 && python3 /home/claude/corso/mani/mh/stoffa13.py left 1901 2212 $PWD/fot/man13_left_1901/m.npz && touch fot/man13_left_1901/0000.jpg",
+"cartelle": [
+"man13_left_1901"
+],
+"n": 1,
+"peso": 3110
+}
+],
+"1510": [
+{
+"nome": "man13_right_1743",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_1743 && python3 /home/claude/corso/mani/mh/stoffa13.py right 1743 2038 $PWD/fot/man13_right_1743/m.npz && touch fot/man13_right_1743/0000.jpg",
+"cartelle": [
+"man13_right_1743"
+],
+"n": 1,
+"peso": 2950
+}
+],
+"1511": [
+{
+"nome": "man13_left_0847",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_0847 && python3 /home/claude/corso/mani/mh/stoffa13.py left 847 1136 $PWD/fot/man13_left_0847/m.npz && touch fot/man13_left_0847/0000.jpg",
+"cartelle": [
+"man13_left_0847"
+],
+"n": 1,
+"peso": 2890
+}
+],
+"1512": [
+{
+"nome": "man13_right_2030",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_2030 && python3 /home/claude/corso/mani/mh/stoffa13.py right 2030 2210 $PWD/fot/man13_right_2030/m.npz && touch fot/man13_right_2030/0000.jpg",
+"cartelle": [
+"man13_right_2030"
+],
+"n": 1,
+"peso": 1800
+}
+],
+"1513": [
+{
+"nome": "man13_right_0140",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_0140 && python3 /home/claude/corso/mani/mh/stoffa13.py right 140 238 $PWD/fot/man13_right_0140/m.npz && touch fot/man13_right_0140/0000.jpg",
+"cartelle": [
+"man13_right_0140"
+],
+"n": 1,
+"peso": 980
+},
+{
+"nome": "man13_left_1462",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_1462 && python3 /home/claude/corso/mani/mh/stoffa13.py left 1462 1488 $PWD/fot/man13_left_1462/m.npz && touch fot/man13_left_1462/0000.jpg",
+"cartelle": [
+"man13_left_1462"
+],
+"n": 1,
+"peso": 260
+}
+],
+"1514": [
+{
+"nome": "man13_left_0160",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_0160 && python3 /home/claude/corso/mani/mh/stoffa13.py left 160 226 $PWD/fot/man13_left_0160/m.npz && touch fot/man13_left_0160/0000.jpg",
+"cartelle": [
+"man13_left_0160"
+],
+"n": 1,
+"peso": 660
+},
+{
+"nome": "man13_right_2252",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_2252 && python3 /home/claude/corso/mani/mh/stoffa13.py right 2252 2302 $PWD/fot/man13_right_2252/m.npz && touch fot/man13_right_2252/0000.jpg",
+"cartelle": [
+"man13_right_2252"
+],
+"n": 1,
+"peso": 500
+}
+],
+"1515": [
+{
+"nome": "man13_right_2402",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_right_2402 && python3 /home/claude/corso/mani/mh/stoffa13.py right 2402 2458 $PWD/fot/man13_right_2402/m.npz && touch fot/man13_right_2402/0000.jpg",
+"cartelle": [
+"man13_right_2402"
+],
+"n": 1,
+"peso": 560
+},
+{
+"nome": "man13_left_2252",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man13_left_2252 && python3 /home/claude/corso/mani/mh/stoffa13.py left 2252 2308 $PWD/fot/man13_left_2252/m.npz && touch fot/man13_left_2252/0000.jpg",
+"cartelle": [
+"man13_left_2252"
+],
+"n": 1,
+"peso": 560
+}
 ]
 },
 "avvia": [
-"1400",
-"1401",
-"1402",
-"1403",
-"1404",
-"1405",
-"1406",
-"1407",
-"1408",
-"1409",
-"1410",
-"1411",
-"1412",
-"1413",
-"1414",
-"1415"
+"1500",
+"1501",
+"1502",
+"1503",
+"1504",
+"1505",
+"1506",
+"1507",
+"1508",
+"1509",
+"1510",
+"1511",
+"1512",
+"1513",
+"1514",
+"1515"
 ],
 "giro": 1
 }
