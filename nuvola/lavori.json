@@ -8514,11 +8514,408 @@
 "peso": 566,
 "da": "e11_segna.v1.tar"
 }
+],
+"1300": [
+{
+"nome": "tappi_b00",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=0,1,2,3,4,5,6,7 NOME=tappi_b00 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b00"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b31",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=246,247,248,249,250,251,252,253 NOME=tappi_b31 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b31"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1301": [
+{
+"nome": "tappi_b01",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=8,9,10,11,12,13,14,15 NOME=tappi_b01 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b01"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b30",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=238,239,240,241,242,243,244,245 NOME=tappi_b30 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b30"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1302": [
+{
+"nome": "tappi_b02",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=16,17,18,19,20,21,22,23 NOME=tappi_b02 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b02"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b29",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=230,231,232,233,234,235,236,237 NOME=tappi_b29 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b29"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1303": [
+{
+"nome": "tappi_b03",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=24,25,26,27,28,29,30,31 NOME=tappi_b03 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b03"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b28",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=222,223,224,225,226,227,228,229 NOME=tappi_b28 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b28"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1304": [
+{
+"nome": "tappi_b04",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=32,33,34,35,36,37,38,39 NOME=tappi_b04 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b04"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b27",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=214,215,216,217,218,219,220,221 NOME=tappi_b27 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b27"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1305": [
+{
+"nome": "tappi_b05",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=40,41,42,43,44,45,46,47 NOME=tappi_b05 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b05"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b26",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=206,207,208,209,210,211,212,213 NOME=tappi_b26 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b26"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1306": [
+{
+"nome": "tappi_b06",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=48,49,50,51,52,53,54,55 NOME=tappi_b06 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b06"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b25",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=198,199,200,201,202,203,204,205 NOME=tappi_b25 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b25"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1307": [
+{
+"nome": "tappi_b07",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=56,57,58,59,60,61,62,63 NOME=tappi_b07 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b07"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b24",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=190,191,192,193,194,195,196,197 NOME=tappi_b24 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b24"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1308": [
+{
+"nome": "tappi_b08",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=64,65,66,67,68,69,70 NOME=tappi_b08 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b08"
+],
+"n": 7,
+"peso": 70
+},
+{
+"nome": "tappi_b23",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=183,184,185,186,187,188,189 NOME=tappi_b23 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b23"
+],
+"n": 7,
+"peso": 70
+}
+],
+"1309": [
+{
+"nome": "tappi_b09",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=71,72,73,74,75,76,77,78 NOME=tappi_b09 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b09"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b22",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=175,176,177,178,179,180,181,182 NOME=tappi_b22 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b22"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1310": [
+{
+"nome": "tappi_b10",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=79,80,81,82,83,84,85,86 NOME=tappi_b10 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b10"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b21",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=167,168,169,170,171,172,173,174 NOME=tappi_b21 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b21"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1311": [
+{
+"nome": "tappi_b11",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=87,88,89,90,91,92,93,94 NOME=tappi_b11 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b11"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b20",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=159,160,161,162,163,164,165,166 NOME=tappi_b20 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b20"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1312": [
+{
+"nome": "tappi_b12",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=95,96,97,98,99,100,101,102 NOME=tappi_b12 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b12"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b19",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=151,152,153,154,155,156,157,158 NOME=tappi_b19 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b19"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1313": [
+{
+"nome": "tappi_b13",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=103,104,105,106,107,108,109,110 NOME=tappi_b13 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b13"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b18",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=143,144,145,146,147,148,149,150 NOME=tappi_b18 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b18"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1314": [
+{
+"nome": "tappi_b14",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=111,112,113,114,115,116,117,118 NOME=tappi_b14 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b14"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b17",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=135,136,137,138,139,140,141,142 NOME=tappi_b17 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b17"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1315": [
+{
+"nome": "tappi_b15",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=119,120,121,122,123,124,125,126 NOME=tappi_b15 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b15"
+],
+"n": 8,
+"peso": 80
+},
+{
+"nome": "tappi_b16",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=127,128,129,130,131,132,133,134 NOME=tappi_b16 RIS=640x360 CAMPI=16 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/tappi_gira.py",
+"cartelle": [
+"tappi_b16"
+],
+"n": 8,
+"peso": 80
+}
 ]
 },
 "avvia": [
-"1132",
-"1133",
-"1134"
+"1300",
+"1301",
+"1302",
+"1303",
+"1304",
+"1305",
+"1306",
+"1307",
+"1308",
+"1309",
+"1310",
+"1311",
+"1312",
+"1313",
+"1314",
+"1315"
 ]
 }
