@@ -15,7 +15,7 @@ def slv(a,b,u): a,b=nz(a),nz(b); w=np.cross(a,b); n=np.linalg.norm(w); return a 
 KY=lambda ps,al=0,be=0: rot((1,0,0),al)@rot((0,0,1),be)@rot((0,1,0),ps)
 CHI=dict(right=dict(K0=KY(10),Km=KY(-15,15,-12),K1=KY(-8),f0=(.26,.80,.54),fm=(.06,.05,1.),f1=(.05,.22,.97),s0=(-.10,-.05,1.),sm=(-.02,-.10,1.),s1=(-.02,-.12,1.),x=0.),
          left=dict(K0=KY(5),Km=KY(-25,18,-12),K1=KY(-14),f0=(.20,.80,.56),fm=(.0,.05,1.),f1=(-.02,.22,.97),s0=(-.12,-.05,1.),sm=(-.12,-.10,1.),s1=(-.12,-.12,1.),x=39.))
-P0=np.array([0.,-17.16,0.]); PM=np.array([0.,11.1,1.8]); P1=np.array([0.,5.10,27.2])
+P0=np.array([0.,-17.16,0.]); PM=np.array([0.,11.1,1.8]); P1=np.array([0.,5.01,27.2])
 APRI=dict(i=(3,-15,-9,-4),m=(-3,-15,-9,-4),a=(-1,-9,-6,-3),g=(-1,-8,-6,-3),p=(-3,15,0,-3,-6))      # di quanto si aprono le dita per lasciare il pomello
 def dita_(q):                                              # q=0 presa, q=1 mano aperta
     p={}

@@ -1,6 +1,6 @@
 # gira le riprese di un gruppo, due alla volta, e le manda. Se una non riesce, manda il suo diario e va avanti.
 import json,os,sys,subprocess,time,tarfile,threading,queue,urllib.request
-G=json.load(open('nuvola/lavori.json')); R=os.environ.get('GITHUB_REPOSITORY',''); TAG=G.get('pagina','filmati'); B='/home/claude/corso/blender_prova/'; Q=queue.Queue(); os.makedirs('/tmp/man',exist_ok=True); inizio=time.time()
+G=json.load(open('nuvola/lavori.json')); R=os.environ.get('GITHUB_REPOSITORY',''); TAG=G.get('pagina','filmati'); B='/home/claude/corso/blender_prova/'; Q=queue.Queue(); persi=[]; os.makedirs('/tmp/man',exist_ok=True); inizio=time.time()
 def gh(*a,volte=6):
     for i in range(volte):
         r=subprocess.run(['gh',*a,'-R',R],capture_output=True,text=True)
@@ -37,8 +37,10 @@ def lavora():
             with tarfile.open(a,'w') as z:
                 for c in CA:
                     if os.path.isdir(B+'fot/'+c): [z.add(os.path.join(B,'fot',c,x),arcname=c+'/'+x) for x in sorted(os.listdir(B+'fot/'+c)) if x not in('pezzo.png','lastra.png') and os.path.isfile(os.path.join(B,'fot',c,x))]
-            gh('release','upload',TAG,a,'--clobber'); os.remove(a)
+            if not gh('release','upload',TAG,a,'--clobber'): persi.append(n)
+            os.remove(a)
         else: gh('release','upload',TAG,log,'--clobber'); print(open(log,errors='ignore').read()[-2500:],flush=True)
 for l in G['gruppi'][sys.argv[1]]: Q.put(l)
 F=[threading.Thread(target=lavora) for _ in range(int(G.get('insieme',2)))]; [f.start() for f in F]; [f.join() for f in F]
 print('finito in',round((time.time()-inizio)/60,1),'minuti')
+if persi: print('NON MANDATI:',persi); sys.exit(1)      # una pagina di GitHub tiene al massimo 1000 pezzi: se è piena si cambia «pagina» in lavori.json
