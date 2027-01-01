@@ -12,6 +12,15 @@ def giri(PR,y0=None,y1=None):                              # un pezzo tornito: p
         for (x0,y0_),(x1,y1_) in zip(A,B): m=((y0_<=y)&(y<y1_))|((y1_<=y)&(y<y0_)); xs=x0+(y-y0_)*(x1-x0)/(y1_-y0_ if y1_!=y0_ else 1.); n+=m&(r<xs)
         return np.where(n%2==1,-d,d)
     return f
+def estruso(PL,z0,z1):                                     # un profilo chiuso (x,y) tirato lungo z
+    A=np.array(PL,float); B=np.roll(A,-1,0); ab=B-A; L=(ab**2).sum(-1)
+    def f(P):
+        P=np.asarray(P,float); q=P[...,:2]; t=np.clip(((q[...,None,:]-A)*ab).sum(-1)/L,0,1); d=np.linalg.norm(q[...,None,:]-A-t[...,None]*ab,axis=-1).min(-1); x,y=q[...,0],q[...,1]; n=np.zeros(x.shape,int)
+        for (ax,ay),(bx,by) in zip(A,B):
+            if ay==by: continue
+            m=((ay<=y)&(y<by))|((by<=y)&(y<ay)); n+=m&(x<ax+(y-ay)*(bx-ax)/(by-ay))
+        d=np.where(n%2==1,-d,d); k=np.maximum(z0-P[...,2],P[...,2]-z1); return np.where((d>0)&(k>0),np.hypot(np.maximum(d,0),np.maximum(k,0)),np.maximum(d,k))
+    return f
 def lastra(p,n,sp): p=np.array(p,float); n=nz(n); return lambda P: np.abs((np.asarray(P,float)-p)@n)-sp/2
 def unione(*F): return lambda P: np.minimum.reduce([f(P) for f in F])
 def sposta(f,M): Mi=np.linalg.inv(M); return lambda P: f(np.asarray(P,float)@Mi[:3,:3].T+Mi[:3,3])
@@ -24,24 +33,25 @@ def appoggia_palmo(M,sdf,R,t,verso,gu=.12,fin=8.):         # porta la mano contr
 class PresaG(Presa):
     def prepara(s):
         if hasattr(s,'pelle_'): return
-        W=s.WS; i=s.oss.index; s.pelle_=np.where(W[:,i('lowerarm01')]+W[:,i('upperarm02')]<.3)[0][::9]; s.SPE=s.S[s.pelle_]; pal=W[:,[i('wrist')]+[i(f'metacarpal{j}') for j in (1,2,3,4)]].sum(1)>.6; N=np.cross(s.R[s.F[:,1]]-s.R[s.F[:,0]],s.R[s.F[:,2]]-s.R[s.F[:,0]]); nn=np.zeros_like(s.R); [np.add.at(nn,s.F[:,k],N) for k in range(4)]; nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-9
-        s.palmo_=np.where(pal&(nn[:,2]<-.75)&(s.R[:,0]>3.)&(s.R[:,0]<9.))[0][::25]; s.SPA=s.S[s.palmo_]; s.SPO={k:s.S[s.pol[k][0]] for k in s.i}; s.nn=nn
-    def risolvi_g(s,sdf,R0,t0,x0,nat,dita='pima',palmo=0.,gu=.12,fa=None,kfa=1.5,vis=None,kvis=1.,ancora=None,kan=.5,opp=None,giri=50,pesi=None,libere=.35):
+        W=s.WS; i=s.oss.index; s.pelle_=np.where(W[:,i('lowerarm01')]+W[:,i('upperarm02')]<.3)[0][::4]; s.SPE=s.S[s.pelle_]; pal=W[:,[i('wrist')]+[i(f'metacarpal{j}') for j in (1,2,3,4)]].sum(1)>.6; N=np.cross(s.R[s.F[:,1]]-s.R[s.F[:,0]],s.R[s.F[:,2]]-s.R[s.F[:,0]]); nn=np.zeros_like(s.R); [np.add.at(nn,s.F[:,k],N) for k in range(4)]; nn/=np.linalg.norm(nn,axis=1,keepdims=True)+1e-9
+        s.palmo_=np.where(pal&(nn[:,2]<-.75)&(s.R[:,0]>3.)&(s.R[:,0]<9.))[0][::25]; s.SPA=s.S[s.palmo_]; s.SPO={k:s.S[s.pol[k][0]] for k in s.i}; s.nn=nn; s.SFA={k:s.S[s.falange[k][::3]] for k in s.i}
+    def risolvi_g(s,sdf,R0,t0,x0,nat,dita='pima',palmo=0.,gu=.12,fa=None,kfa=1.5,vis=None,kvis=1.,ancora=None,kan=.5,opp=None,giri=50,pesi=None,libere=.35,evita=None,knat=.30,kn=1.1):
         # dita: quali toccano. palmo: quanto si vuole il palmo appoggiato (0 = no). fa: verso dell'avambraccio, dal polso al gomito. vis: (verso di chi guarda) – si preferisce vedere il lato del pollice. ancora: (punto della mano a riposo, punto del pezzo). opp: il pollice sta dalla parte opposta (peso)
         s.prepara(); Ra=np.radians; pesi=pesi or {}
         def apri(x): return rotv(x[:3])@R0,t0+x[3:6],dict(i=x[6:10],m=x[10:14],a=x[14:18],g=x[18:22],p=x[22:27],polso=(x[27],x[28],0.),conca=(4+x[29],8+1.6*x[29]))
         def res(x):
             R,t,p=apri(x); RT=s.matrici(p); B=s.base(p,RT)@R.T+t; e=[]; P=s.SPE@B; d=sdf(P); q=np.minimum(d-gu,0); e+=list(np.sort(q)[:60]*12.)
+            if evita is not None: q=np.minimum(evita(P)-gu-.05,0); e+=list(np.sort(q)[:40]*9.)
             C={};NO={}
             for k in s.i:
                 Q=s.SPO[k]@B; c=Q.mean(0); dq=np.sort(sdf(Q)); j=s.pol[k][1]; n=R@RT[0][j]@s.pol[k][2]; C[k]=c; NO[k]=n
-                if k in dita: w=pesi.get(k,1.); g=grad(sdf,c[None])[0]; e.append((dq[:8].mean()-gu)*9.*w); e+=list((n+g)*1.1*w)
+                if k in dita: w=pesi.get(k,1.); g=grad(sdf,c[None])[0]; e.append(((dq[:8].mean() if kn>.6 or k=='p' else float(np.sort(sdf(s.SFA[k]@B))[:4].mean()))-gu)*9.*w); e+=list((n+g)*(kn if k!='p' else max(kn,.8))*w)
                 elif libere: e.append(max(0,.5-dq[0])*2.)
             if palmo: h=np.sort(np.maximum(sdf(s.SPA@B)-gu,0)); e+=list(h[:max(6,len(h)//3)]*palmo)
             if opp and 'p' in dita: o=nz(sum(NO[k] for k in dita if k!='p')); e.append((NO['p']@o+1)*opp)
             ce={k:np.einsum('nij,nj->ni',RT[0][J],c)+RT[1][J] for k,(c,_,J) in s.palle.items()}
             for a,b in (('i','m'),('m','a'),('a','g'),('p','i'),('p','m'),('p','a')): v=np.linalg.norm(ce[a][:,None]-ce[b][None],axis=-1)-s.palle[a][1][:,None]-s.palle[b][1][None]-.29; e+=list(np.sort(v.ravel())[:5].clip(max=0)*6.)
-            for k,sg in (('i',(8,18,18,14)),('m',(7,18,18,14)),('a',(8,18,18,14)),('g',(9,18,18,14)),('p',(16,16,16,14,16))): e+=list((np.array(p[k])-np.array(nat[k]))/np.array(sg)*.30)
+            for k,sg in (('i',(8,18,18,14)),('m',(7,18,18,14)),('a',(8,18,18,14)),('g',(9,18,18,14)),('p',(16,16,16,14,16))): e+=list((np.array(p[k])-np.array(nat[k]))/np.array(sg)*knat)
             for k in 'imag': e.append((p[k][3]-.62*p[k][2]-3)/12*.30); e.append(min(0,p[k][2]-3)/5); e.append(min(0,p[k][3]+2)/5); e.append(max(0,p[k][1]-88)/5); e.append(max(0,p[k][2]-100)/5); e.append(min(0,p[k][1]+15)/5)
             for a,b in (('i','m'),('m','a'),('a','g')): e+=list((np.array(p[a])[1:]-np.array(p[b])[1:])/22*.22)
             e.append(max(0,p['p'][3]-50)/8); e.append(max(0,p['p'][4]-65)/8); e.append(min(0,p['p'][4]+15)/6); e.append(min(0,p['p'][3]+8)/6); e.append(max(0,p['p'][0]-55)/8); e.append(x[29]/8*.4)
