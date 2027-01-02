@@ -57,10 +57,23 @@ def manoS(t):                                              # la sinistra (allo s
             u=s5(fr_(t,T['l_ent'],T['l_su']+.5)); w=s5(fr_(t,T['l_su']-.25,T['l_toc'])); X=misto(A,B,u); R,W,v=misto(X,C,w); return R,W+np.array([0,2.5*math.sin(math.pi*u)*(1-w),0]),v,0.
         u=fr_(t,T['l_toc'],T['l_pre']); R,W,v=misto(C,G,s5(u)); spinta=.10*math.sin((t-T['l_pre'])*1.9)*ss(fr_(t,T['l_pre'],T['l_pre']+1)); return R,W+np.array([0,spinta*.5,0]),v,0.
     u=s5(fr_(t,T['l_su0'],T['l_su1']+.3)); w=s5(fr_(t,T['l_su1']-.1,T['l_fuori'])); X=misto(G,B,u); R,W,v=misto(X,A,w); return R,W+np.array([0,2.5*math.sin(math.pi*w),0]),v,0.
-TEMPI=dict(C=TC)
-def mano_(che,h,t): return manoD(t) if h==0 else manoS(t)
+GR_=presa(PR['rub']); TD=dict(ent=.2,toc=1.6,apre=1.85,aperto=2.45,via=2.65,fuori=4.0, ent2=5.6,toc2=7.0,chiu=7.25,chiuso=7.85,via2=8.05,fuori2=9.4,fine=9.5); APE=21.      # LA PROVA: la sinistra spinge la leva del rubinetto con l'indice
+def levaD(t): return APE*(s5(fr_(t,TD['apre'],TD['aperto']))-s5(fr_(t,TD['chiu'],TD['chiuso'])))
+def manoR(t):
+    th=levaD(t); K=RZ(th); G=(K@GR_[0],K@(GR_[1]-RUS_[0])+RUS_[0],GR_[2]); A=(GR_[0],GR_[1]+np.array([3.,-6.,44.]),RIL); B=(GR_[0],GR_[1]+np.array([2.4,-.6,2.5]),GR_[2]*.8+RIL*.2)
+    if t<TD['toc']: m=TD['ent']+(TD['toc']-TD['ent'])*.78; return (via_(A,B,fr_(t,TD['ent'],m),2.5) if t<m else via_(B,G,fr_(t,m,TD['toc'])))+(0.,)
+    if t<TD['via']: return G+(0.,)
+    return via_(G,(G[0],G[1]+np.array([6.,-7.,46.]),RIL),fr_(t,TD['via'],TD['fuori']),3.)+(0.,)
+def manoRd(t):                                             # poi la destra la richiude, spingendo dall'altra parte
+    Q=RZ(-levaD(t)-2*math.degrees(math.atan2(1.8,10.))); G=(Q@GR_[0],Q@(GR_[1]-RUS_[0])+RUB_[0],GR_[2]); sp=np.array([16.,-3.,44.]); A=(GR_[0],G[1]+sp,RIL); B=(G[0],G[1]+Q@np.array([2.6,0,0])+np.array([0,.4,2.]),GR_[2]*.8+RIL*.2)
+    if t<TD['toc2']: m=TD['ent2']+(TD['toc2']-TD['ent2'])*.78; return (via_(A,B,fr_(t,TD['ent2'],m),2.5) if t<m else via_(B,G,fr_(t,m,TD['toc2'])))+(0.,)
+    if t<TD['via2']: return G+(0.,)
+    return via_(G,(GR_[0],G[1]+sp+np.array([2.,-2.,2.]),RIL),fr_(t,TD['via2'],TD['fuori2']),3.)+(0.,)
+TEMPI=dict(C=TC,D=TD)
+def mano_(che,h,t): return (manoR(t) if h else manoRd(t)) if che=='D' else manoD(t) if h==0 else manoS(t)
 def fuori_(che,h,t):
     T=TC
+    if che=='D': return (t<TD['ent']-.02 or t>TD['fuori']) if h else (t<TD['ent2']-.02 or t>TD['fuori2'])
     if h: return t<T['l_ent']-.02 or t>T['l_fuori']
     return t<T['s_ent']-.02 or T['s_fuori']<t<T['v_ent'] or T['v_fuori']<t<T['r_ent'] or t>T['r_fuori']
 if __name__=='__main__':

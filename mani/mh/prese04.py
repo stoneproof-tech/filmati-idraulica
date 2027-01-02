@@ -4,6 +4,8 @@ TI_=float(os.environ.get('TI','12')); YM_=float(os.environ.get('YM4','23'))     
 AX_=np.array([0,math.cos(math.radians(TI_)),math.sin(math.radians(TI_))]); B4=np.array([0,-18.5,0]); MAN4=cilindro(1.27,5.,48.,tuple(AX_),tuple(B4)); CM4=B4+AX_*((YM_+18.5)/AX_[1])      # il manico pende un poco verso chi lavora; CM4: il centro della mano sul manico
 STR4=ellisse((0,-15.9,0),(4.7,3.0,4.7))                    # lo straccio bagnato appallottolato sopra lo scarico
 BUCO4=ellisse((0,-4.3,-14.8),(3.6,1.55,3.4)); SPI4=ellisse((0,-4.2,-18.2),(3.5,1.7,1.6))                # lo straccio piccolo davanti al troppopieno
+RUB_=(np.array([-15.7,13.3,-22.8]),np.array([-13.9,23.3,-22.3]),np.array([-14.35,20.6,-22.45])); RUB4=cilindro(.55,0.,float(np.linalg.norm(RUB_[1]-RUB_[0])),tuple(RUB_[1]-RUB_[0]),tuple(RUB_[0]))      # la leva del rubinetto della cucina, chiusa; il posto dove si prende
+SPX=np.array([-1.,1,1]); RUS_=[q*SPX for q in RUB_]; RUS4=cilindro(.55,0.,float(np.linalg.norm(RUS_[1]-RUS_[0])),tuple(RUS_[1]-RUS_[0]),tuple(RUS_[0]))
 def mano(xh,zh): xh=nz(xh); zh=nz(np.array(zh,float)-xh*(np.array(zh,float)@xh)); return np.c_[xh,np.cross(zh,xh),zh]
 def prova(M,nome,sdf,R,T,p,NU,dita,**k):
     try: co,R1,T1,p1,x=M.risolvi_g(sdf,R,T,vettore(p),NU,dita=dita,giri=k.pop('giri',60),gu=.17,evita=acc_d,**k)
@@ -28,4 +30,8 @@ if __name__=='__main__':
         for pi in (28,40):
             for ro in (0,20):
                 xh=np.array([0,-math.sin(math.radians(pi)),-math.cos(math.radians(pi))]); zh=rot((0,0,1),-ro)@np.array([0,1.,0]); R=mano(xh,zh); NU=dict(i=(4,24,26,14),m=(0,26,28,15),a=(-4,24,28,15),g=(-9,34,36,20),p=(24,-6,10,20,26)); p=dict(NU); p['conca']=(4,8); p['polso']=(0.,0.,0.); T=np.array([0,-4.0,-16.4])-R@np.array([16.6,0.,-3.4]); O.append(prova(M,f'spinge {pi} {ro}',SPI4,R,T,p,NU,'ima',fa=nz(np.array([.25,.38,.90])),kfa=4.,kn=.8,ancora=((16.8,.5,-3.6),(0,-4.0,-16.4)),kan=1.2))
+    if C=='rub':                                            # la leva del rubinetto: la mano sinistra (allo specchio) la spinge di lato con due dita quasi dritte; il palmo guarda la leva
+        for ya in (10,30):
+            for el in (10,28):
+                xh=rot((0,1,0),ya)@np.array([0,math.sin(math.radians(el)),-math.cos(math.radians(el))]); zh=rot((0,1,0),ya)@np.array([1.,.1,0]); R=mano(xh,zh); NU=dict(i=(3,18,16,9),m=(-3,44,44,24),a=(-6,54,54,30),g=(-9,56,54,30),p=(34,-10,8,16,22)); p=dict(NU); p['conca']=(4,8); p['polso']=(0.,0.,0.); k=(16.4,2.2,-2.6); pu=RUS_[2]+np.array([.55,0,0]); T=pu-R@np.array(k); O.append(prova(M,f'rub {ya} {el}',RUS4,R,T,p,NU,'i',fa=nz(np.array([.30,.05,.92])),kfa=1.6,kn=.9,ancora=(k,pu),kan=1.0,giri=50))
     O=[o for o in O if o]; O.sort(key=lambda o:o[0]); pickle.dump(O,open(f'/tmp/prese04_{C}.pkl','wb')); print('MEGLIO',[o[1] for o in O[:3]])

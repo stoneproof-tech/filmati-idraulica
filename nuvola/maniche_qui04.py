@@ -4,7 +4,7 @@ D='/home/claude/corso/'; J=json.load(open(D+'nuvola/maniche04.json')); U='https:
 with open('/tmp/maniche04.lucchetto','w') as L:
     fcntl.flock(L,fcntl.LOCK_EX)
     for n,che,lato,da,al,v in J:
-        q=D+f'lezioni/E04/manica04_{lato}_{da:04d}.npz'
+        q=D+f'lezioni/E04/manica04{"D" if che=="D" else ""}_{lato}_{da:04d}.npz'
         if che not in sys.argv[1] or os.path.exists(q): continue
         for t in range(5):
             try: b=urllib.request.urlopen(f'{U}{n}.v{v}.tar',timeout=180).read(); break

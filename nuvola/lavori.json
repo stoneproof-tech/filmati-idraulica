@@ -15832,16 +15832,37 @@
 "n": 18,
 "peso": 180
 }
+],
+"1796": [
+{
+"nome": "man04D_left_0004",
+"lez": "E04",
+"v": "1",
+"comando": "mkdir -p fot/man04D_left_0004 && POSE=/home/claude/corso/mani/mh/pose04_D.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 4 97 $PWD/fot/man04D_left_0004/m.npz && touch fot/man04D_left_0004/0000.jpg",
+"cartelle": [
+"man04D_left_0004"
+],
+"n": 1,
+"peso": 930
+}
+],
+"1797": [
+{
+"nome": "man04D_right_0134",
+"lez": "E04",
+"v": "1",
+"comando": "mkdir -p fot/man04D_right_0134 && POSE=/home/claude/corso/mani/mh/pose04_D.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 134 227 $PWD/fot/man04D_right_0134/m.npz && touch fot/man04D_right_0134/0000.jpg",
+"cartelle": [
+"man04D_right_0134"
+],
+"n": 1,
+"peso": 930
+}
 ]
 },
 "avvia": [
-"1800",
-"1801",
-"1802",
-"1803",
-"1804",
-"1805",
-"1806"
+"1796",
+"1797"
 ],
 "giro": 1
 }
