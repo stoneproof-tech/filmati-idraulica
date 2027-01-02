@@ -12803,25 +12803,177 @@
 "n": 11,
 "peso": 110
 }
+],
+"1640": [
+{
+"nome": "riem0000",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=0,1,2,3,4,5,6,7 NOME=riem0000 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0000"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1641": [
+{
+"nome": "riem0008",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=8,9,10,11,12,13,14,15 NOME=riem0008 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0008"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1642": [
+{
+"nome": "riem0016",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=16,17,18,19,20,21,22,23,24 NOME=riem0016 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0016"
+],
+"n": 9,
+"peso": 90
+}
+],
+"1643": [
+{
+"nome": "riem0025",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=25,26,27,28,29,30,31,32 NOME=riem0025 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0025"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1644": [
+{
+"nome": "riem0033",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=33,34,35,36,37,38,39,40 NOME=riem0033 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0033"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1645": [
+{
+"nome": "riem0041",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=41,42,43,44,45,46,47,48,49 NOME=riem0041 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0041"
+],
+"n": 9,
+"peso": 90
+}
+],
+"1646": [
+{
+"nome": "riem0050",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=50,51,52,53,54,55,56,57 NOME=riem0050 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0050"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1647": [
+{
+"nome": "riem0058",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=58,59,60,61,62,63,64,65 NOME=riem0058 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0058"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1648": [
+{
+"nome": "riem0066",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=66,67,68,69,70,71,72,73,74 NOME=riem0066 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0066"
+],
+"n": 9,
+"peso": 90
+}
+],
+"1649": [
+{
+"nome": "riem0075",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=75,76,77,78,79,80,81,82 NOME=riem0075 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0075"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1650": [
+{
+"nome": "riem0083",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=83,84,85,86,87,88,89,90 NOME=riem0083 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0083"
+],
+"n": 8,
+"peso": 80
+}
+],
+"1651": [
+{
+"nome": "riem0091",
+"lez": "E04",
+"v": "1",
+"comando": "SOLI=91,92,93,94,95,96,97,98,99 NOME=riem0091 RIS=1280x720 CAMPI=64 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E13/riempi13.py",
+"cartelle": [
+"riem0091"
+],
+"n": 9,
+"peso": 90
+}
 ]
 },
 "avvia": [
-"1622",
-"1623",
-"1624",
-"1625",
-"1626",
-"1627",
-"1628",
-"1629",
-"1630",
-"1631",
-"1632",
-"1633",
-"1634",
-"1635",
-"1636",
-"1637"
+"1640",
+"1641",
+"1642",
+"1643",
+"1644",
+"1645",
+"1646",
+"1647",
+"1648",
+"1649",
+"1650",
+"1651"
 ],
 "giro": 1
 }
