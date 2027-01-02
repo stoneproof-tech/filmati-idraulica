@@ -16189,6 +16189,71 @@
 "n": 1,
 "peso": 950
 }
+],
+"1846": [
+{
+"nome": "manFV_right_0003",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFV_right_0003 && POSE=/home/claude/corso/mani/mh/posef4_V.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 3 180 $PWD/fot/manFV_right_0003/m.npz && touch fot/manFV_right_0003/0000.jpg",
+"cartelle": [
+"manFV_right_0003"
+],
+"n": 1,
+"peso": 1770
+}
+],
+"1847": [
+{
+"nome": "manFV_right_0140",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFV_right_0140 && POSE=/home/claude/corso/mani/mh/posef4_V.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 140 340 $PWD/fot/manFV_right_0140/m.npz && touch fot/manFV_right_0140/0000.jpg",
+"cartelle": [
+"manFV_right_0140"
+],
+"n": 1,
+"peso": 2000
+}
+],
+"1848": [
+{
+"nome": "manFV_right_0300",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFV_right_0300 && POSE=/home/claude/corso/mani/mh/posef4_V.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 300 487 $PWD/fot/manFV_right_0300/m.npz && touch fot/manFV_right_0300/0000.jpg",
+"cartelle": [
+"manFV_right_0300"
+],
+"n": 1,
+"peso": 1870
+}
+],
+"1849": [
+{
+"nome": "manFV_left_0053",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFV_left_0053 && POSE=/home/claude/corso/mani/mh/posef4_V.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 53 240 $PWD/fot/manFV_left_0053/m.npz && touch fot/manFV_left_0053/0000.jpg",
+"cartelle": [
+"manFV_left_0053"
+],
+"n": 1,
+"peso": 1870
+}
+],
+"1850": [
+{
+"nome": "manFV_left_0200",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFV_left_0200 && POSE=/home/claude/corso/mani/mh/posef4_V.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 200 411 $PWD/fot/manFV_left_0200/m.npz && touch fot/manFV_left_0200/0000.jpg",
+"cartelle": [
+"manFV_left_0200"
+],
+"n": 1,
+"peso": 2110
+}
 ]
 },
 "avvia": [
@@ -16245,7 +16310,12 @@
 "1842",
 "1843",
 "1844",
-"1845"
+"1845",
+"1846",
+"1847",
+"1848",
+"1849",
+"1850"
 ],
 "giro": 1
 }

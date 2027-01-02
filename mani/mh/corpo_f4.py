@@ -15,7 +15,7 @@ def res(v,tutto=False):
             if m is None: e[k,h,0]=(X[k][4+h]-110)/60*.25; continue
             R,W=m[0],m[1]; E,di=gomito3(W,S[h],X[k][4+h]); a=ang(R.T@nz(E-W),(0,0)); te=di/(OMERO+AVAMB); e[k,h]=[max(0,te-.95)*70+max(0,.60-te)*25,a[0]/35*.7,(a[1]-3)/20*.7,max(0,abs(a[0])-32)/4+max(0,abs(a[1]-3)-15)/3.,fuori_g(W,E,S[h]),libero(W,E,h)]
             if tutto: I.append((h,TI[k],a.round(0),round(te,2),E.round(0),round(libero(W,E,h)/.50,1)))
-        y,z,cx,ro=X[k][:4]; q=POSTO[k]; e[k,0,5]+=(y-q[0])/9*.4+max(0,abs(y-q[0])-14)/3; e[k,1,5]+=max(0,abs(z-q[1])-12)/3+max(0,abs(ro)-22)/6+(cx-q[2])/8*.5+max(0,abs(cx-q[2])-10)/3
+        y,z,cx,ro=X[k][:4]; q=POSTO[k]; e[k,0,5]+=(y-q[0])/9*.4+max(0,abs(y-q[0])-14)/3; e[k,1,5]+=max(0,abs(z-q[1])-12)/3+max(0,abs(ro)-22)/6+(cx-q[2])/8*.5+max(0,abs(cx-q[2])-12)/3
     D=(X[2:]-2*X[1:-1]+X[:-2])/SM; r=np.r_[e.ravel(),D.ravel()]; return (r,I) if tutto else r
 def sparso():
     S=lil_matrix((n*12+(n-2)*6,n*6),dtype=int)

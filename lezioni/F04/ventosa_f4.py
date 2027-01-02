@@ -84,7 +84,7 @@ class SecchioF:                                            # il secchio, con il 
         T=Matrix.Translation(v3(*p)); s.o.matrix_world=T; M=T@Matrix.Translation((0,0,2.48))@Matrix.Rotation(math.radians(-gradi),4,'X'); s.m.matrix_world=M; s.g.matrix_world=M
 class BroccaF:
     def __init__(s):
-        m,_=mat('brocca_f4',c=(.90,.93,.95),r=.20,tr=.22,sss=.2); H=GA.HBR*.1; r=lambda z: GA.RBR(z*10)*.1; V,F=tornio([(.001,0),(r(0)-.05,0),(r(0),.04),(r(H),H),(r(H)+.045,H+.02),(r(H)+.02,H+.045),(r(H)-.03,H+.01),(r(.1)-.03,.07),(.001,.05)],80); V=np.array(V); k=(V[:,2]>H-.42)&(V[:,0]<-.25); V[k,0]-=.17*((V[k,2]-(H-.42))/.45)*np.clip((-V[k,0]-.25)/.3,0,1)*np.exp(-(V[k,1]/.20)**2); s.o=oggetto('brocca_f4',V,F,m); x=GA.MAN[0]*.1; s.h=tubo(curva([(r(1.63)-.04,0,1.63),(x-.20,0,1.66),(x-.01,0,1.55),(x,0,1.38),(x,0,1.0),(x,0,.72),(x-.01,0,.55),(x-.20,0,.45),(r(.46)-.04,0,.46)]),.088,20,m,'manico_bf4'); [o.__setitem__('nome','brocca') for o in (s.o,s.h)]
+        m,_=mat('brocca_f4',c=(.90,.93,.95),r=.20,tr=.22,sss=.2); H=GA.HBR*.1; r=lambda z: GA.RBR(z*10)*.1; V,F=tornio([(.001,0),(r(0)-.05,0),(r(0),.04),(r(H),H),(r(H)+.045,H+.02),(r(H)+.02,H+.045),(r(H)-.03,H+.01),(r(.1)-.03,.07),(.001,.05)],80); V=np.array(V); k=(V[:,2]>H-.42)&(V[:,0]<-.25); V[k,0]-=.17*((V[k,2]-(H-.42))/.45)*np.clip((-V[k,0]-.25)/.3,0,1)*np.exp(-(V[k,1]/.20)**2); s.o=oggetto('brocca_f4',V,F,m); x=GA.MAN[0]*.1; s.h=tubo(curva([(r(1.63)-.04,0,1.63),(x-.20,0,1.66),(x-.01,0,1.55),(x,0,1.38),(x,0,1.0),(x,0,.62),(x-.01,0,.44),(x-.20,0,.34),(r(.35)-.04,0,.35)]),.088,20,m,'manico_bf4'); [o.__setitem__('nome','brocca') for o in (s.o,s.h)]
         g=np.linspace(-6.6,6.6,20); G_=np.array([(a,y,b) for a in g for b in g for y in np.linspace(.6,GA.HBR-.1,34)]); s.G=G_[s.dentro(G_)]; s.VT=math.pi*5.52**2*(GA.HBR-.5)
     def dentro(s,Q): return (np.hypot(Q[:,0],Q[:,2])<GA.RBR(np.clip(Q[:,1],0,GA.HBR))-.30)&(Q[:,1]>.55)&(Q[:,1]<GA.HBR-.02)
     def acqua(s,m,n=96): s.n=n; F=[(0,1+(i+1)%n,1+i) for i in range(n)]+[(1+j*n+i,1+j*n+(i+1)%n,1+(j+1)*n+(i+1)%n,1+(j+1)*n+i) for j in range(3) for i in range(n)]; s.w=oggetto('acqua_bf4',[(0,0,0)]*(1+4*n),F,m); s.w['nome']='acqua'; return s
@@ -142,7 +142,7 @@ def ventosa_f4():
         if k>=NT or PO['fuori'][h][k]: H[h].togli(); return
         t=k/24.; q=dict(R=PO['R'][h][k],W=PO['W'][h][k],p=_ang13(PO['v'][h][k],PO['po'][h][k]),E=PO['E'][h][k],Sp=PO['Sp'][h][k]); s_=np.array([1. if h==0 else -1.,1,1])
         if not A_: Ka,b,dz,_=GF.asta(t); ax=Ka@np.array([0,1.,0]); f=PG.cilindro(1.12,7.,GF.LF,tuple(ax*s_),tuple((b+ax*dz)*s_))
-        elif h==0 and t>T['b_ent']-.1: R_,p=GA.M_brocca(t); mn=PG.unione(PG.cilindro(.88,4.6,16.4,(0,1,0),(GA.MAN[0],0,0)),PA4.BROCCA); f=lambda P,R_=R_,p=p,mn=mn: mn((np.asarray(P)-p)@R_)
+        elif h==0 and t>T['b_ent']-.1: R_,p=GA.M_brocca(t); mn=PG.unione(PG.cilindro(.88,3.4,16.4,(0,1,0),(GA.MAN[0],0,0)),PA4.BROCCA); f=lambda P,R_=R_,p=p,mn=mn: mn((np.asarray(P)-p)@R_)
         elif h==1 and t>T['s_ent']-.1 and t<T['s_via']+.1: p=GA.secchio_p(t)*s_; f=PG.cilindro(1.12,-5.6,5.6,(1.,0,0),tuple(p+np.array([0,24.8+SE.zt*10*math.cos(math.radians(GA.bail(t))),-SE.zt*10*math.sin(math.radians(GA.bail(t)))])))
         else: f=None
         m_=False if os.environ.get('SENZA_MANICA') else ST[h].dai(k,q['W']); H[h].metti(q,f,m_)

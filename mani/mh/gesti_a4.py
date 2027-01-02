@@ -1,7 +1,7 @@
 # SI PREPARA IL WATER (F04), tutta di seguito: le due mani stendono un asciugamano vecchio davanti al water, la sinistra posa il secchio, la destra toglie tre brocche d'acqua e le versa nel secchio.
 # cm, secondi; x destra, y alto dal pavimento, z verso chi lavora; la sinistra è allo specchio.
 import sys; sys.path.insert(0,'/home/claude/corso/mani/mh'); from gesti_f4 import *; from prese_a4 import RBR,HBR,MAN; from scipy.interpolate import PchipInterpolator,CubicHermiteSpline
-PA=pickle.load(open('/home/claude/corso/mani/mh/prese_a4.pkl','rb')); GL,GJ=[(o[2],np.array(o[3],float),vet(o[4])) for o in (PA['asciu'],PA['brocca'])]; GJ=(GJ[0],GJ[1]-np.array([.8,0,0]),GJ[2])      # la brocca da 2 litri è più stretta di 8 millimetri
+PA=pickle.load(open('/home/claude/corso/mani/mh/prese_a4.pkl','rb')); GL,GJ=[(o[2],np.array(o[3],float),vet(o[4])) for o in (PA['asciu'],PA['brocca'])]
 TA=dict(ent=.15,su=1.15,alto=1.75,giu=2.75,fondo=3.45,apre=3.6,molla=3.95,via=4.7, s_ent=4.9,s_sop=6.2,s_giu=6.9,s_apre=7.1,s_molla=7.45,s_via=8.7, b_ent=6.9,b0=8.35,ciclo=5.1,fine=0.); TA['fuori']=TA['b0']+3*TA['ciclo']+.35; TA['fine']=TA['fuori']+.25
 SEC=np.array([-35.,.7,61.]); HSE=26.; BAIL=14.2             # il secchio: dove sta, quanto è alto, quanto sale il manico
 LIV0,CAL=35.8,1.5                                         # l'acqua all'inizio; quanto scende a ogni brocca
@@ -34,10 +34,10 @@ def sinS(t):
     u=fr_(t,T['s_molla'],T['s_via']); X=misto(D,D2,s5(u/.5)); q=misto(X,E,s5((u-.25)/.75)); return q+(0.,)
 # ---- la brocca
 def brocca(t):                                             # -> base, inclinazione (gradi, verso sinistra), giro attorno a y
-    T=TA; F0=(56.,46.,96.,8.,0.); u=t-T['b0']; c=T['ciclo']; L=[(T['b_ent'],F0),(T['b0']-.55,(24.,50.,58.,30.,-10.))]
+    T=TA; F0=(38.,44.,107.,6.,4.); u=t-T['b0']; c=T['ciclo']; L=[(T['b_ent'],F0),(T['b0']-.55,(24.,50.,58.,30.,-10.))]
     for k in range(3):
         l=LIV0-k*CAL; l2=l-CAL; b=T['b0']+k*c
-        su=(0.,.1,.75)[k]; L+=[(b+.10,(9.,l+13.,46.,80.,-30.)),(b+.75,(7.,l+4.1+su,44.4,97.,-40.)),(b+1.0,(6.8,l+.6+su,44.6,84.,-40.)),(b+1.45,(5.6,l-4.0+su,43.4,62.,-40.)),(b+1.68,(4.5,l-4.3+su,43.,45.,-40.)),(b+1.95,(4.,l+.8,43.,24.,-36.)),(b+2.45,(3.,l+13.5,45.,3.,-24.)),(b+3.15,(-15.5,42.,57.,16.,-4.)),(b+3.45,(-17.,42.,60.5,58.,0.)),(b+3.95,(-17.5,43.,61.,86.,0.)),(b+4.45,(-17.,44.5,61.,104.,0.)),(b+4.75,(-14.5,46.,60.,92.,-6.))]
+        su=(0.,.15,1.05)[k]; L+=[(b+.10,(10.,l+13.,42.,80.,8.)),(b+.75,(7.3,l+4.1+su,39.4,97.,10.)),(b+1.0,(8.1,l+.6+su,38.3,84.,10.)),(b+1.45,(7.5,l-4.0+su,38.2,62.,10.)),(b+1.68,(5.8,l-4.3+su,38.,45.,10.)),(b+1.95,(4.5,l+.8,38.5,24.,8.)),(b+2.45,(4.,l+13.5,42.,3.,0.)),(b+3.15,(-15.,42.,54.,16.,14.)),(b+3.45,(-17.3,42.,56.,58.,20.)),(b+3.95,(-18.,43.,56.,86.,22.)),(b+4.45,(-18.,46.5,56.5,104.,22.)),(b+4.75,(-16.,49.5,55.,90.,16.))]
     L.append((T['fuori'],F0)); X=np.array([q for _,q in L],float); tt=[a for a,_ in L]; q=PchipInterpolator(tt,X)(min(max(t,tt[0]),tt[-1])); return q[:3],q[3],q[4]
 def M_brocca(t): p,g,y=brocca(t); return RY(y)@RZ(g),p
 def conB(t): Q,p=M_brocca(t); return Q@GJ[0],p+Q@GJ[1],GJ[2],0.
