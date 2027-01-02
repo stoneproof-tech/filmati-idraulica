@@ -3,20 +3,31 @@
 exec(compile(open('/home/claude/corso/lezioni/E13/mh13.py').read(),'mh13.py','exec'),_U4)
 _VW='''
 POSEW='/home/claude/corso/mani/mh/posew.npz'; import pickle as _pk, water13 as WA
-CAMW=eval(os.environ.get('CAMW') or '((13,141,78),(9,52,44),30.,9,(9,52,44))')
+CAMW=eval(os.environ.get('CAMW') or '((-3,143,88),(8.5,52,45),30.,9,(8.5,52,45))')
 a27=lambda *a: np.array(a,float)
-LAB27=a27(-15.1*.93,7.75,-12.0*.93)
-_s8=open('/home/claude/corso/lezioni/E08/mani27b.py').read(); exec(compile(_s8[_s8.index('class AcquaBac27'):_s8.index('def versa_dove27')],'AcquaBac27','exec'),globals())
+LAB27=WA.LAB
+class AcquaW:                                              # l'acqua ferma dentro la bacinella: una superficie piana, tagliata dalle pareti vere
+    def __init__(s,m,liv=4.2,n=120): s.n,s.liv=n,liv; s.o=oggetto('acqua_in27',[(0,0,0)]*(n+1),[(n,(i+1)%n,i) for i in range(n)],m); s.o['nome']='acqua'
+    def dentro(s,Q): y=np.clip(Q[:,1],0,11.6); r=2.6+.15*y; q=np.c_[np.abs(Q[:,0])-(16.05+.128*y-r),np.abs(Q[:,2])-(11.05+.133*y-r)]; return (np.hypot(np.maximum(q[:,0],0),np.maximum(q[:,1],0))+np.minimum(q.max(1),0)-r<-.02)&(Q[:,1]>.45)&(Q[:,1]<11.45)
+    def posa(s,M):
+        I=np.linalg.inv(M); le=min((M@a27(0,s.liv,0,1))[1],(M@np.r_[LAB27,1])[1]-.12); G=np.array([(x,y,z,1.) for y in np.linspace(.6,11.2,9) for x in np.linspace(-17,17,23) for z in np.linspace(-12,12,17)]); G=G[s.dentro(G)]; W=G@M.T; d=np.abs(W[:,1]-le); J=np.where(d<.7)[0]; s.o.hide_render=len(J)<2
+        if len(J)<2: return
+        c=W[J,:3].mean(0); c[1]=le
+        if not s.dentro((np.r_[c,1]@I.T)[None,:3])[0]: k=J[int(np.argmin(d[J]))]; c=W[k,:3].copy(); c[1]=le
+        th=np.arange(s.n)*2*math.pi/s.n; D=np.c_[np.cos(th),0*th,np.sin(th)]; a,b=np.zeros(s.n),np.full(s.n,60.)
+        for _ in range(24): m=(a+b)/2; ok=s.dentro((np.c_[c+D*m[:,None],np.ones(s.n)]@I.T)[:,:3]); a=np.where(ok,m,a); b=np.where(ok,b,m)
+        P=np.r_[c+D*a[:,None],[c]]; s.o.data.vertices.foreach_set('co',(np.c_[P[:,0],-P[:,2],P[:,1]]*K).astype(np.float32).ravel()); s.o.data.update()
 def _lezF04():
     g=globals(); d={a:b for a,b in g.items()}; d['R']=r=type('R_',(dict,),{'__missing__':lambda s_,k_: g['R'][k_]})(); d['ripresa']=lambda f: (r.__setitem__(f.__name__,f),f)[1]; exec(compile(open('/home/claude/corso/lezioni/F04/riprese.py').read(),'F04','exec'),d); return d
+SPW=float(os.environ.get('SPW','.731'))
 def versa_mh():
-    D=_lezF04(); Z,S=D['bagno_f04']('intero',CAMW); w=AcquaQ('f04_mhq',D['acqua'](sporca=.34,nome='acqua_v',tinta=(.50,.47,.35))); prima=set(bpy.data.objects); bacinella(); bpy.context.view_layer.update()
+    D=_lezF04(); Z,S=D['bagno_f04']('intero',CAMW); w=AcquaQ('f04_mhq',D['acqua'](sporca=SPW,nome='acqua_v',tinta=(.33,.31,.23))); prima=set(bpy.data.objects); bacinella(); bpy.context.view_layer.update()
     BO=[o for o in bpy.data.objects if o not in prima and o.type=='MESH' and not o.hide_render]; C=np.concatenate([np.array([tuple(o.matrix_world@Vector(c)) for c in o.bound_box]) for o in BO]); lo,hi=C.min(0),C.max(0); T0=Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2])); print('bacinella: larga',((hi-lo)*10).round(1))
     az=mat('bac_azz27',c=(.0423,.3663,.4621),r=.33,coat=.3)[0]
     for o in BO:
         o['nome']='bacinella'; o['m27']=[float(v) for r in (T0@o.matrix_world) for v in r]; o.parent=None
         for k in o.material_slots: k.link='OBJECT'; k.material=az
-    IN=AcquaBac27(D['grigia']('acqua_in27',.45)); PO=np.load(POSEW); NT=len(PO['t']); H=[ManoPezzo('right'),ManoPezzo('left')]; ST=[]
+    IN=AcquaW(D['grigia']('acqua_in27',.45)); PO=np.load(POSEW); NT=len(PO['t']); H=[ManoPezzo('right'),ManoPezzo('left')]; ST=[]
     for l in ('right','left'):
         q=f'/home/claude/corso/lezioni/F04/manicaw_{l}.npz'
         if not os.path.exists(q): ST.append(None); continue
@@ -32,8 +43,15 @@ def versa_mh():
             for _ in range(4): Dd=f(Y); e_=max(e_,-float(Dd.min())); Y=Y+np.maximum(0,mg-Dd)[:,None]*PG.grad(f,Y) if (Dd<mg).any() else Y
             Y=(Y@X[:3,:3].T+X[:3,3])*(np.array([1.,1,1]) if h==0 else np.array([-1.,1,1])); me.vertices.foreach_set('co',(np.c_[Y[:,0],-Y[:,2],Y[:,1]]*.1).astype(np.float32).ravel()); me.update(); os.environ.get('MISURE') and print('   schiacciato',o.name,round(e_,2),'cm',flush=True)
         if os.environ.get('MISURE'): print('MANO',k,('destra','sinistra')[h],H[h].mis,flush=True)
+    def sporca(k):                                         # l'acqua del water comincia pulita e si sporca mentre arriva quella della bacinella; il getto è sempre sporco
+        m=w.o.data.materials[0]; T=m.node_tree; n=T.nodes.get('quanto_sporca')
+        if n is None:
+            X=[x for x in T.nodes if x.type=='MIX_SHADER' and not x.inputs[0].is_linked and abs(x.inputs[0].default_value-SPW)<1e-4]; print('acqua: nodo trovato',len(X),m.name,flush=True)
+            g=T.nodes.new('ShaderNodeNewGeometry'); z=T.nodes.new('ShaderNodeSeparateXYZ'); n=T.nodes.new('ShaderNodeMapRange'); n.name='quanto_sporca'; T.links.new(g.outputs['Position'],z.inputs[0]); T.links.new(z.outputs[2],n.inputs[0]); n.inputs[1].default_value=2.34; n.inputs[2].default_value=2.75; n.inputs[4].default_value=SPW
+            for x in X: T.links.new(n.outputs[0],x.inputs[0])
+        u=min(1.,max(0.,(k-27)/50.)); n.inputs[3].default_value=.06+(SPW*.85-.06)*u*u*(3-2*u)
     def anim(k):
-        k=int(round(k)); i=k/2.; w.posa(k); M=PO['B'][k]; X=Matrix(np.array(W0)@M@np.linalg.inv(np.array(W0)))
+        k=int(round(k)); i=k/2.; w.posa(k); sporca(k); M=PO['B'][k]; X=Matrix(np.array(W0)@M@np.linalg.inv(np.array(W0)))
         for o in BO: v=o['m27']; o.matrix_world=X@Matrix([list(v[4*j:4*j+4]) for j in range(4)])
         IN.posa(M); IN.o.hide_render=bool(IN.o.hide_render or i>50.6); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
     return dict(n=NT,anim=anim,camp=8)

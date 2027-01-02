@@ -12335,11 +12335,37 @@
 "n": 1,
 "peso": 1700
 }
+],
+"1602": [
+{
+"nome": "manw_right",
+"lez": "F04",
+"v": "2",
+"comando": "mkdir -p fot/manw_right && POSE=/home/claude/corso/mani/mh/posew.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 0 168 $PWD/fot/manw_right/m.npz && touch fot/manw_right/0000.jpg",
+"cartelle": [
+"manw_right"
+],
+"n": 1,
+"peso": 1700
+}
+],
+"1603": [
+{
+"nome": "manw_left",
+"lez": "F04",
+"v": "2",
+"comando": "mkdir -p fot/manw_left && POSE=/home/claude/corso/mani/mh/posew.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 0 168 $PWD/fot/manw_left/m.npz && touch fot/manw_left/0000.jpg",
+"cartelle": [
+"manw_left"
+],
+"n": 1,
+"peso": 1700
+}
 ]
 },
 "avvia": [
-"1600",
-"1601"
+"1602",
+"1603"
 ],
 "giro": 1
 }
