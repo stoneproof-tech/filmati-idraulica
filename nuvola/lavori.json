@@ -16254,6 +16254,84 @@
 "n": 1,
 "peso": 2110
 }
+],
+"1851": [
+{
+"nome": "manFS_right_0004",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_right_0004 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 4 160 $PWD/fot/manFS_right_0004/m.npz && touch fot/manFS_right_0004/0000.jpg",
+"cartelle": [
+"manFS_right_0004"
+],
+"n": 1,
+"peso": 1560
+}
+],
+"1852": [
+{
+"nome": "manFS_right_0120",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_right_0120 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 120 300 $PWD/fot/manFS_right_0120/m.npz && touch fot/manFS_right_0120/0000.jpg",
+"cartelle": [
+"manFS_right_0120"
+],
+"n": 1,
+"peso": 1800
+}
+],
+"1853": [
+{
+"nome": "manFS_right_0260",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_right_0260 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 260 429 $PWD/fot/manFS_right_0260/m.npz && touch fot/manFS_right_0260/0000.jpg",
+"cartelle": [
+"manFS_right_0260"
+],
+"n": 1,
+"peso": 1690
+}
+],
+"1854": [
+{
+"nome": "manFS_left_0004",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_left_0004 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 4 160 $PWD/fot/manFS_left_0004/m.npz && touch fot/manFS_left_0004/0000.jpg",
+"cartelle": [
+"manFS_left_0004"
+],
+"n": 1,
+"peso": 1560
+}
+],
+"1855": [
+{
+"nome": "manFS_left_0120",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_left_0120 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 120 300 $PWD/fot/manFS_left_0120/m.npz && touch fot/manFS_left_0120/0000.jpg",
+"cartelle": [
+"manFS_left_0120"
+],
+"n": 1,
+"peso": 1800
+}
+],
+"1856": [
+{
+"nome": "manFS_left_0260",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_left_0260 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 260 429 $PWD/fot/manFS_left_0260/m.npz && touch fot/manFS_left_0260/0000.jpg",
+"cartelle": [
+"manFS_left_0260"
+],
+"n": 1,
+"peso": 1690
+}
 ]
 },
 "avvia": [
@@ -16315,7 +16393,13 @@
 "1847",
 "1848",
 "1849",
-"1850"
+"1850",
+"1851",
+"1852",
+"1853",
+"1854",
+"1855",
+"1856"
 ],
 "giro": 1
 }

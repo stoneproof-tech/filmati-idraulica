@@ -1,10 +1,10 @@
 # UN CORPO SOLO per i gesti del water (F04): busto, spalle e gomiti trovati nel tempo, poi ogni fotogramma a 24 al secondo.   python3 corpo_f4.py V [secondi] -> posef4_V.npz
-import sys,time; sys.path.insert(0,'/home/claude/corso/mani/mh'); from gesti_f4 import *; CHE=__import__('sys').argv[1]; exec('from gesti_a4 import *' if CHE=='A' else 'pass'); from lavello4 import *; from busto13 import ang; from sifone13 import gomito3; from scipy.optimize import least_squares; from scipy.sparse import lil_matrix; from scipy.interpolate import CubicSpline
+import sys,time; sys.path.insert(0,'/home/claude/corso/mani/mh'); from gesti_f4 import *; CHE=__import__('sys').argv[1]; exec('from gesti_a4 import *' if CHE=='A' else 'from gesti_s4 import *' if CHE=='S' else 'from gesti_p4 import *' if CHE=='P' else 'pass'); from lavello4 import *; from busto13 import ang; from sifone13 import gomito3; from scipy.optimize import least_squares; from scipy.sparse import lil_matrix; from scipy.interpolate import CubicSpline
 CHE=sys.argv[1]; SECO=float(sys.argv[2]) if len(sys.argv)>2 else 120; TF=TEMPI[CHE]['fine']; TI=np.arange(0,TF+.26,.25); n=len(TI); SC=np.array([6.,6.,6.,10.,20.,20.]); SM=np.array([1.5,1.5,1.5,4.,10.,10.])
 ME=[[None if fuori_(CHE,h,t) else mano_(CHE,h,t) for t in TI] for h in (0,1)]; SS_=np.arange(3.,25.,2.); RR=np.interp(SS_,*RS)
 def spalle(x): y,z,cx,ro=x[:4]; r=math.radians(ro); return np.array([cx+SPALLE/2*math.cos(r),y,z-SPALLE/2*math.sin(r)]),np.array([-(cx-SPALLE/2*math.cos(r)),y,z+SPALLE/2*math.sin(r)])
 def fuori_g(W,E,Sp): c=(W+Sp)/2; q=E-c; l=np.linalg.norm(q); return (max(0,q[1]/max(l,1e-6)+.25)*3+max(0,-q[0]/max(l,1e-6)-.35)*3)*min(1,l/8)
-import importlib; ACC=[lambda P: np.full(len(P),99.)]*2; PO_=(lambda t: np.array([np.interp(t,[0,1.4,2.7,3.7,5.6],[88.,86.,62.,62.,94.]),np.interp(t,[0,3.7,5.6],[108.,114.,87.]),np.interp(t,[0,3.9,5.6],[0.,0.,-7.])])) if CHE=='A' else (lambda t: np.array([95.,86.,0.])); POSTO=np.array([PO_(t) for t in TI])      # dove sta il petto: alto, avanti, di lato
+import importlib; ACC=[lambda P: np.full(len(P),99.)]*2; PO_=(lambda t: np.array([np.interp(t,[0,1.4,2.7,3.7,5.6],[88.,86.,62.,62.,94.]),np.interp(t,[0,3.7,5.6],[108.,114.,87.]),np.interp(t,[0,3.9,5.6],[0.,0.,-7.])])) if CHE=='A' else (lambda t: np.array([np.interp(t,[0,3,10.5,13.5],[124.,112.,108.,128.]),np.interp(t,[0,3,13,16],[92.,84.,86.,94.]),np.interp(t,[0,3,14,16],[6.,0.,0.,-22.])])) if CHE=='S' else (lambda t: np.array([95.,86.,0.])); POSTO=np.array([PO_(t) for t in TI])      # dove sta il petto: alto, avanti, di lato
 def libero(W,E,h): P=W+nz(E-W)*SS_[:,None]; return float(np.maximum(0,RR-ACC[h](P)).sum())*.50
 def res(v,tutto=False):
     X=v.reshape(n,6)*SC; e=np.zeros((n,2,6)); I=[]
@@ -25,7 +25,7 @@ def sparso():
     return S
 rng=np.random.default_rng(3); L=[]; t0=time.time()
 while time.time()-t0<SECO or not L:
-    x0=np.tile(np.array([rng.uniform(80,104),rng.uniform(78,104),rng.uniform(-8,8),rng.uniform(-12,12),rng.uniform(70,170),rng.uniform(70,170)])/SC,n)
+    x0=np.tile(np.array([rng.uniform(80,104)+(18 if CHE=='S' else 0),rng.uniform(78,104),rng.uniform(-8,8),rng.uniform(-12,12),rng.uniform(70,170),rng.uniform(70,170)])/SC,n)
     try: s=least_squares(res,x0,jac_sparsity=sparso(),tr_solver='lsmr',max_nfev=25)
     except Exception as ex: print(repr(ex)[:80]); sys.exit(1)
     L.append((s.cost,s.x)); print('prova',len(L),round(s.cost,2),flush=True)
