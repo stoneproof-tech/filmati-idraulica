@@ -16783,6 +16783,32 @@
 "n": 24,
 "peso": 240
 }
+],
+"1858": [
+{
+"nome": "manFS_right_0280",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_right_0280 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 280 429 $PWD/fot/manFS_right_0280/m.npz && touch fot/manFS_right_0280/0000.jpg",
+"cartelle": [
+"manFS_right_0280"
+],
+"n": 1,
+"peso": 1490
+}
+],
+"1859": [
+{
+"nome": "manFS_left_0280",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFS_left_0280 && POSE=/home/claude/corso/mani/mh/posef4_S.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 280 429 $PWD/fot/manFS_left_0280/m.npz && touch fot/manFS_left_0280/0000.jpg",
+"cartelle": [
+"manFS_left_0280"
+],
+"n": 1,
+"peso": 1490
+}
 ]
 },
 "avvia": [
@@ -16849,11 +16875,11 @@
 "1850",
 "1851",
 "1852",
-"1853",
 "1854",
 "1855",
-"1856",
 "1857",
+"1858",
+"1859",
 "1860",
 "1861",
 "1862",

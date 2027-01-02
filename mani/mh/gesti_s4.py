@@ -12,7 +12,7 @@ TUBO=forma(); CIMA=TUBO[0]; DS=nz(TUBO[0]-TUBO[1]); RAG=10.5; CORSA=19.5; GIRI=4
 TS=dict(ent=.2,sopra=1.5,giu=2.9,d_ok=3.3, gi0=3.9,gi1=10.5, tira=11.6,fuori_acqua=12.9,su=14.1, sposta=15.9,posa=17.0,fine=17.9)
 LIVS=30.0
 def attrezzo_s(t):                                         # -> spostamento dell'attrezzo intero, di quanto si piega (attorno a x, attorno a z, in gradi, perno = la punta)
-    T=TS; L=[(T['ent'],(26.,62.,34.,14.,-16.)),(T['sopra'],(6.,34.,15.,10.,-5.)),(T['giu']-.45,(.6,7.,2.6,3.,-1.)),(T['giu'],(0,0,0,0,0))]; U=[(T['tira'],(0,0,0,0,0)),(T['tira']+.5,(0,3.,.4,0,0)),(T['fuori_acqua'],(0,27.,7.,2.,0)),(T['su'],(-3.,46.,11.,4.,2.)),(T['sposta'],(-34.,46.,26.,4.,4.)),(T['posa'],(-35.,31.,27.,4.,3.)),(T['fine'],(-35.,31.,27.,4.,3.))]
+    T=TS; L=[(T['ent'],(26.,62.,34.,14.,-16.)),(T['sopra'],(6.,34.,15.,10.,-5.)),(T['giu']-.45,(.6,7.,2.6,3.,-1.)),(T['giu'],(0,0,0,0,0))]; U=[(T['tira'],(0,0,0,0,0)),(T['tira']+.5,(0,3.,.4,0,0)),(T['fuori_acqua'],(0,27.,7.,2.,0)),(T['su'],(-3.,46.,11.,4.,2.)),(T['sposta'],(-34.,46.,26.,4.,-13.)),(T['posa'],(-35.,31.,27.,4.,-16.)),(T['fine'],(-35.,31.,27.,4.,-16.))]
     Q=L if t<T['giu'] else U
     if t<=Q[0][0]: q=np.array(Q[0][1],float)
     elif t>=Q[-1][0]: q=np.array(Q[-1][1],float)

@@ -4,7 +4,7 @@ os.environ['CHE']='S'
 exec(compile(open('/home/claude/corso/lezioni/E13/mh13.py').read(),'mh13.py','exec'),_U4)
 _t=open('/home/claude/corso/lezioni/F04/ventosa_f4.py').read(); _i=_t.index("_VF='''")+7; _j=_t.index("'''\nexec",_i); _VF=eval("'''"+_t[_i:_j]+"'''"); _VF=_VF[:_VF.index('def ventosa_f4():')]
 _VS='''
-import gesti_s4 as GS4; CAM_S=[(0.,((-25.,146.,106.),(3.,62.,43.),27.,(0,80,48))),(10.8,((-25.,146.,106.),(3.,62.,43.),27.,(0,80,48))),(13.2,((-30.,176.,128.),(-3.,66.,44.),27.,(0,80,48))),(14.2,((-30.,176.,128.),(-3.,66.,44.),27.,(0,70,48))),(16.2,((-36.,178.,136.),(-27.,52.,54.),27.,(-34,50,62)))]; CAM_S=eval(os.environ.get('CAMS')) if os.environ.get('CAMS') else CAM_S
+import gesti_s4 as GS4; CAM_S=[(0.,((-15.,152.,75.),(3.,62.,42.),27.,(0,80,48))),(10.8,((-15.,152.,75.),(3.,62.,42.),27.,(0,80,48))),(13.2,((-17.,184.,90.),(-2.,66.,44.),27.,(0,80,48))),(14.2,((-17.,184.,90.),(-2.,66.,44.),27.,(0,70,48))),(16.2,((-22.,178.,98.),(-25.,54.,55.),27.,(-34,50,62)))]; CAM_S=eval(os.environ.get('CAMS')) if os.environ.get('CAMS') else CAM_S
 _Kb=np.array([[1.,0,0],[0,0,-1],[0,1,0]])
 def m4(R_,p): M=np.eye(4); M[:3,:3]=_Kb@R_@_Kb.T; M[:3,3]=_Kb@np.asarray(p,float)*.1; return Matrix(M.tolist())      # da centimetri (x destra, y alto, z avanti) a Blender
 def sonda_f4():

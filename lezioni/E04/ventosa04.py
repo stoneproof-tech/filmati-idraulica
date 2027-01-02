@@ -21,7 +21,7 @@ else:
             if b>a: e=min(1.,max(0.,(k-a-10)/max(1.,b-a-11))); e=e*e*(3-2*e); V=V*e+s._v(j-1,k)[0]*(1-e)
             elif j+1<len(s.k) and os.environ.get('LENTO','1')=='1' and s.k[j]+s.N[j]<=k and s.k[j+1]-k<60 and s.k[j+1]-k>0 and s.k[j+1]-s.k[j]-s.N[j]<560: e=1-(s.k[j+1]-k)/60.; e=e*e*(3-2*e); V=V*(1-e)+s._v(j+1,s.k[j+1])[0]*e
             return V+np.asarray(W),Z['F'],Z['rip'],int(Z['n']),int(Z['nt'])
-    POSE4=np.load(f'/home/claude/corso/mani/mh/pose04_{CHE_}.npz'); NFV=876 if CHE_=='C' else 284; kD=lambda k: k if k<120 else max(120,k-48)      # nella prova l'acqua corre due secondi in più: le mani aspettano; Kb4=np.array([[1.,0,0],[0,0,-1],[0,1,0]])
+    POSE4=np.load(f'/home/claude/corso/mani/mh/pose04_{CHE_}.npz'); NFV=876 if CHE_=='C' else 284; kD=lambda k: k if k<120 else max(120,k-48); Kb4=np.array([[1.,0,0],[0,0,-1],[0,1,0]])      # nella prova l'acqua corre due secondi in più: le mani aspettano
     def straccio_ogg(nome,f1,f2,col,UV=16):
         A_=[np.load(f'/home/claude/corso/mani/mh/straccio4_{f}.npz') for f in (f1,f2)]; n=int(A_[0]['n']); F=[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(n-1) for i in range(n-1)]; m=tela(col,34); N(m).su('Roughness',.50); o=oggetto(nome,np.zeros((n*n,3)),F,m); o['nome']=nome; [setattr(p,'use_smooth',True) for p in o.data.polygons]; uv=o.data.uv_layers.new(name='UV'); g=np.linspace(0,1,n)
         for l in o.data.loops: i=l.vertex_index; uv.data[l.index].uv=(g[i%n],g[i//n])
