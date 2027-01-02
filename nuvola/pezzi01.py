@@ -10,4 +10,4 @@ for i,(P,env,sc,l) in enumerate(L):
     n=f'{P}{l[0]:04d}'; T[n]=dict(p=P,v=V,f=l); GR[i%NG].append({'nome':n,'lez':'E13','v':V,'comando':(f"python3 ../nuvola/maniche_qui01.py {os.environ['MAN']} && " if os.environ.get('MAN') else '')+f"{env} SOLI={','.join(map(str,l))} NOME={n} RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/{sc}",'cartelle':[n],'n':len(l),'peso':len(l)*10})
 av=[]
 for g in range(NG): k=str(G0+g); av.append(k); J['gruppi'][k]=GR[g]
-J['avvia']=av; json.dump(J,open(q,'w'),ensure_ascii=False,indent=0); json.dump(T,open(R,'w')); print(len(L),'pezzi su',NG,'computer;',sum(len(l[3]) for l in L),'fotogrammi')
+J['avvia']=sorted(set(J.get('avvia') or [])|set(av)); json.dump(J,open(q,'w'),ensure_ascii=False,indent=0); json.dump(T,open(R,'w')); print(len(L),'pezzi su',NG,'computer;',sum(len(l[3]) for l in L),'fotogrammi')

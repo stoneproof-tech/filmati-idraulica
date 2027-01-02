@@ -12,4 +12,4 @@ if len(sys.argv)>8:
         n=f'{P}z{k:04d}'; GR[i%NG].append({'nome':n,'lez':'E13','v':V,'comando':es+f"ZOOM={z} SOLI={k} NOME={n} RIS={RIS} CAMPI=160 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gira01.py",'cartelle':[n],'n':1,'peso':30})
 av=[]
 for g in range(NG): k=str(G0+g); av.append(k); J['gruppi'][k]=GR[g]
-J['avvia']=av; json.dump(J,open(q,'w'),ensure_ascii=False,indent=0); json.dump(T,open(R,'w')); print(len(L),'pezzi su',NG,'computer;',sum(map(len,L)),'fotogrammi; al massimo per computer',max(sum(x['n'] for x in g) for g in GR))
+J['avvia']=sorted(set(J.get('avvia') or [])|set(av)); json.dump(J,open(q,'w'),ensure_ascii=False,indent=0); json.dump(T,open(R,'w')); print(len(L),'pezzi su',NG,'computer;',sum(map(len,L)),'fotogrammi; al massimo per computer',max(sum(x['n'] for x in g) for g in GR))
