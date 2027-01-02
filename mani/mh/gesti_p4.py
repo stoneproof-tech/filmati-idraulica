@@ -2,7 +2,7 @@
 import sys; sys.path.insert(0,'/home/claude/corso/mani/mh'); from gesti_a4 import *; from prese_p4 import TZ
 PP=pickle.load(open('/home/claude/corso/mani/mh/prese_p4.pkl','rb')); GT,GC=[(o[2],np.array(o[3],float),vet(o[4])) for o in (PP['tasto'],PP['palla'])]
 TP=dict(ent=.2,sopra=1.7,lascia=2.2,apre=2.55, vic=4.0,tocca=4.35,preme=4.65,molla=5.05,via=6.5, acqua=4.6,fine=10.2)
-CAR=np.array([2.0,50.,40.]); TASTO_GIU=.32                  # dove la mano lascia la carta; quanto affonda il tasto
+CAR=np.array([2.0,50.,40.]); TASTO_GIU=.22                  # dove la mano lascia la carta; quanto affonda il tasto
 def tasto(t): return TASTO_GIU*(s5(fr_(t,TP['tocca'],TP['preme']))-s5(fr_(t,TP['molla'],TP['molla']+.25)))
 def carta(t):                                              # dove sta la carta finché è in mano o cade
     T=TP; A=CAR+np.array([22.,6.,52.])
