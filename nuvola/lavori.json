@@ -15664,15 +15664,184 @@
 "n": 1,
 "peso": 1460
 }
+],
+"1800": [
+{
+"nome": "v04T0000",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 NOME=v04T0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0000"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "v04T0127",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144 NOME=v04T0127 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0127"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1801": [
+{
+"nome": "v04T0018",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35 NOME=v04T0018 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0018"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "v04T0145",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162 NOME=v04T0145 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0145"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1802": [
+{
+"nome": "v04T0036",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53 NOME=v04T0036 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0036"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "v04T0163",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180 NOME=v04T0163 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0163"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1803": [
+{
+"nome": "v04T0054",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72 NOME=v04T0054 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0054"
+],
+"n": 19,
+"peso": 190
+},
+{
+"nome": "v04T0181",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199 NOME=v04T0181 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0181"
+],
+"n": 19,
+"peso": 190
+}
+],
+"1804": [
+{
+"nome": "v04T0073",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90 NOME=v04T0073 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0073"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "v04T0200",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217 NOME=v04T0200 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0200"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1805": [
+{
+"nome": "v04T0091",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108 NOME=v04T0091 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0091"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "v04T0218",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=218,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,234,235 NOME=v04T0218 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0218"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1806": [
+{
+"nome": "v04T0109",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126 NOME=v04T0109 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0109"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "v04T0236",
+"lez": "E04",
+"v": "1",
+"comando": "CHE=T SOLI=236,237,238,239,240,241,242,243,244,245,246,247,248,249,250,251,252,253 NOME=v04T0236 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/ventosa04.py",
+"cartelle": [
+"v04T0236"
+],
+"n": 18,
+"peso": 180
+}
 ]
 },
 "avvia": [
-"1790",
-"1791",
-"1792",
-"1793",
-"1794",
-"1795"
+"1800",
+"1801",
+"1802",
+"1803",
+"1804",
+"1805",
+"1806"
 ],
 "giro": 1
 }
