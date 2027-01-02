@@ -4,7 +4,7 @@ LATO,DA,A_,ESCE=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; h=0 i
 src=open('/home/claude/corso/lezioni/E13/mani13.py').read(); _nz,_rot,TP=nz,rot,type('T',(),dict(ss=staticmethod(ss))); exec(src[src.index('PETTO='):src.index('def manica_base(')])
 SU,LUNG,NT,PAS,GIU,PRE,MUOVI=15.4,56.,100,.36,9.5,40,26; seme=7 if LATO=='right' else 11
 rb=lambda s: np.interp(s,[0,6,10,14,18,22,26.5,31,40,60],[2.3,2.75,3.05,3.40,3.65,3.78,3.8,3.95,4.3,5.0]); rr=lambda s: np.interp(s,[6,10,14,17,22,26,30,40,60],[4.2,4.35,4.6,4.95,5.4,5.55,5.55,5.7,6.1])
-Z=np.load('/home/claude/corso/mani/mh/pose13.npz'); D=[(Z['W'][h][k],Z['E'][h][k],Z['Sp'][h][k],Z['do'][h][k]) for k in range(DA,A_)]
+Z=np.load(os.environ.get('POSE') or '/home/claude/corso/mani/mh/pose13.npz'); D=[(Z['W'][h][k],Z['E'][h][k],Z['Sp'][h][k],Z['do'][h][k]) for k in range(DA,A_)]
 th=np.linspace(0,2*math.pi,NT,endpoint=False); t2=np.linspace(0,2*math.pi,44,endpoint=False); n=int(round((LUNG+GIU)/PAS)); rg=np.random.default_rng(seme)
 def tubo(ce,fr,ra,f,do,th): z0=nz(do-f*(do@f)); y0=np.cross(z0,f); return np.array([ce[k]+np.outer(np.cos(th)*ra[k],fr[k]@y0)+np.outer(np.sin(th)*ra[k],fr[k]@z0) for k in range(len(ce))])
 def braccio_t(W,E,S,do): f,Q,c,fr=strada3(W,E,S,0.,SU+LUNG+5,.7); ra=rb(Q); z0=nz(do-f*(do@f)); y0=np.cross(z0,f); return np.array([c[k]+np.outer(np.cos(t2)*ra[k]*1.02,fr[k]@y0)+np.outer(np.sin(t2)*ra[k]*.98,fr[k]@z0) for k in range(len(c))])

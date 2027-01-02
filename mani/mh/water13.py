@@ -6,6 +6,7 @@ LAB=np.array([-15.1*.93,7.75,-12.0*.93]); SEC=96; N24=int(SEC*2/1.25/1.0)
 def dove(i): e=va(i,0,12); u=va(i,(SEC-22)/1.25,(SEC-4)/1.25); a=(2+13*e+74*min(1.,max(0.,(i-12.4)/38.)))*(1-.93*u); return T4((46-32.3*e+34*u,70-9.3*e+14*u,44))@R4((0,0,1),a)@R4((0,1,0),90-48.)@T4(-LAB),a      # i: dodicesimi di secondo
 BAC=T4((0,72.6,-1.5))                                      # dal sistema delle prese (ORLO di sifone13) a quello della bacinella
 SPEC=np.diag([-1.,1,1,1])
+def sdf_bacinella(): return [estruso([(-16.4,-72.6),(16.4,-72.6),(18.45,-61.3),(-18.45,-61.3)],-12.,15.),ORLO]      # [mano destra: il fondo, mano sinistra: l'orlo]
 if __name__=='__main__':
     M=PresaG(1); M.prepara(); P=[]
     for i_ in (25,45,65,85):
