@@ -12,7 +12,10 @@ def acqua_vaso(S,liv=23.2,fino=.70):                        # quando il water è
     if liv>31.5:
         Z_=np.load('/home/claude/corso/mani/mh/wc_bordo.npz'); i=int(Z_['B'].shape[1]*.75); ba=Z_['CE'][:,1]-Z_['B'][:,i]; l=np.arange(30.,38.,.25); b=np.interp(l,Z_['LV'],ba); S.zona=np.maximum(S.zona,S.F.zona([np.r_[np.c_[b-.10,l],np.c_[np.full(len(l),29.5),l][::-1]]])); acqua_vaso_posa(S,liv)
     return S
-globals()['acqua_vaso']=acqua_vaso; acqua_vaso_sez=acqua_vaso
+_ap=acqua_vaso_posa
+def acqua_vaso_posa(S,liv,liv2=None,onda=None):
+    _ap(S,liv,liv2,onda)
+    if liv2 is not None and liv>31.5: F=S.F; u=F.u0+(np.arange(F.w)+.5)*F.r; v=F.v0+(np.arange(F.h)+.5)*F.r; sx=(u>26.9)[None,:]|((v>29.)[:,None]&(u>22.)[None,:]); F.mostra(np.where(sx,F.livello(S.zona,liv,onda),F.livello(S.zona,liv2)))
 def sez_f4():
     d=R0_[SEZ](); a=d['anim']; return dict(n=max(1,int(math.ceil(d['n']*V15))),anim=lambda k: a(k/V15),camp=8)
 R0_=dict(R); R['sez_f4']=sez_f4

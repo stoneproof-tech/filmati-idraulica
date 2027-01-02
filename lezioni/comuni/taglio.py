@@ -178,7 +178,7 @@ def pelo_dentro(Z,ident,c,m,n=120,nome='acqua',vecchio=None,fuori=.08):
 def carta_bagnata(r,seme,nome='carta_wc'):
     m=bpy.data.materials.get('carta_bg')
     if not m: m,n=mat('carta_bg',c=(.72,.69,.60),r=.55,sss=.25); tc=n('ShaderNodeTexCoord'); t=n('ShaderNodeTexNoise',{'Vector':tc.outputs['Object'],'Scale':3.2,'Detail':8.0,'Roughness':.6}); b=n('ShaderNodeBump',{'Height':t.outputs[0],'Strength':.7,'Distance':.10}); n.su('Normal',b.outputs[0]); c=n('ShaderNodeValToRGB',{0:t.outputs[0]}); e=c.color_ramp.elements; e[0].position=.35; e[0].color=(.42,.37,.27,1); e[1].position=.62; e[1].color=(.80,.78,.71,1); n.su('Base Color',c.outputs[0])
-    from mathutils import noise; n=54; q=Vector((seme*3.1,seme*1.7,seme*.9)); V=[]
+    from mathutils import noise; noise.seed_set(int(seme)+101); n=54; q=Vector((seme*3.1,seme*1.7,seme*.9)); V=[]
     for j in range(n):
         for i in range(n): a=Vector((i/(n-1)*2-1,j/(n-1)*2-1,0)); p=noise.noise_vector(a*1.15+q)*1.05+noise.noise_vector(a*2.6+q*2)*.42+noise.noise_vector(a*6.5+q)*.13+Vector((a.x,a.y,0))*.42; V.append((p.x,p.y,p.z*.75))
     me=bpy.data.meshes.new('carta_b'); me.from_pydata(V,[],[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(n-1) for i in range(n-1)]); me.materials.append(m); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o=bpy.data.objects.new('carta_b',me); o.scale=(r*1.15,r*1.05,r*.95); o['nome']=nome; bpy.context.scene.collection.objects.link(o); sp=o.modifiers.new('s','SOLIDIFY'); sp.thickness=.05; return o
