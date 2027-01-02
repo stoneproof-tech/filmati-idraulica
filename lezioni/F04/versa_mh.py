@@ -19,7 +19,7 @@ class AcquaW:                                              # l'acqua ferma dentr
         P=np.r_[c+D*a[:,None],[c]]; s.o.data.vertices.foreach_set('co',(np.c_[P[:,0],-P[:,2],P[:,1]]*K).astype(np.float32).ravel()); s.o.data.update()
 def _lezF04():
     g=globals(); d={a:b for a,b in g.items()}; d['R']=r=type('R_',(dict,),{'__missing__':lambda s_,k_: g['R'][k_]})(); d['ripresa']=lambda f: (r.__setitem__(f.__name__,f),f)[1]; exec(compile(open('/home/claude/corso/lezioni/F04/riprese.py').read(),'F04','exec'),d); return d
-SPW=float(os.environ.get('SPW','.731'))
+SPW=float(os.environ.get('SPW','.561'))
 def versa_mh():
     D=_lezF04(); Z,S=D['bagno_f04']('intero',CAMW); w=AcquaQ('f04_mhq',D['acqua'](sporca=SPW,nome='acqua_v',tinta=(.33,.31,.23))); prima=set(bpy.data.objects); bacinella(); bpy.context.view_layer.update()
     BO=[o for o in bpy.data.objects if o not in prima and o.type=='MESH' and not o.hide_render]; C=np.concatenate([np.array([tuple(o.matrix_world@Vector(c)) for c in o.bound_box]) for o in BO]); lo,hi=C.min(0),C.max(0); T0=Matrix.Translation((-(lo[0]+hi[0])/2,-(lo[1]+hi[1])/2,-lo[2])); print('bacinella: larga',((hi-lo)*10).round(1))
@@ -41,6 +41,7 @@ def versa_mh():
         for o in H[h].O[:4]:                               # gomma e polsino non entrano nella bacinella: dove toccano si schiacciano
             me=o.data; V=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',V); V=V.reshape(-1,3); Y=np.c_[V[:,0],V[:,2],-V[:,1]]*10.*(np.array([1.,1,1]) if h==0 else np.array([-1.,1,1])); Y=Y@Xi[:3,:3].T+Xi[:3,3]; mg=.05 if o.name.startswith('mh_guanto') else .07 if o.name.startswith('mh_orlo') else .16; e_=0.
             for _ in range(4): Dd=f(Y); e_=max(e_,-float(Dd.min())); Y=Y+np.maximum(0,mg-Dd)[:,None]*PG.grad(f,Y) if (Dd<mg).any() else Y
+            if h==0: Y[:,1]=np.minimum(Y[:,1],-72.6-(.05 if o.name.startswith('mh_guanto') else .06 if o.name.startswith('mh_orlo') else .13 if o.name.startswith('mh_fodera') else .24)+np.maximum(0,Y[:,2]-14.9)*1.1)      # il polsino largo sta tutto sotto il fondo, e risale solo davanti
             Y=(Y@X[:3,:3].T+X[:3,3])*(np.array([1.,1,1]) if h==0 else np.array([-1.,1,1])); me.vertices.foreach_set('co',(np.c_[Y[:,0],-Y[:,2],Y[:,1]]*.1).astype(np.float32).ravel()); me.update(); os.environ.get('MISURE') and print('   schiacciato',o.name,round(e_,2),'cm',flush=True)
         if os.environ.get('MISURE'): print('MANO',k,('destra','sinistra')[h],H[h].mis,flush=True)
     def sporca(k):                                         # l'acqua del water comincia pulita e si sporca mentre arriva quella della bacinella; il getto è sempre sporco
@@ -53,7 +54,7 @@ def versa_mh():
     def anim(k):
         k=int(round(k)); i=k/2.; w.posa(k); sporca(k); M=PO['B'][k]; X=Matrix(np.array(W0)@M@np.linalg.inv(np.array(W0)))
         for o in BO: v=o['m27']; o.matrix_world=X@Matrix([list(v[4*j:4*j+4]) for j in range(4)])
-        IN.posa(M); IN.o.hide_render=bool(IN.o.hide_render or i>50.6); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
+        IN.posa(M); IN.o.hide_render=bool(IN.o.hide_render or np.degrees(np.arccos(np.clip(M[1,1],-1,1)))>84); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
     return dict(n=NT,anim=anim,camp=8)
 R['versa_mh']=versa_mh
 '''

@@ -1,0 +1,1 @@
+cd /home/claude/filmati-idraulica; cp ../corso/mani/mh/*.py ../corso/mani/mh/{prese13,scelte13,passa13}.pkl ../corso/mani/mh/{moto13,pose13}.npz ../corso/mani/mh/busto13.npy mani/mh/; cp ../corso/lezioni/E13/*.py lezioni/E13/; cp ../corso/acqua/flusso.py acqua/
