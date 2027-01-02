@@ -7,7 +7,7 @@ for a in sys.argv[5:]:
         t,ps=(t.split(':')+['1'])[:2]; da,al=map(int,t.split('-')); K=list(range(da,al+1,int(ps))); n=max(1,round(len(K)/NF)); L+=[(P,env,sc,K[round(i*len(K)/n):round((i+1)*len(K)/n)]) for i in range(n)]
 NG=min(NG,len(L)); GR=[[] for _ in range(NG)]
 for i,(P,env,sc,l) in enumerate(L):
-    n=f'{P}{l[0]:04d}'; T[n]=dict(p=P,v=V,f=l); GR[i%NG].append({'nome':n,'lez':'E04','v':V,'comando':(f"python3 ../nuvola/maniche_qui04.py {os.environ['MAN']} && " if os.environ.get('MAN') else os.environ.get('PRIMA',''))+f"{env} SOLI={','.join(map(str,l))} NOME={n} RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/{sc}",'cartelle':[n],'n':len(l),'peso':len(l)*10})
+    n=f'{P}{l[0]:04d}'; T[n]=dict(p=P,v=V,f=l); GR[i%NG].append({'nome':n,'lez':'E04','v':V,'comando':(f"python3 ../nuvola/maniche_qui04.py {os.environ['MAN']} && " if os.environ.get('MAN') else os.environ.get('PRIMA',''))+f"{env} SOLI={','.join(map(str,l))} NOME={n} RIS=1280x720 CAMPI={os.environ.get('CAMPI','30')} VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/{sc}",'cartelle':[n],'n':len(l),'peso':len(l)*10})
 av=[]
 for g in range(NG): k=str(G0+g); av.append(k); J['gruppi'][k]=GR[g]
 J['avvia']=sorted(set(J.get('avvia') or [])|set(av)); json.dump(J,open(q,'w'),ensure_ascii=False,indent=0); json.dump(T,open(R,'w')); print(len(L),'pezzi su',NG,'computer;',sum(len(l[3]) for l in L),'fotogrammi')
