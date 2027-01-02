@@ -17330,6 +17330,154 @@
 "n": 20,
 "peso": 200
 }
+],
+"1905": [
+{
+"nome": "wP0000",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 NOME=wP0000 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0000"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "wP0163",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182 NOME=wP0163 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0163"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1906": [
+{
+"nome": "wP0020",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40 NOME=wP0020 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0020"
+],
+"n": 21,
+"peso": 210
+},
+{
+"nome": "wP0183",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202 NOME=wP0183 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0183"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1907": [
+{
+"nome": "wP0041",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60 NOME=wP0041 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0041"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "wP0203",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223 NOME=wP0203 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0203"
+],
+"n": 21,
+"peso": 210
+}
+],
+"1908": [
+{
+"nome": "wP0061",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80 NOME=wP0061 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0061"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "wP0224",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=224,225,226,227,228,229,230,231,232,233,234,235,236,237,238,239,240,241,242,243 NOME=wP0224 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0224"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1909": [
+{
+"nome": "wP0081",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101 NOME=wP0081 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0081"
+],
+"n": 21,
+"peso": 210
+}
+],
+"1910": [
+{
+"nome": "wP0102",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121 NOME=wP0102 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0102"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1911": [
+{
+"nome": "wP0122",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141 NOME=wP0122 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0122"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1912": [
+{
+"nome": "wP0142",
+"lez": "F04",
+"v": "1",
+"comando": "python3 ../nuvola/maniche_quiF.py P && CHE=P SOLI=142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160,161,162 NOME=wP0142 RIS=1280x720 CAMPI=30 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/prova_f4.py",
+"cartelle": [
+"wP0142"
+],
+"n": 21,
+"peso": 210
+}
 ]
 },
 "avvia": [
@@ -17445,7 +17593,15 @@
 "1901",
 "1902",
 "1903",
-"1904"
+"1904",
+"1905",
+"1906",
+"1907",
+"1908",
+"1909",
+"1910",
+"1911",
+"1912"
 ],
 "giro": 1,
 "nota": "carta uguale su tutti i computer"
