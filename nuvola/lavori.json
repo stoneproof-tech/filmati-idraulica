@@ -16332,6 +16332,19 @@
 "n": 1,
 "peso": 1690
 }
+],
+"1857": [
+{
+"nome": "manFP_right_0004",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFP_right_0004 && POSE=/home/claude/corso/mani/mh/posef4_P.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 4 158 $PWD/fot/manFP_right_0004/m.npz && touch fot/manFP_right_0004/0000.jpg",
+"cartelle": [
+"manFP_right_0004"
+],
+"n": 1,
+"peso": 1540
+}
 ]
 },
 "avvia": [
@@ -16399,7 +16412,8 @@
 "1853",
 "1854",
 "1855",
-"1856"
+"1856",
+"1857"
 ],
 "giro": 1
 }
