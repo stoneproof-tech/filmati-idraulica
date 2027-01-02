@@ -3,7 +3,7 @@
 exec(compile(open('/home/claude/corso/lezioni/E13/mh13.py').read(),'mh13.py','exec'),_U4)
 _G01='''
 _s=open('/home/claude/corso/lezioni/E01/sopra01.py').read(); _s=_s[_s.index("_S01=\\'\\'\\'")+8:]; exec(compile(_s[:_s.index("\\'\\'\\'")],'sopra01_dentro','exec'))
-N_GRU=46; UC=((.10,-8.95,-1.05),(-.12,-.45,-5.36),41.5); QU=os.environ.get('QUALE','giu1'); LU=os.environ.get('LUCE','sopra')
+N_GRU=int(os.environ.get('NGRU','46')); UC=((.10,-8.95,-1.05),(-.12,-.45,-5.36),41.5); QU=os.environ.get('QUALE','giu1'); LU=os.environ.get('LUCE','sopra')
 def alto01(w): p,t,l=w[:3]; f=lambda q: (q[0]*.1,-q[2]*.1+2.6,q[1]*.1-9.18); return f(p),f(t),l
 TC=alto01(CA01 if QU=='giu1' else CB01); _v=dict(n=0)
 def gru01():

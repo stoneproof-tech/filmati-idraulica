@@ -40,7 +40,7 @@ def sopra01(che):
         return np.eye(3),np.array([0,PO['cap'][k][0],0.])
     def bl(R,t): C=np.array([[1.,0,0],[0,0,-1],[0,1,0]]); M=np.eye(4); M[:3,:3]=C@R@C.T; M[:3,3]=C@(t+OFF)*.1; return Matrix(M.tolist())      # dal sistema delle mani a Blender
     def mano(h,k):
-        if k>=NT or PO['fuori'][h][k]: H[h].togli(); return
+        if k>=NT or PO['fuori'][h][k] or (senza and h==1): H[h].togli(); return
         sp=np.array([1.,1,1]) if h==0 else np.array([-1.,1,1]); R,W=PO['R'][h][k],PO['W'][h][k]+OFF; q=dict(R=R,W=W,p=_ang13(PO['v'][h][k],PO['po'][h][k]),E=PO['E'][h][k]+OFF,Sp=PO['Sp'][h][k]+OFF); m=None
         if os.environ.get('SENZA_MANICA'): m=False
         elif ST[h]: m=ST[h].dai(k,W)

@@ -4,7 +4,7 @@ V,G0,NG,NF=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); q='/h
 for a in sys.argv[5:]:
     P,env,sc,tr=a.split('|')
     for t in tr.split(','):
-        da,al=map(int,t.split('-')); K=list(range(da,al+1)); n=max(1,round(len(K)/NF)); L+=[(P,env,sc,K[round(i*len(K)/n):round((i+1)*len(K)/n)]) for i in range(n)]
+        t,ps=(t.split(':')+['1'])[:2]; da,al=map(int,t.split('-')); K=list(range(da,al+1,int(ps))); n=max(1,round(len(K)/NF)); L+=[(P,env,sc,K[round(i*len(K)/n):round((i+1)*len(K)/n)]) for i in range(n)]
 NG=min(NG,len(L)); GR=[[] for _ in range(NG)]
 for i,(P,env,sc,l) in enumerate(L):
     n=f'{P}{l[0]:04d}'; T[n]=dict(p=P,v=V,f=l); GR[i%NG].append({'nome':n,'lez':'E13','v':V,'comando':f"{env} SOLI={','.join(map(str,l))} NOME={n} RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/{sc}",'cartelle':[n],'n':len(l),'peso':len(l)*10})
