@@ -6,11 +6,14 @@ exec(compile(open('/home/claude/corso/lezioni/E01/bagno13.py').read(),'bagno13.p
 import lavabo13 as L1, prese01 as P1, gesti01 as G01
 OFF=np.array([0.,74.,26.])                                 # da «centro del tappo» ai centimetri della scena del bagno
 CA01=((-7,156,61),(.5,76,29.5),52.,9,(0,80,30)); CB01=((-3,159,62),(0,79,18.5),37.,9,(0,76,27))      # gli occhi: vicino al tappo; su tutto il lavabo
-def occhi(u):                                              # u=0 tutto il lavabo, u=1 vicino al tappo
-    u=liscio(u); f=[[a*(1-u)+b*u for a,b in zip(CB01[k],CA01[k])] for k in (0,1,4)]; return f[0],f[1],1/((1-u)/CB01[2]+u/CA01[2]),9,f[2]
+LATO=np.array([-17.,-6.,-7.])*float(os.environ.get('LATO','1'))      # la testa si sposta un poco a sinistra, così il braccio destro non copre il lavoro
+def occhi(u,la=0.):                                        # u=0 tutto il lavabo, u=1 vicino al tappo
+    u=liscio(u); f=[[a*(1-u)+b*u for a,b in zip(CB01[k],CA01[k])] for k in (0,1,4)]; f[0]=tuple(a+b*la for a,b in zip(f[0],LATO)); return f[0],f[1],1/((1-u)/CB01[2]+u/CA01[2]),9,f[2]
 _cam=dict(n=0)
-def guarda(u):                                             # la prima volta (quando si misurano le luci) gli occhi stanno sempre nello stesso posto: così tutte le riprese hanno la stessa luce
-    _cam['n']+=1; cam_cm(*occhi(0. if _cam['n']==1 else u)) if 'cam_cm' in globals() else _e01()['cam_cm'](*occhi(0. if _cam['n']==1 else u))
+def guarda(u,la=0.):                                             # la prima volta (quando si misurano le luci) gli occhi stanno sempre nello stesso posto: così tutte le riprese hanno la stessa luce
+    _cam['n']+=1; u,la=(0.,0.) if _cam['n']==1 else (u,la); (cam_cm if 'cam_cm' in globals() else _e01()['cam_cm'])(*occhi(u,la))
+    if la>0:                                               # anche con la testa un poco di lato, il bordo del lavabo resta dritto: le braccia entrano dal basso
+        c=bpy.context.scene.camera; bpy.context.view_layer.update(); q0=c.matrix_world.to_quaternion(); z=q0@Vector((0,0,1)); x=Vector((0,1,0)).cross(z).normalized(); y=z.cross(x); q1=Matrix((x,y,z)).transposed().to_quaternion(); c.rotation_mode='QUATERNION'; c.rotation_quaternion=q0.slerp(q1,la); bpy.context.view_layer.update()
 def capelli_tappo(seme=5):                                 # la ciocca avvolta attorno al gambo del tappo e che pende: cm, dal centro del tappo, verso il basso
     rg=np.random.default_rng(seme); L=[]
     for i in range(330):
@@ -59,7 +62,7 @@ def sopra01(che):
             else: u=fr(k,KSC+2,KSC+92); w.posa(y,f,vort=.97*sm_(fr(k,KSC+6,KSC+44)),fondo=71.4,r0=1.7+.9*u,mare=.05*(1-u)); giu=bool(w.o.hide_render); [setattr(o,'hide_render',giu) for o in bo.o+spi.o]; giu or (bo.posa(f),spi.posa(f,.97*sm_(fr(k,KSC+12,KSC+48))))
             sp.posa(f,(0,ca,19.3),forza=1. if 104<k<254 else 0)
     def anim(k):
-        k=int(round(k)); guarda(FS); acqua_b(k) if che=='B' else None; kk=k; k=min(k,NT-1); Kc,pc=cap(k); M=bl(Kc,pc); [setattr(o,'matrix_world',M) for o in T]
+        k=int(round(k)); guarda(FS,liscio(fra1(k,2,44))*(1-liscio(fra1(k,268,316))) if che=='A' else liscio(fra1(k,2,38))*(1-liscio(fra1(k,318,392)))); acqua_b(k) if che=='B' else None; kk=k; k=min(k,NT-1); Kc,pc=cap(k); M=bl(Kc,pc); [setattr(o,'matrix_world',M) for o in T]
         if H_:                                             # la ciocca segue il gambo, poi pende; quando la sinistra tira, va con lei
             C,Q,g=G01.ciocca(Kc,pc,SV); Q=np.array(Q); ix=np.clip(np.searchsorted(g,SV),0,len(g)-1); P=C+np.einsum('nij,nj->ni',Q[ix],LO)
             t=k/24.; u=ss_(min(1.,max(0.,(t-G01.TA['tira'])/.5)))
