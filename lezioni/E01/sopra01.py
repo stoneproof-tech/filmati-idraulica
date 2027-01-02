@@ -56,10 +56,10 @@ def sopra01(che):
         w=g['specchio1'](Z,.30); bo=g['Bolle'](w); spi=g['Spirali'](w); G=g['getto_dritto'](acqua(sporca=.30,nome='getto_g',tinta=(.74,.84,.90)),'getto',34,22); G[0]['nome']='acqua'; sp=g['Spruzzi'](54,5,(.05,.13)); fo=74.+float(L1.ceramica(np.array([[0.,0.,-6.85]]))[0])/-.80 if False else 74.+float(L1._f(np.array([[0.,-6.85]]))[0]); BOC=g['BOC1']; v3_=g['v3']; fr=g['fra']; sm_=g['sm']
         def acqua_b(k):
             f=k/2.; y=72.0 if k<106 else 72.7+5.0*fr(min(k,256),106,256)**.72; y1=77.7
-            if k>=KSC: y=y1-(y1-71.9)*fr(k,KSC+2,KSC+92)**1.12
+            if k>=KSC: y=y1-(y1-71.9)*min(1.,max(0.,fr(k,KSC+2,KSC+92)))**1.12
             on=94<k<262; ca=max(y,fo) if y>fo else fo; getto_ca=ca*K-.01; g['getto_dritto_posa'](G,tuple(v3_(*BOC)),getto_ca,.062 if on else 0,f*1.3,testa=min(1,max(.03,fr(k,95,103))),coda=0 if k<252 else sm_(fr(k,252,260)),strozza=.18,trem=.05)
             if k<KSC: w.posa(y,f,getto=(0,19.4),forza=1. if 104<k<256 else max(0,1-(k-256)/16.)*.5 if k>=256 else 0,mare=.05); [setattr(o,'hide_render',True) for o in bo.o+spi.o]
-            else: u=fr(k,KSC+2,KSC+92); w.posa(y,f,vort=.97*sm_(fr(k,KSC+6,KSC+44)),fondo=71.4,r0=1.7+.9*u,mare=.05*(1-u)); giu=bool(w.o.hide_render); [setattr(o,'hide_render',giu) for o in bo.o+spi.o]; giu or (bo.posa(f),spi.posa(f,.97*sm_(fr(k,KSC+12,KSC+48))))
+            else: u=min(1.,max(0.,fr(k,KSC+2,KSC+92))); w.posa(y,f,vort=.97*sm_(fr(k,KSC+6,KSC+44)),fondo=71.4,r0=1.7+.9*u,mare=.05*(1-u)); giu=bool(w.o.hide_render); [setattr(o,'hide_render',giu) for o in bo.o+spi.o]; giu or (bo.posa(f),spi.posa(f,.97*sm_(fr(k,KSC+12,KSC+48))))
             sp.posa(f,(0,ca,19.3),forza=1. if 104<k<254 else 0)
     def anim(k):
         k=int(round(k)); guarda(FS,liscio(fra1(k,2,44))*(1-liscio(fra1(k,268,316))) if che=='A' else liscio(fra1(k,2,38))*(1-liscio(fra1(k,318,392)))); acqua_b(k) if che=='B' else None; kk=k; k=min(k,NT-1); Kc,pc=cap(k); M=bl(Kc,pc); [setattr(o,'matrix_world',M) for o in T]
