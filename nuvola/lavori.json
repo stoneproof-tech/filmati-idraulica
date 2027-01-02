@@ -15858,11 +15858,245 @@
 "n": 1,
 "peso": 930
 }
+],
+"1810": [
+{
+"nome": "s04U0000",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=U SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 NOME=s04U0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04U0000"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04U0080",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=U SOLI=80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99 NOME=s04U0080 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04U0080"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04C0018",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=C SOLI=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35 NOME=s04C0018 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04C0018"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1811": [
+{
+"nome": "s04U0020",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=U SOLI=20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39 NOME=s04U0020 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04U0020"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04A0000",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=A SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 NOME=s04A0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04A0000"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1812": [
+{
+"nome": "s04U0040",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=U SOLI=40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59 NOME=s04U0040 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04U0040"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04A0018",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=A SOLI=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35 NOME=s04A0018 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04A0018"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1813": [
+{
+"nome": "s04U0060",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=U SOLI=60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79 NOME=s04U0060 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04U0060"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04C0000",
+"lez": "E04",
+"v": "1",
+"comando": "SEZ=C SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 NOME=s04C0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04C0000"
+],
+"n": 18,
+"peso": 180
+}
+],
+"1814": [
+{
+"nome": "s04Z0000",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19 NOME=s04Z0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0000"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04Z0100",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120 NOME=s04Z0100 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0100"
+],
+"n": 21,
+"peso": 210
+}
+],
+"1815": [
+{
+"nome": "s04Z0020",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39 NOME=s04Z0020 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0020"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04Z0121",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140 NOME=s04Z0121 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0121"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1816": [
+{
+"nome": "s04Z0040",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59 NOME=s04Z0040 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0040"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04Z0141",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160 NOME=s04Z0141 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0141"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1817": [
+{
+"nome": "s04Z0060",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79 NOME=s04Z0060 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0060"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04Z0161",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180 NOME=s04Z0161 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0161"
+],
+"n": 20,
+"peso": 200
+}
+],
+"1818": [
+{
+"nome": "s04Z0080",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99 NOME=s04Z0080 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0080"
+],
+"n": 20,
+"peso": 200
+},
+{
+"nome": "s04Z0181",
+"lez": "E04",
+"v": "1",
+"comando": "bash ../nuvola/sez_qui.sh && SEZ=Z SOLI=181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200 NOME=s04Z0181 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E04 esegui /home/claude/corso/lezioni/E04/sezioni04.py",
+"cartelle": [
+"s04Z0181"
+],
+"n": 20,
+"peso": 200
+}
 ]
 },
 "avvia": [
-"1796",
-"1797"
+"1810",
+"1811",
+"1812",
+"1813",
+"1814",
+"1815",
+"1816",
+"1817",
+"1818"
 ],
 "giro": 1
 }

@@ -21,7 +21,7 @@ else:
             if b>a: e=min(1.,max(0.,(k-a-10)/max(1.,b-a-11))); e=e*e*(3-2*e); V=V*e+s._v(j-1,k)[0]*(1-e)
             elif j+1<len(s.k) and os.environ.get('LENTO','1')=='1' and s.k[j]+s.N[j]<=k and s.k[j+1]-k<60 and s.k[j+1]-k>0 and s.k[j+1]-s.k[j]-s.N[j]<560: e=1-(s.k[j+1]-k)/60.; e=e*e*(3-2*e); V=V*(1-e)+s._v(j+1,s.k[j+1])[0]*e
             return V+np.asarray(W),Z['F'],Z['rip'],int(Z['n']),int(Z['nt'])
-    POSE4=np.load(f'/home/claude/corso/mani/mh/pose04_{CHE_}.npz'); NFV=876 if CHE_=='C' else 236; Kb4=np.array([[1.,0,0],[0,0,-1],[0,1,0]])
+    POSE4=np.load(f'/home/claude/corso/mani/mh/pose04_{CHE_}.npz'); NFV=876 if CHE_=='C' else 284; kD=lambda k: k if k<120 else max(120,k-48)      # nella prova l'acqua corre due secondi in più: le mani aspettano; Kb4=np.array([[1.,0,0],[0,0,-1],[0,1,0]])
     def straccio_ogg(nome,f1,f2,col,UV=16):
         A_=[np.load(f'/home/claude/corso/mani/mh/straccio4_{f}.npz') for f in (f1,f2)]; n=int(A_[0]['n']); F=[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(n-1) for i in range(n-1)]; m=tela(col,34); N(m).su('Roughness',.50); o=oggetto(nome,np.zeros((n*n,3)),F,m); o['nome']=nome; [setattr(p,'use_smooth',True) for p in o.data.polygons]; uv=o.data.uv_layers.new(name='UV'); g=np.linspace(0,1,n)
         for l in o.data.loops: i=l.vertex_index; uv.data[l.index].uv=(g[i%n],g[i//n])
@@ -44,7 +44,7 @@ else:
         LE=[o for o in bpy.data.objects if o.name.split('.')[0]=='leva']; LL=[o.matrix_world.copy() for o in LE]; CL=Matrix.Translation((-1.57,2.28,1.33)); getto_posa.da=(G4.TD['apre']+.22)*15.
         for o in [B.g]+list(B.sp): o.hide_render=True
         def rubinetto_(k):                                 # la leva, il getto, e l'acqua che corre nello scarico senza fermarsi
-            t=k/24.; A_=CL@Matrix.Rotation(math.radians(G4.levaD(t)),4,'Y')@CL.inverted(); [setattr(o,'matrix_world',A_@m) for o,m in zip(LE,LL)]; on=G4.s5(G4.levaD(t)/G4.APE*1.1); ve=G4.s5((t-G4.TD['apre']-.45)/.7)*(1-G4.s5((t-G4.TD['chiu']-.35)/1.6)); return on,ve
+            t=kD(k)/24.; A_=CL@Matrix.Rotation(math.radians(G4.levaD(t)),4,'Y')@CL.inverted(); [setattr(o,'matrix_world',A_@m) for o,m in zip(LE,LL)]; on=G4.s5(G4.levaD(t)/G4.APE*1.1); ve=G4.s5((t-G4.TD['apre']-.45)/.7)*(1-G4.s5((t-G4.TD['chiu']-.35)/1.6)); return on,ve
         def mano(h,k):
             if k>=NT or PO['fuori'][h][k]: H[h].togli(); return
             t=k/24.; q=dict(R=PO['R'][h][k],W=PO['W'][h][k],p=_ang13(PO['v'][h][k],PO['po'][h][k]),E=PO['E'][h][k],Sp=PO['Sp'][h][k]); f=None
@@ -87,16 +87,17 @@ else:
         def occhiD(u): M_=mira+Vector((-.10,.98,.55))*u; z=(P0c-M_).normalized(); x=Vector((0,1,0)).cross(z).normalized(); y=z.cross(x); q=Matrix((x,y,z)).transposed().to_quaternion(); cam_.rotation_mode='QUATERNION'; cam_.location=P0c; cam_.rotation_quaternion=Q0c.slerp(q,u); cam_.data.lens=LENTE*(1-.10*u); bpy.context.view_layer.update()      # per il rubinetto si alza un poco lo sguardo
         def anim(k):
             k=int(round(k)); stc['n']+=1; occhi4(0. if stc['n']==1 or CHE_=='D' else G4.s5(k/46.)*(1-G4.s5((k-834)/40.)))
-            if CHE_=='D' and stc['n']>1: occhiD(G4.s5(k/34.)*(1-G4.s5((k-198)/36.)))
+            if CHE_=='D' and stc['n']>1: occhiD(G4.s5(k/34.)*(1-G4.s5((k-246)/36.)))
             if k<st['k']: st['k']=-1; [(v.h.fill(0),v.v.fill(0)) for v in B.V.values()]
             while st['k']<k: st['k']+=1; acqua_(st['k'])
             t=k/24.
             if CHE_=='D':
                 on,ve=rubinetto_(k); B.V[-3.9].o.hide_render=True; B.V[0].o.hide_render=ve<.03; [setattr(q[0],'hide_render',True) for q in B.S]; [setattr(q,'hide_render',True) for q in (B.c,B.h,st1,st2,*[x[0] for x in AN])]
                 for o in [B.g]+list(B.sp): o.hide_render=on<.02
-                if on>=.02: getto_posa(B,on,-1.862+.030*ve,15.*t)
+                t=kD(k)/24.
+                if on>=.02: getto_posa(B,on,-1.862+.030*ve,15.*k/24.)
             else: metti_ventosa(t); posa1(k); posa2(k); bolle(t)
-            bpy.context.view_layer.update(); mano(0,k); mano(1,k)
+            bpy.context.view_layer.update(); q_=kD(k) if CHE_=='D' else k; mano(0,q_); mano(1,q_)
         return dict(n=NFV,anim=anim,camp=8)
     R['ven04']=ven04
 avvolgi_vero(R,'E04'); _s=open('/home/claude/corso/lezioni/E04/tappi_gira.py').read(); _s=_s[_s.index('import time'):].replace("prendi('e04_tappi')","prendi('ven04')").replace("'TAPPI fotogramma'","'VENTOSA fotogramma'"); exec(compile(_s,'gira_v','exec'))
