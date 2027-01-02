@@ -12387,11 +12387,233 @@
 "n": 1,
 "peso": 1700
 }
+],
+"1606": [
+{
+"nome": "s13w0000",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=0,1,2,3,4,5,6,7,8,9 NOME=s13w0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0000"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1607": [
+{
+"nome": "s13w0010",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=10,11,12,13,14,15,16,17,18,19 NOME=s13w0010 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0010"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1608": [
+{
+"nome": "s13w0020",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=20,21,22,23,24,25,26,27,28,29 NOME=s13w0020 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0020"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1609": [
+{
+"nome": "s13w0030",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=30,31,32,33,34,35,36,37,38,39 NOME=s13w0030 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0030"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1610": [
+{
+"nome": "s13w0040",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=40,41,42,43,44,45,46,47,48,49 NOME=s13w0040 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0040"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1611": [
+{
+"nome": "s13w0050",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=50,51,52,53,54,55,56,57,58,59 NOME=s13w0050 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0050"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1612": [
+{
+"nome": "s13w0060",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=60,61,62,63,64,65,66,67,68,69 NOME=s13w0060 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0060"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1613": [
+{
+"nome": "s13w0070",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=70,71,72,73,74,75,76,77,78,79 NOME=s13w0070 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0070"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1614": [
+{
+"nome": "s13w0080",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=80,81,82,83,84,85,86,87,88,89 NOME=s13w0080 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0080"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1615": [
+{
+"nome": "s13w0090",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=90,91,92,93,94,95,96,97,98,99 NOME=s13w0090 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0090"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1616": [
+{
+"nome": "s13w0100",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=100,101,102,103,104,105,106,107,108,109 NOME=s13w0100 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0100"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1617": [
+{
+"nome": "s13w0110",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=110,111,112,113,114,115,116,117,118,119 NOME=s13w0110 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0110"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1618": [
+{
+"nome": "s13w0120",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=120,121,122,123,124,125,126,127,128,129 NOME=s13w0120 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0120"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1619": [
+{
+"nome": "s13w0130",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=130,131,132,133,134,135,136,137,138,139 NOME=s13w0130 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0130"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1620": [
+{
+"nome": "s13w0140",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=140,141,142,143,144,145,146,147,148,149 NOME=s13w0140 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0140"
+],
+"n": 10,
+"peso": 100
+}
+],
+"1621": [
+{
+"nome": "s13w0150",
+"lez": "F04",
+"v": "1",
+"comando": "SOLI=150,151,152,153,154,155,156,157,158,159,160 NOME=s13w0150 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/F04/versa_mh.py",
+"cartelle": [
+"s13w0150"
+],
+"n": 11,
+"peso": 110
+}
 ]
 },
 "avvia": [
-"1604",
-"1605"
+"1606",
+"1607",
+"1608",
+"1609",
+"1610",
+"1611",
+"1612",
+"1613",
+"1614",
+"1615",
+"1616",
+"1617",
+"1618",
+"1619",
+"1620",
+"1621"
 ],
 "giro": 1
 }

@@ -3,7 +3,7 @@
 exec(compile(open('/home/claude/corso/lezioni/E13/mh13.py').read(),'mh13.py','exec'),_U4)
 _VW='''
 POSEW='/home/claude/corso/mani/mh/posew.npz'; import pickle as _pk, water13 as WA
-CAMW=eval(os.environ.get('CAMW') or '((-3,143,88),(8.5,52,45),30.,9,(8.5,52,45))')
+CAMW=eval(os.environ.get('CAMW') or '((13,151,62),(10.8,54,45.5),30.,9,(10.8,54,45.5))')
 a27=lambda *a: np.array(a,float)
 LAB27=WA.LAB
 class AcquaW:                                              # l'acqua ferma dentro la bacinella: una superficie piana, tagliata dalle pareti vere
@@ -32,7 +32,7 @@ def versa_mh():
         q=f'/home/claude/corso/lezioni/F04/manicaw_{l}.npz'
         if not os.path.exists(q): ST.append(None); continue
         Q=np.load(q); I=(np.cumsum(Q['I'].astype(np.int64),axis=0)%65536).astype(np.uint16); ST.append((I,{k:Q[k] for k in ('mi','ma','F','rip','n','nt')}))
-    SD=WA.sdf_bacinella()
+    KV=int(np.argmax(np.degrees(np.arccos(np.clip(PO['B'][:,1,1],-1,1)))>84)); SD=WA.sdf_bacinella()      # da qui in poi la bacinella è vuota
     def mano(h,k):
         R,W=PO['R'][h][k],PO['W'][h][k]; q=dict(R=R,W=W,p=_ang13(PO['v'][h][k],PO['po'][h][k]),E=PO['E'][h][k],Sp=PO['Sp'][h][k]); m=None
         if os.environ.get('SENZA_MANICA'): m=False
@@ -54,7 +54,7 @@ def versa_mh():
     def anim(k):
         k=int(round(k)); i=k/2.; w.posa(k); sporca(k); M=PO['B'][k]; X=Matrix(np.array(W0)@M@np.linalg.inv(np.array(W0)))
         for o in BO: v=o['m27']; o.matrix_world=X@Matrix([list(v[4*j:4*j+4]) for j in range(4)])
-        IN.posa(M); IN.o.hide_render=bool(IN.o.hide_render or np.degrees(np.arccos(np.clip(M[1,1],-1,1)))>84); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
+        IN.posa(M); IN.o.hide_render=bool(IN.o.hide_render or k>=KV); bpy.context.view_layer.update(); mano(0,k); mano(1,k)
     return dict(n=NT,anim=anim,camp=8)
 R['versa_mh']=versa_mh
 '''
