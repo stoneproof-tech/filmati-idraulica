@@ -14398,25 +14398,79 @@
 "n": 24,
 "peso": 240
 }
+],
+"1720": [
+{
+"nome": "man01A_right_0000",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man01A_right_0000 && POSE=/home/claude/corso/mani/mh/pose01_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 0 168 $PWD/fot/man01A_right_0000/m.npz && touch fot/man01A_right_0000/0000.jpg",
+"cartelle": [
+"man01A_right_0000"
+],
+"n": 1,
+"peso": 1680
+}
+],
+"1721": [
+{
+"nome": "man01A_right_0128",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man01A_right_0128 && POSE=/home/claude/corso/mani/mh/pose01_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 128 320 $PWD/fot/man01A_right_0128/m.npz && touch fot/man01A_right_0128/0000.jpg",
+"cartelle": [
+"man01A_right_0128"
+],
+"n": 1,
+"peso": 1920
+}
+],
+"1722": [
+{
+"nome": "man01A_left_0187",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man01A_left_0187 && POSE=/home/claude/corso/mani/mh/pose01_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 187 303 $PWD/fot/man01A_left_0187/m.npz && touch fot/man01A_left_0187/0000.jpg",
+"cartelle": [
+"man01A_left_0187"
+],
+"n": 1,
+"peso": 1160
+}
+],
+"1723": [
+{
+"nome": "man01B_right_0000",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man01B_right_0000 && POSE=/home/claude/corso/mani/mh/pose01_B.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 0 136 $PWD/fot/man01B_right_0000/m.npz && touch fot/man01B_right_0000/0000.jpg",
+"cartelle": [
+"man01B_right_0000"
+],
+"n": 1,
+"peso": 1360
+}
+],
+"1724": [
+{
+"nome": "man01B_right_0194",
+"lez": "E13",
+"v": "1",
+"comando": "mkdir -p fot/man01B_right_0194 && POSE=/home/claude/corso/mani/mh/pose01_B.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 194 343 $PWD/fot/man01B_right_0194/m.npz && touch fot/man01B_right_0194/0000.jpg",
+"cartelle": [
+"man01B_right_0194"
+],
+"n": 1,
+"peso": 1490
+}
 ]
 },
 "avvia": [
-"1700",
-"1701",
-"1702",
-"1703",
-"1704",
-"1705",
-"1706",
-"1707",
-"1708",
-"1709",
-"1710",
-"1711",
-"1712",
-"1713",
-"1714",
-"1715"
+"1720",
+"1721",
+"1722",
+"1723",
+"1724"
 ],
 "giro": 1
 }
