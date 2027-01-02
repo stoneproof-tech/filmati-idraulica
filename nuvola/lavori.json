@@ -16111,6 +16111,84 @@
 "n": 20,
 "peso": 200
 }
+],
+"1840": [
+{
+"nome": "manFA_right_0003",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFA_right_0003 && POSE=/home/claude/corso/mani/mh/posef4_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 3 114 $PWD/fot/manFA_right_0003/m.npz && touch fot/manFA_right_0003/0000.jpg",
+"cartelle": [
+"manFA_right_0003"
+],
+"n": 1,
+"peso": 1110
+}
+],
+"1841": [
+{
+"nome": "manFA_right_0164",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFA_right_0164 && POSE=/home/claude/corso/mani/mh/posef4_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 164 330 $PWD/fot/manFA_right_0164/m.npz && touch fot/manFA_right_0164/0000.jpg",
+"cartelle": [
+"manFA_right_0164"
+],
+"n": 1,
+"peso": 1660
+}
+],
+"1842": [
+{
+"nome": "manFA_right_0290",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFA_right_0290 && POSE=/home/claude/corso/mani/mh/posef4_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 290 460 $PWD/fot/manFA_right_0290/m.npz && touch fot/manFA_right_0290/0000.jpg",
+"cartelle": [
+"manFA_right_0290"
+],
+"n": 1,
+"peso": 1700
+}
+],
+"1843": [
+{
+"nome": "manFA_right_0420",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFA_right_0420 && POSE=/home/claude/corso/mani/mh/posef4_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py right 420 578 $PWD/fot/manFA_right_0420/m.npz && touch fot/manFA_right_0420/0000.jpg",
+"cartelle": [
+"manFA_right_0420"
+],
+"n": 1,
+"peso": 1580
+}
+],
+"1844": [
+{
+"nome": "manFA_left_0003",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFA_left_0003 && POSE=/home/claude/corso/mani/mh/posef4_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 3 114 $PWD/fot/manFA_left_0003/m.npz && touch fot/manFA_left_0003/0000.jpg",
+"cartelle": [
+"manFA_left_0003"
+],
+"n": 1,
+"peso": 1110
+}
+],
+"1845": [
+{
+"nome": "manFA_left_0116",
+"lez": "F04",
+"v": "1",
+"comando": "mkdir -p fot/manFA_left_0116 && POSE=/home/claude/corso/mani/mh/posef4_A.npz python3 /home/claude/corso/mani/mh/stoffa13.py left 116 211 $PWD/fot/manFA_left_0116/m.npz && touch fot/manFA_left_0116/0000.jpg",
+"cartelle": [
+"manFA_left_0116"
+],
+"n": 1,
+"peso": 950
+}
 ]
 },
 "avvia": [
@@ -16161,7 +16239,13 @@
 "1815",
 "1816",
 "1817",
-"1818"
+"1818",
+"1840",
+"1841",
+"1842",
+"1843",
+"1844",
+"1845"
 ],
 "giro": 1
 }
