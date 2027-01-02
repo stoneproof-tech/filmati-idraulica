@@ -11,6 +11,7 @@ def bagno13(S,luci=True):
     tieni=('ghiera.008','ghiera.009','tubo.006','tubo.007'); g=_e01(); w0=bpy.context.scene.world
     for o in list(bpy.data.objects):
         if o.type=='MESH' and any(o.name.startswith(k) for k in CUCINA) and o.name not in tieni: bpy.data.objects.remove(o)
+    via_=[o for o in bpy.data.objects if o.type=='MESH' and (o.get('nome') in ('vasca','tubo_lavastoviglie','lavello','unione') or o.name.startswith(('vasca','bordo')))]; print('VIA DALLA CUCINA',[o.name for o in via_],'RESTA',sorted({(o.get('nome'),o.name) for o in bpy.data.objects if o.type=='MESH' and o not in via_},key=str)[:60],flush=True); [bpy.data.objects.remove(o) for o in via_]
     prima={o.name for o in bpy.data.objects}; Z=g['bagno_e01'](None,mob=True); bpy.context.view_layer.update(); nuovi=[o for o in bpy.data.objects if o.name not in prima]; butta=[]
     def via(*n):
         for k in list(Z.P):

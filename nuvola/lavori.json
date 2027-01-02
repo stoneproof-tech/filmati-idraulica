@@ -14463,14 +14463,275 @@
 "n": 1,
 "peso": 1490
 }
+],
+"1730": [
+{
+"nome": "l01P0000",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17 NOME=l01P0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0000"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "l01P0141",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157 NOME=l01P0141 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0141"
+],
+"n": 17,
+"peso": 170
+},
+{
+"nome": "g2b0015",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su LUCE=sopra SOLI=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 NOME=g2b0015 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g2b0015"
+],
+"n": 16,
+"peso": 160
+}
+],
+"1731": [
+{
+"nome": "l01P0018",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34 NOME=l01P0018 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0018"
+],
+"n": 17,
+"peso": 170
+},
+{
+"nome": "l01P0158",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175 NOME=l01P0158 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0158"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "g2b0031",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su LUCE=sopra SOLI=31,32,33,34,35,36,37,38,39,40,41,42,43,44,45 NOME=g2b0031 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g2b0031"
+],
+"n": 15,
+"peso": 150
+}
+],
+"1732": [
+{
+"nome": "l01P0035",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52 NOME=l01P0035 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0035"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "g1a0000",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 LUCE=sopra SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 NOME=g1a0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g1a0000"
+],
+"n": 16,
+"peso": 160
+},
+{
+"nome": "g3a0000",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu2 LUCE=sopra SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 NOME=g3a0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g3a0000"
+],
+"n": 16,
+"peso": 160
+}
+],
+"1733": [
+{
+"nome": "l01P0053",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69 NOME=l01P0053 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0053"
+],
+"n": 17,
+"peso": 170
+},
+{
+"nome": "g1a0016",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 LUCE=sopra SOLI=16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 NOME=g1a0016 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g1a0016"
+],
+"n": 15,
+"peso": 150
+},
+{
+"nome": "g3a0016",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu2 LUCE=sopra SOLI=16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 NOME=g3a0016 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g3a0016"
+],
+"n": 15,
+"peso": 150
+}
+],
+"1734": [
+{
+"nome": "l01P0070",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87 NOME=l01P0070 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0070"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "g1b0015",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 LUCE=sotto SOLI=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 NOME=g1b0015 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g1b0015"
+],
+"n": 16,
+"peso": 160
+},
+{
+"nome": "g3b0015",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu2 LUCE=sotto SOLI=15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 NOME=g3b0015 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g3b0015"
+],
+"n": 16,
+"peso": 160
+}
+],
+"1735": [
+{
+"nome": "l01P0088",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105 NOME=l01P0088 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0088"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "g1b0031",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu1 LUCE=sotto SOLI=31,32,33,34,35,36,37,38,39,40,41,42,43,44,45 NOME=g1b0031 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g1b0031"
+],
+"n": 15,
+"peso": 150
+},
+{
+"nome": "g3b0031",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=giu2 LUCE=sotto SOLI=31,32,33,34,35,36,37,38,39,40,41,42,43,44,45 NOME=g3b0031 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g3b0031"
+],
+"n": 15,
+"peso": 150
+}
+],
+"1736": [
+{
+"nome": "l01P0106",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122 NOME=l01P0106 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0106"
+],
+"n": 17,
+"peso": 170
+},
+{
+"nome": "g2a0000",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su LUCE=sotto SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15 NOME=g2a0000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g2a0000"
+],
+"n": 16,
+"peso": 160
+}
+],
+"1737": [
+{
+"nome": "l01P0123",
+"lez": "E13",
+"v": "1",
+"comando": "CHE=P SOLI=123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140 NOME=l01P0123 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/sopra01.py",
+"cartelle": [
+"l01P0123"
+],
+"n": 18,
+"peso": 180
+},
+{
+"nome": "g2a0016",
+"lez": "E13",
+"v": "1",
+"comando": "QUALE=su LUCE=sotto SOLI=16,17,18,19,20,21,22,23,24,25,26,27,28,29,30 NOME=g2a0016 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/gru01.py",
+"cartelle": [
+"g2a0016"
+],
+"n": 15,
+"peso": 150
+}
 ]
 },
 "avvia": [
-"1720",
-"1721",
-"1722",
-"1723",
-"1724"
+"1730",
+"1731",
+"1732",
+"1733",
+"1734",
+"1735",
+"1736",
+"1737"
 ],
 "giro": 1
 }
