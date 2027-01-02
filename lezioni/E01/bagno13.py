@@ -69,5 +69,5 @@ def e01_mh():
         if t>tS: CB.parent=None; CB.matrix_world=sp.matrix_world@rif['scovolino'][0].inverted()@rif['scovolino'][1]
         else: CB.parent=S.bic; CB.matrix_parent_inverse=Matrix.Identity(4); CB.matrix_basis=Matrix.Identity(4)
         CB.hide_render=bool(i>G13.FPU-2 if hasattr(G13,'FPU') else False); bpy.context.view_layer.update()
-    return dict(n=d['n'],anim=anim,camp=8)
+    anim.G=an.G; return dict(n=d['n'],anim=anim,camp=8)
 R['e01_mh']=e01_mh

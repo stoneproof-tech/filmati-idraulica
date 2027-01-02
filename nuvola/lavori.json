@@ -14721,17 +14721,148 @@
 "n": 15,
 "peso": 150
 }
+],
+"1740": [
+{
+"nome": "gu010000",
+"lez": "E13",
+"v": "1",
+"comando": "ZOOM=.575,.54,2.4 SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31 NOME=gu010000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/guarni01.py",
+"cartelle": [
+"gu010000"
+],
+"n": 32,
+"peso": 320
+},
+{
+"nome": "v010000",
+"lez": "E13",
+"v": "1",
+"comando": "QQ=1 SOLI=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31 NOME=v010000 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/versa01.py",
+"cartelle": [
+"v010000"
+],
+"n": 32,
+"peso": 320
+}
+],
+"1741": [
+{
+"nome": "gu010032",
+"lez": "E13",
+"v": "1",
+"comando": "ZOOM=.575,.54,2.4 SOLI=32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62 NOME=gu010032 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/guarni01.py",
+"cartelle": [
+"gu010032"
+],
+"n": 31,
+"peso": 310
+},
+{
+"nome": "v010032",
+"lez": "E13",
+"v": "1",
+"comando": "QQ=1 SOLI=32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63 NOME=v010032 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/versa01.py",
+"cartelle": [
+"v010032"
+],
+"n": 32,
+"peso": 320
+}
+],
+"1742": [
+{
+"nome": "gu010063",
+"lez": "E13",
+"v": "1",
+"comando": "ZOOM=.575,.54,2.4 SOLI=63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94 NOME=gu010063 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/guarni01.py",
+"cartelle": [
+"gu010063"
+],
+"n": 32,
+"peso": 320
+},
+{
+"nome": "v010064",
+"lez": "E13",
+"v": "1",
+"comando": "QQ=1 SOLI=64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96 NOME=v010064 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/versa01.py",
+"cartelle": [
+"v010064"
+],
+"n": 33,
+"peso": 330
+}
+],
+"1743": [
+{
+"nome": "gu010095",
+"lez": "E13",
+"v": "1",
+"comando": "ZOOM=.575,.54,2.4 SOLI=95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126 NOME=gu010095 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/guarni01.py",
+"cartelle": [
+"gu010095"
+],
+"n": 32,
+"peso": 320
+},
+{
+"nome": "v010097",
+"lez": "E13",
+"v": "1",
+"comando": "QQ=1 SOLI=97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128 NOME=v010097 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/versa01.py",
+"cartelle": [
+"v010097"
+],
+"n": 32,
+"peso": 320
+}
+],
+"1744": [
+{
+"nome": "gu010127",
+"lez": "E13",
+"v": "1",
+"comando": "ZOOM=.575,.54,2.4 SOLI=127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157 NOME=gu010127 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/guarni01.py",
+"cartelle": [
+"gu010127"
+],
+"n": 31,
+"peso": 310
+},
+{
+"nome": "v010129",
+"lez": "E13",
+"v": "1",
+"comando": "QQ=1 SOLI=129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159,160 NOME=v010129 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/versa01.py",
+"cartelle": [
+"v010129"
+],
+"n": 32,
+"peso": 320
+}
+],
+"1745": [
+{
+"nome": "gu010158",
+"lez": "E13",
+"v": "1",
+"comando": "ZOOM=.575,.54,2.4 SOLI=158,159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189 NOME=gu010158 RIS=1280x720 CAMPI=48 VERO=1 CONSEGNATA=1 python3 giri.py E13 esegui /home/claude/corso/lezioni/E01/guarni01.py",
+"cartelle": [
+"gu010158"
+],
+"n": 32,
+"peso": 320
+}
 ]
 },
 "avvia": [
-"1730",
-"1731",
-"1732",
-"1733",
-"1734",
-"1735",
-"1736",
-"1737"
+"1740",
+"1741",
+"1742",
+"1743",
+"1744",
+"1745"
 ],
 "giro": 1
 }
